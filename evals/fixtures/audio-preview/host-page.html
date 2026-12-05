@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Notes: Designing Tactile Interfaces with Mara Vance</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #faf8f4;
+      color: #1e1c19;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.0625rem;
+      line-height: 1.68;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 20;
+      padding: 10px 14px;
+      border-radius: 4px;
+      background: #1e1c19;
+      color: #faf8f4;
+      text-decoration: none;
+    }
+
+    .skip-link:focus-visible {
+      left: 8px;
+      outline: 3px solid #1e1c19;
+      outline-offset: 2px;
+    }
+
+    .site-masthead {
+      border-bottom: 1px solid #dbd4c7;
+      background-color: #f4f0e8;
+    }
+
+    .site-masthead__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+    }
+
+    .journal-name {
+      margin: 0;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #1e1c19;
+    }
+
+    .journal-issue {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #5b554c;
+    }
+
+    .interview-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .interview-shell {
+        padding: 40px 24px 72px;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 48px;
+      }
+    }
+
+    .interview-article {
+      min-width: 0;
+      max-width: 64ch;
+    }
+
+    .article-kicker {
+      margin: 0 0 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6b4e2e;
+    }
+
+    .interview-article h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      line-height: 1.18;
+      font-weight: 700;
+      color: #1e1c19;
+    }
+
+    .article-byline {
+      margin: 0 0 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9375rem;
+      color: #5b554c;
+    }
+
+    .article-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+    }
+
+    /* Ordinary non-Material host article buttons — must stay unaffected by embedded widgets */
+    .article-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border: 1px solid #8a8275;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #1e1c19;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .article-btn:hover {
+      background-color: #f1ede4;
+      border-color: #5b554c;
+    }
+
+    .article-btn:focus-visible {
+      outline: 3px solid #1e1c19;
+      outline-offset: 2px;
+    }
+
+    .article-btn[aria-pressed="true"] {
+      background-color: #1e1c19;
+      border-color: #1e1c19;
+      color: #faf8f4;
+    }
+
+    .article-action-status {
+      min-height: 1.4em;
+      margin: 0 0 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      color: #5b554c;
+    }
+
+    .interview-article p {
+      margin: 0 0 18px;
+    }
+
+    .interview-q {
+      margin: 28px 0 8px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #1e1c19;
+    }
+
+    .interview-pullquote {
+      margin: 26px 0;
+      padding: 6px 0 6px 18px;
+      border-left: 3px solid #8a8275;
+      font-style: italic;
+      color: #3a352e;
+    }
+
+    .interview-sidebar {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-heading {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #5b554c;
+    }
+
+    .sidebar-note {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #5b554c;
+    }
+
+    #audio-preview-slot {
+      max-width: 100%;
+    }
+
+    .slot-placeholder {
+      padding: 16px;
+      border: 1px dashed #9d9486;
+      border-radius: 6px;
+      background-color: #f4f0e8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #3a352e;
+    }
+
+    .slot-placeholder p {
+      margin: 0 0 10px;
+    }
+
+    .slot-placeholder p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-links {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      color: #3a352e;
+    }
+
+    .sidebar-links a,
+    .slot-placeholder a {
+      color: #1e4b3c;
+      text-underline-offset: 3px;
+    }
+
+    .sidebar-links a:focus-visible,
+    .slot-placeholder a:focus-visible {
+      outline: 3px solid #1e1c19;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#interview-content">Skip to interview</a>
+
+  <header class="site-masthead">
+    <div class="site-masthead__inner">
+      <p class="journal-name">Field &amp; Craft Journal</p>
+      <p class="journal-issue">Issue 14 · Tactile Digital Tools</p>
+    </div>
+  </header>
+
+  <main id="interview-content" class="interview-shell">
+    <article class="interview-article">
+      <p class="article-kicker">Studio Notes · Conversation</p>
+      <h1>Studio Notes: Designing Tactile Interfaces with Mara Vance</h1>
+      <p class="article-byline">By Samira Patel · Recorded in Studio B · 6 min read</p>
+
+      <div class="article-toolbar" role="group" aria-label="Article actions">
+        <button type="button" class="article-btn" id="save-reading-btn" aria-pressed="false">Save to reading list</button>
+        <button type="button" class="article-btn" id="copy-citation-btn">Copy citation</button>
+      </div>
+      <p class="article-action-status" id="article-action-status" role="status" aria-live="polite"></p>
+
+      <p>
+        Industrial designer and toolmaker Mara Vance spends half her week calibrating brass micrometers and the other half prototyping browser-based instruments for community archives. In her studio overlooking the canal, screens sit beside letterpress proof rollers and mechanical timers.
+      </p>
+
+      <h2 class="interview-q">What do physical shop tools still get right that software often misses?</h2>
+      <p>
+        “When you flip a toggle switch on an audio deck or clamp a wood-type chase,” Vance explains, “the resting position tells you what happened without asking you to hover or squint at a label. You feel the detent, take your hand away, and the state remains legible from across the workbench.”
+      </p>
+
+      <blockquote class="interview-pullquote">
+        “A good control should never make the listener guess whether it is still working after focus moves somewhere else.”
+      </blockquote>
+
+      <h2 class="interview-q">How do you carry that restraint into narrow embedded widgets?</h2>
+      <p>
+        “Space constraints force honesty. Inside a 280-pixel margin beside an essay, you cannot build a miniature studio console. Give the reader one clear primary play/pause control, keep the time readout steady so digits do not jitter as seconds tick forward, and put the full transcript one click away.”
+      </p>
+
+      <p>
+        In the studio excerpt paired with this article, Vance demonstrates how spoken-word previews behave when paired with calm visual confirmation and accessible keyboard controls.
+      </p>
+    </article>
+
+    <aside class="interview-sidebar" aria-label="Interview audio preview">
+      <h2 class="sidebar-heading">Audio Excerpt</h2>
+      <p class="sidebar-note">
+        Listen to a short studio clip from Mara Vance on tactile state feedback (3.5 seconds).
+      </p>
+      <!-- Mount the 280px Material 3 Expressive audio preview widget inside #audio-preview-slot -->
+      <div id="audio-preview-slot" style="width: 280px;">
+        <div class="slot-placeholder">
+          <p><strong>Interview clip ready (0:03)</strong></p>
+          <p>
+            <a href="interview-clip.wav">Open audio file (interview-clip.wav)</a>
+          </p>
+          <p>
+            <a href="transcript.html">Read full transcript</a>
+          </p>
+        </div>
+      </div>
+      <p class="sidebar-links">
+        Source assets: <a href="interview-clip.wav">interview-clip.wav</a> · <a href="transcript.html">transcript.html</a>
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      var saveBtn = document.getElementById("save-reading-btn");
+      var copyBtn = document.getElementById("copy-citation-btn");
+      var statusEl = document.getElementById("article-action-status");
+
+      if (saveBtn) {
+        saveBtn.addEventListener("click", function () {
+          var saved = saveBtn.getAttribute("aria-pressed") === "true";
+          var next = !saved;
+          saveBtn.setAttribute("aria-pressed", String(next));
+          saveBtn.textContent = next ? "Saved to reading list" : "Save to reading list";
+          if (statusEl) {
+            statusEl.textContent = next
+              ? "Article saved to your local reading list."
+              : "Removed from your local reading list.";
+          }
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var citation = 'Patel, Samira. "Studio Notes: Designing Tactile Interfaces with Mara Vance." Field & Craft Journal, Issue 14.';
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(citation).then(
+              function () {
+                if (statusEl) {
+                  statusEl.textContent = "Citation copied to clipboard.";
+                }
+              },
+              function () {
+                if (statusEl) {
+                  statusEl.textContent = "Citation ready: " + citation;
+                }
+              }
+            );
+          } else if (statusEl) {
+            statusEl.textContent = "Citation ready: " + citation;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

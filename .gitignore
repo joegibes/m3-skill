@@ -1,0 +1,7 @@
+node_modules/
+tests/.captures/
+tests/.eval-runs/
+__pycache__/
+*.pyc
+debug.log
+.DS_Store

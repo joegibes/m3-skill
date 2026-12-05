@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "skill": "material-3-expressive",
+  "release_scope": "core-and-web",
+  "snapshot": {
+    "material_site_build": "2026-11-19_06-20-01",
+    "retrieved_date": "2026-11-19",
+    "verified_date": "2026-12-04",
+    "notes": "Material 3 Expressive docs and DSDB token extracts captured in local research snapshot m3-clean (81 scoped Markdown files, 16 token files). Live m3.material.io specs and official platform code act as tie-breakers for resolved values."
+  },
+  "foundations_and_styles": [
+    {
+      "id": "m3e-overview",
+      "title": "Start building with Material 3 Expressive",
+      "url": "https://m3.material.io/blog/building-with-m3-expressive",
+      "source_updated": "2026-07-16T07:47:43.807Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/layout-and-composition.md"]
+    },
+    {
+      "id": "m3e-google-research",
+      "title": "Expressive Material Design user research",
+      "url": "https://design.google/library/expressive-material-design-google-research",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/layout-and-composition.md"]
+    },
+    {
+      "id": "m3-io26",
+      "title": "What's new at Google I/O 2026",
+      "url": "https://m3.material.io/blog/whats-new-at-io26",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/layout-and-composition.md"]
+    },
+    {
+      "id": "layout-scaffold",
+      "title": "Layout scaffold",
+      "url": "https://m3.material.io/foundations/layout/scaffold/overview",
+      "source_updated": "2026-07-17T05:27:27.930Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/layout-and-composition.md"]
+    },
+    {
+      "id": "layout-breakpoints",
+      "title": "Breakpoints",
+      "url": "https://m3.material.io/foundations/layout/breakpoints",
+      "source_updated": "2026-11-17T21:08:25.668Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/layout-and-composition.md"]
+    },
+    {
+      "id": "layout-canonical",
+      "title": "Canonical layout examples & list-detail",
+      "url": "https://m3.material.io/foundations/layout/canonical-examples/overview",
+      "related_urls": ["https://m3.material.io/foundations/layout/canonical-examples/list-detail"],
+      "source_updated": "2026-07-17T04:57:39.159Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/layout-and-composition.md"]
+    },
+    {
+      "id": "layout-rtl",
+      "title": "Bidirectionality & RTL",
+      "url": "https://m3.material.io/foundations/layout/bidirectionality-rtl",
+      "source_updated": "2026-08-05T08:56:11.377Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/web-implementation.md"]
+    },
+    {
+      "id": "interaction-states",
+      "title": "Interaction states",
+      "url": "https://m3.material.io/foundations/interaction/states",
+      "retrieved_date": "2026-12-04",
+      "used_in": ["references/type-shape-and-motion.md", "references/components.md"]
+    },
+    {
+      "id": "content-design",
+      "title": "Content design overview",
+      "url": "https://m3.material.io/foundations/content-design/overview",
+      "retrieved_date": "2026-12-04",
+      "used_in": ["references/type-shape-and-motion.md"]
+    },
+    {
+      "id": "foundations-designing",
+      "title": "Designing & accessibility foundations",
+      "url": "https://m3.material.io/foundations/designing",
+      "related_urls": ["https://m3.material.io/foundations/designing/color-contrast"],
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/color-and-surfaces.md", "references/web-implementation.md"]
+    },
+    {
+      "id": "styles-spacing",
+      "title": "Spacing",
+      "url": "https://m3.material.io/styles/spacing/overview",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/layout-and-composition.md"]
+    },
+    {
+      "id": "styles-color-roles",
+      "title": "Color roles & choosing a scheme",
+      "url": "https://m3.material.io/styles/color/roles",
+      "related_urls": ["https://m3.material.io/styles/color/choosing-a-scheme"],
+      "source_updated": "2026-07-27T13:48:22.900Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/color-and-surfaces.md"]
+    },
+    {
+      "id": "styles-elevation",
+      "title": "Elevation",
+      "url": "https://m3.material.io/styles/elevation",
+      "source_updated": "2026-07-17T05:03:59.318Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/color-and-surfaces.md", "references/components.md"]
+    },
+    {
+      "id": "styles-typography",
+      "title": "Typography",
+      "url": "https://m3.material.io/styles/typography/overview",
+      "source_updated": "2026-08-28T15:09:40.768Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/type-shape-and-motion.md"]
+    },
+    {
+      "id": "styles-icons",
+      "title": "Icons & Material Symbols",
+      "url": "https://m3.material.io/styles/icons",
+      "related_urls": ["https://developers.google.com/fonts/docs/material_symbols"],
+      "source_updated": "2026-07-17T05:07:23.551Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/type-shape-and-motion.md"]
+    },
+    {
+      "id": "styles-shape",
+      "title": "Shape & M3E 35-shape library",
+      "url": "https://m3.material.io/styles/shape/overview",
+      "related_urls": ["https://github.com/nicbou/material-shapes-ts"],
+      "source_updated": "2026-07-17T05:28:54.725Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/type-shape-and-motion.md"]
+    },
+    {
+      "id": "styles-motion",
+      "title": "Motion physics system & transitions",
+      "url": "https://m3.material.io/styles/motion/overview",
+      "related_urls": ["https://m3.material.io/styles/motion/transitions"],
+      "source_updated": "2026-07-17T05:25:55.367Z",
+      "retrieved_date": "2026-11-19",
+      "used_in": ["references/type-shape-and-motion.md"]
+    }
+  ],
+  "components": [
+    {
+      "name": "Buttons",
+      "canonical_url": "https://m3.material.io/components/buttons",
+      "guidelines_url": "https://m3.material.io/components/buttons/guidelines",
+      "specs_url": "https://m3.material.io/components/buttons/specs",
+      "source_updated": "2026-07-24T06:19:49.216Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["default", "toggle", "XS/S/M/L/XL", "filled/tonal/elevated/outlined/text", "round/square"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "selected", "disabled"]
+    },
+    {
+      "name": "Icon buttons",
+      "canonical_url": "https://m3.material.io/components/icon-buttons",
+      "guidelines_url": "https://m3.material.io/components/icon-buttons/guidelines",
+      "specs_url": "https://m3.material.io/components/icon-buttons/specs",
+      "source_updated": "2026-07-17T07:05:22.141Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["default", "toggle", "XS/S/M/L/XL", "narrow/default/wide", "filled/tonal/outlined/standard", "round/square"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "selected", "disabled"]
+    },
+    {
+      "name": "Split buttons",
+      "canonical_url": "https://m3.material.io/components/split-button",
+      "guidelines_url": "https://m3.material.io/components/split-button/guidelines",
+      "specs_url": "https://m3.material.io/components/split-button/specs",
+      "source_updated": "2026-09-08T09:29:46.314Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["XS/S/M/L/XL", "filled/tonal/elevated/outlined"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "expanded/selected", "disabled"]
+    },
+    {
+      "name": "Button groups",
+      "canonical_url": "https://m3.material.io/components/button-groups",
+      "guidelines_url": "https://m3.material.io/components/button-groups/guidelines",
+      "specs_url": "https://m3.material.io/components/button-groups/specs",
+      "accessibility_url": "https://m3.material.io/components/button-groups/accessibility",
+      "source_updated": "2026-09-16T18:25:16.117Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["standard (XS/S/M/L/XL)", "connected single-select & multi-select (XS/S/M/L/XL)", "replaces segmented-buttons"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "selected", "disabled"]
+    },
+    {
+      "name": "Segmented buttons (deprecated baseline reference)",
+      "canonical_url": "https://m3.material.io/components/segmented-buttons",
+      "overview_url": "https://m3.material.io/components/segmented-buttons/overview",
+      "source_updated": "2026-09-16T18:18:17.328Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["migration-redirect-to-connected-button-group"],
+      "verified_states": ["deprecated"]
+    },
+    {
+      "name": "FABs",
+      "canonical_url": "https://m3.material.io/components/floating-action-button",
+      "guidelines_url": "https://m3.material.io/components/floating-action-button/guidelines",
+      "specs_url": "https://m3.material.io/components/floating-action-button/specs",
+      "source_updated": "2026-07-27T13:59:42.096Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["regular (56px)", "medium (80px)", "large (96px)", "primary/secondary/tertiary & container roles"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed"]
+    },
+    {
+      "name": "Extended FABs",
+      "canonical_url": "https://m3.material.io/components/extended-fab",
+      "guidelines_url": "https://m3.material.io/components/extended-fab/guidelines",
+      "specs_url": "https://m3.material.io/components/extended-fab/specs",
+      "source_updated": "2026-07-27T13:55:35.429Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["small (56px)", "medium (80px)", "large (96px)", "primary/secondary/tertiary & container roles"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed"]
+    },
+    {
+      "name": "FAB menu",
+      "canonical_url": "https://m3.material.io/components/fab-menu",
+      "guidelines_url": "https://m3.material.io/components/fab-menu/guidelines",
+      "specs_url": "https://m3.material.io/components/fab-menu/specs",
+      "source_updated": "2026-07-17T06:58:41.835Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["primary/secondary/tertiary (2-6 items)"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "selected"]
+    },
+    {
+      "name": "Navigation bar",
+      "canonical_url": "https://m3.material.io/components/navigation-bar",
+      "guidelines_url": "https://m3.material.io/components/navigation-bar/guidelines",
+      "specs_url": "https://m3.material.io/components/navigation-bar/specs",
+      "source_updated": "2026-07-28T07:36:27.700Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["flexible (64px)", "vertical items", "horizontal items"],
+      "verified_states": ["enabled", "active", "hovered", "focused", "pressed"]
+    },
+    {
+      "name": "Navigation rail",
+      "canonical_url": "https://m3.material.io/components/navigation-rail",
+      "guidelines_url": "https://m3.material.io/components/navigation-rail/guidelines",
+      "specs_url": "https://m3.material.io/components/navigation-rail/specs",
+      "source_updated": "2026-07-24T07:30:37.949Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["collapsed (96px/80px)", "expanded standard (220-360px)", "expanded modal", "replaces navigation-drawer"],
+      "verified_states": ["enabled", "active", "hovered", "focused", "pressed"]
+    },
+    {
+      "name": "Navigation drawer (deprecated baseline reference)",
+      "canonical_url": "https://m3.material.io/components/navigation-drawer",
+      "overview_url": "https://m3.material.io/components/navigation-drawer/overview",
+      "source_updated": "2026-07-30T05:22:52.002Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["migration-redirect-to-expanded-navigation-rail"],
+      "verified_states": ["deprecated"]
+    },
+    {
+      "name": "Toolbars",
+      "canonical_url": "https://m3.material.io/components/toolbars",
+      "guidelines_url": "https://m3.material.io/components/toolbars/guidelines",
+      "specs_url": "https://m3.material.io/components/toolbars/specs",
+      "source_updated": "2026-07-28T08:14:45.120Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["docked (64px)", "floating horizontal/vertical (64px)", "standard & vibrant", "replaces bottom-app-bar"],
+      "verified_states": ["enabled", "selected", "disabled"]
+    },
+    {
+      "name": "App bars",
+      "canonical_url": "https://m3.material.io/components/app-bars",
+      "guidelines_url": "https://m3.material.io/components/app-bars/guidelines",
+      "specs_url": "https://m3.material.io/components/app-bars/specs",
+      "source_updated": "2026-07-24T06:22:06.561Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["small", "medium flexible", "large flexible", "search app bar"],
+      "verified_states": ["resting (surface)", "scrolled (surface-container)"]
+    },
+    {
+      "name": "Lists",
+      "canonical_url": "https://m3.material.io/components/lists",
+      "guidelines_url": "https://m3.material.io/components/lists/guidelines",
+      "specs_url": "https://m3.material.io/components/lists/specs",
+      "source_updated": "2026-08-06T17:09:16.197Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["expressive segmented", "standard", "single/multi-select"],
+      "verified_states": ["enabled", "hovered", "focused", "selected", "disabled"]
+    },
+    {
+      "name": "Menus",
+      "canonical_url": "https://m3.material.io/components/menus",
+      "guidelines_url": "https://m3.material.io/components/menus/guidelines",
+      "specs_url": "https://m3.material.io/components/menus/specs",
+      "source_updated": "2026-07-28T07:32:19.493Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["vertical menu standard", "vertical menu vibrant", "grouped"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "selected", "disabled"]
+    },
+    {
+      "name": "Loading indicator",
+      "canonical_url": "https://m3.material.io/components/loading-indicator",
+      "guidelines_url": "https://m3.material.io/components/loading-indicator/guidelines",
+      "specs_url": "https://m3.material.io/components/loading-indicator/specs",
+      "source_updated": "2026-07-29T13:35:08.589Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["default (48px/38px)", "contained (primary-container)"],
+      "verified_states": ["animating", "reduced-motion static fallback"]
+    },
+    {
+      "name": "Progress indicators",
+      "canonical_url": "https://m3.material.io/components/progress-indicators",
+      "guidelines_url": "https://m3.material.io/components/progress-indicators/guidelines",
+      "specs_url": "https://m3.material.io/components/progress-indicators/specs",
+      "source_updated": "2026-07-29T13:37:52.778Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["linear flat", "linear wavy", "circular flat", "circular wavy", "determinate & indeterminate"],
+      "verified_states": ["active", "stop-indicator", "reduced-motion"]
+    },
+    {
+      "name": "Cards",
+      "canonical_url": "https://m3.material.io/components/cards",
+      "guidelines_url": "https://m3.material.io/components/cards/guidelines",
+      "specs_url": "https://m3.material.io/components/cards/specs",
+      "source_updated": "2026-07-24T06:14:10.548Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["elevated", "filled", "outlined", "expressive 28px radius"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "disabled"]
+    },
+    {
+      "name": "Text fields",
+      "canonical_url": "https://m3.material.io/components/text-fields",
+      "guidelines_url": "https://m3.material.io/components/text-fields/guidelines",
+      "specs_url": "https://m3.material.io/components/text-fields/specs",
+      "source_updated": "2026-09-08T08:21:17.878Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["filled", "outlined"],
+      "verified_states": ["enabled", "hovered", "focused", "error", "disabled"]
+    },
+    {
+      "name": "Switch",
+      "canonical_url": "https://m3.material.io/components/switch",
+      "guidelines_url": "https://m3.material.io/components/switch/guidelines",
+      "specs_url": "https://m3.material.io/components/switch/specs",
+      "source_updated": "2026-07-17T07:03:01.922Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["52x32px track", "16/24/28px handle morph", "optional handle icon"],
+      "verified_states": ["unselected", "selected", "pressed", "focused", "hovered", "disabled"]
+    },
+    {
+      "name": "Checkbox",
+      "canonical_url": "https://m3.material.io/components/checkbox",
+      "guidelines_url": "https://m3.material.io/components/checkbox/guidelines",
+      "specs_url": "https://m3.material.io/components/checkbox/specs",
+      "source_updated": "2026-08-12T09:53:04.800Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["unselected", "selected", "indeterminate"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "error", "disabled"]
+    },
+    {
+      "name": "Radio button",
+      "canonical_url": "https://m3.material.io/components/radio-button",
+      "guidelines_url": "https://m3.material.io/components/radio-button/guidelines",
+      "specs_url": "https://m3.material.io/components/radio-button/specs",
+      "source_updated": "2026-07-17T07:17:47.331Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["20px ring / 48px target"],
+      "verified_states": ["unselected", "selected", "hovered", "focused", "pressed", "disabled"]
+    },
+    {
+      "name": "Chips",
+      "canonical_url": "https://m3.material.io/components/chips",
+      "guidelines_url": "https://m3.material.io/components/chips/guidelines",
+      "specs_url": "https://m3.material.io/components/chips/specs",
+      "source_updated": "2026-07-17T07:05:14.328Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["assist", "filter", "input", "suggestion"],
+      "verified_states": ["enabled", "selected", "hovered", "focused", "pressed", "disabled"]
+    },
+    {
+      "name": "Dialogs",
+      "canonical_url": "https://m3.material.io/components/dialogs",
+      "guidelines_url": "https://m3.material.io/components/dialogs/guidelines",
+      "specs_url": "https://m3.material.io/components/dialogs/specs",
+      "source_updated": "2026-07-28T07:11:33.307Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["basic (280-560px, 28px corner)", "full-screen"],
+      "verified_states": ["open (32% scrim)", "action focus"]
+    },
+    {
+      "name": "Bottom sheets",
+      "canonical_url": "https://m3.material.io/components/bottom-sheets",
+      "guidelines_url": "https://m3.material.io/components/bottom-sheets/guidelines",
+      "specs_url": "https://m3.material.io/components/bottom-sheets/specs",
+      "source_updated": "2026-07-28T07:45:12.661Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["standard", "modal (<=640px, 28px top corner)"],
+      "verified_states": ["collapsed", "expanded", "scrim"]
+    },
+    {
+      "name": "Side sheets",
+      "canonical_url": "https://m3.material.io/components/side-sheets",
+      "guidelines_url": "https://m3.material.io/components/side-sheets/guidelines",
+      "specs_url": "https://m3.material.io/components/side-sheets/specs",
+      "source_updated": "2026-07-28T07:57:48.089Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["standard", "modal (256-400px)"],
+      "verified_states": ["open", "dismissed"]
+    },
+    {
+      "name": "Tabs",
+      "canonical_url": "https://m3.material.io/components/tabs",
+      "guidelines_url": "https://m3.material.io/components/tabs/guidelines",
+      "specs_url": "https://m3.material.io/components/tabs/specs",
+      "source_updated": "2026-07-17T07:03:01.541Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["primary (3px pill indicator)", "secondary (2px full-width indicator)"],
+      "verified_states": ["active", "inactive", "hovered", "focused", "pressed"]
+    },
+    {
+      "name": "Badges",
+      "canonical_url": "https://m3.material.io/components/badges",
+      "guidelines_url": "https://m3.material.io/components/badges/guidelines",
+      "specs_url": "https://m3.material.io/components/badges/specs",
+      "source_updated": "2026-07-17T06:58:42.753Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["small dot (6px)", "large count pill (16px, max 4 chars)"],
+      "verified_states": ["visible", "hidden when viewed"]
+    },
+    {
+      "name": "Snackbar",
+      "canonical_url": "https://m3.material.io/components/snackbar",
+      "guidelines_url": "https://m3.material.io/components/snackbar/guidelines",
+      "specs_url": "https://m3.material.io/components/snackbar/specs",
+      "source_updated": "2026-07-28T08:03:08.607Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["single-line (48px)", "two-line (68px)", "with action"],
+      "verified_states": ["visible", "dismissed"]
+    },
+    {
+      "name": "Tooltips",
+      "canonical_url": "https://m3.material.io/components/tooltips",
+      "guidelines_url": "https://m3.material.io/components/tooltips/guidelines",
+      "specs_url": "https://m3.material.io/components/tooltips/specs",
+      "source_updated": "2026-07-17T07:03:02.412Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["plain (inverse-surface)", "rich (surface-container)"],
+      "verified_states": ["visible on hover/focus"]
+    },
+    {
+      "name": "Carousel",
+      "canonical_url": "https://m3.material.io/components/carousel",
+      "guidelines_url": "https://m3.material.io/components/carousel/guidelines",
+      "specs_url": "https://m3.material.io/components/carousel/specs",
+      "source_updated": "2026-08-18T17:48:11.944Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["multi-browse", "uncontained", "uncontained multi-aspect", "hero", "center-aligned hero", "full-screen"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed"]
+    },
+    {
+      "name": "Divider",
+      "canonical_url": "https://m3.material.io/components/divider",
+      "guidelines_url": "https://m3.material.io/components/divider/guidelines",
+      "specs_url": "https://m3.material.io/components/divider/specs",
+      "source_updated": "2026-07-17T07:13:07.955Z",
+      "retrieved_date": "2026-11-19",
+      "platform": "Web",
+      "verified_variants": ["full-width (1px)", "inset (16px margin)"],
+      "verified_states": ["static"]
+    },
+    {
+      "name": "Sliders",
+      "canonical_url": "https://m3.material.io/components/sliders",
+      "guidelines_url": "https://m3.material.io/components/sliders/guidelines",
+      "specs_url": "https://m3.material.io/components/sliders/specs",
+      "retrieved_date": "2026-12-04",
+      "platform": "Web",
+      "verified_variants": ["XS (16px default)", "S (24px)", "M (40px)", "L (56px)", "XL (96px)", "horizontal/vertical", "stops", "centered", "range", "inset icon"],
+      "verified_states": ["enabled", "hovered", "focused", "pressed", "dragged", "disabled"]
+    },
+    {
+      "name": "Search",
+      "canonical_url": "https://m3.material.io/components/search",
+      "guidelines_url": "https://m3.material.io/components/search/guidelines",
+      "specs_url": "https://m3.material.io/components/search/specs",
+      "retrieved_date": "2026-12-04",
+      "platform": "Web",
+      "verified_variants": ["search bar (56px surface-container-high)", "docked search view", "full-screen search view"],
+      "verified_states": ["enabled", "hovered", "focused", "expanded", "disabled"]
+    },
+    {
+      "name": "Date pickers",
+      "canonical_url": "https://m3.material.io/components/date-pickers/overview",
+      "guidelines_url": "https://m3.material.io/components/date-pickers/guidelines",
+      "specs_url": "https://m3.material.io/components/date-pickers/specs",
+      "retrieved_date": "2026-12-04",
+      "platform": "Web",
+      "verified_variants": ["docked", "modal", "modal input", "date range"],
+      "verified_states": ["enabled", "selected", "range-selected", "today", "disabled"]
+    },
+    {
+      "name": "Time pickers",
+      "canonical_url": "https://m3.material.io/components/time-pickers/overview",
+      "guidelines_url": "https://m3.material.io/components/time-pickers/guidelines",
+      "specs_url": "https://m3.material.io/components/time-pickers/specs",
+      "retrieved_date": "2026-12-04",
+      "platform": "Web",
+      "verified_variants": ["dial", "keyboard input"],
+      "verified_states": ["enabled", "selected", "focused", "error"]
+    }
+  ],
+  "web_standards_and_platforms": [
+    {
+      "id": "wcag-22",
+      "title": "W3C Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "id": "wcag-22-target-size",
+      "title": "Understanding Success Criterion 2.5.8: Target Size (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "id": "wai-aria-menu-button",
+      "title": "WAI-ARIA Authoring Practices Guide: Menu Button Pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "id": "material-web-repo",
+      "title": "Material Web Components (maintenance mode status)",
+      "url": "https://github.com/material-components/material-web",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "id": "compose-material3-handoff",
+      "title": "Material 3 in Jetpack Compose (Android companion pointer)",
+      "url": "https://developer.android.com/develop/ui/compose/designsystems/material3",
+      "retrieved_date": "2026-12-03"
+    }
+  ],
+  "agent_skills_references": [
+    {
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "title": "Agent Skills authoring best practices",
+      "url": "https://agentskills.io/skill-creation/best-practices",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "title": "Optimizing skill descriptions",
+      "url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "title": "Evaluating skill output",
+      "url": "https://agentskills.io/skill-creation/evaluating-skills",
+      "retrieved_date": "2026-12-03"
+    },
+    {
+      "title": "OpenAI Codex skills guide",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "retrieved_date": "2026-12-03"
+    }
+  ],
+  "bundled_software_and_assets": [
+    {
+      "name": "@material/material-color-utilities",
+      "version": "0.4.0",
+      "license": "Apache-2.0",
+      "source_url": "https://github.com/material-foundation/material-color-utilities/tree/main/typescript",
+      "notice_path": "skills/material-3-expressive/LICENSES/material-color-utilities-APACHE-2.0.txt",
+      "bundled_into": "skills/material-3-expressive/scripts/generate-theme.mjs",
+      "build_tool": "esbuild@0.28.2 via tools/theme-generator/build.mjs (tested on Node v23.10.0, target node20)"
+    },
+    {
+      "name": "m3e-tokens.css",
+      "path": "skills/material-3-expressive/assets/m3e-tokens.css",
+      "license": "MIT",
+      "origin": "Framework-agnostic Material 3 Expressive CSS foundation tokens (colors using light-dark(), 30 type roles, spacing, 10-step corners, elevation, state opacities, and Google Web motion curves)."
+    },
+    {
+      "name": "agents/openai.yaml",
+      "path": "skills/material-3-expressive/agents/openai.yaml",
+      "license": "MIT",
+      "origin": "OpenAI Codex skill UI and invocation policy metadata."
+    },
+    {
+      "name": "Google Fonts variable typefaces and symbols",
+      "urls": [
+        "https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&display=swap",
+        "https://fonts.googleapis.com/css2?family=Roboto+Flex:GRAD,opsz,wdth,wght@-200..150,8..144,25..151,100..1000&display=swap",
+        "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=swap"
+      ],
+      "verified_date": "2026-12-04",
+      "notes": "All three CSS2 stylesheet URLs verified returning HTTP 200 live."
+    },
+    {
+      "name": "THIRD-PARTY-NOTICES.md",
+      "path": "skills/material-3-expressive/LICENSES/THIRD-PARTY-NOTICES.md",
+      "license": "MIT",
+      "origin": "Package attribution and third-party license summary."
+    }
+  ]
+}

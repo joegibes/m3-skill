@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcript — Studio Notes: Designing Tactile Interfaces with Mara Vance</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #faf8f4;
+      color: #1e1c19;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.0625rem;
+      line-height: 1.68;
+    }
+
+    .transcript-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #1e4b3c;
+      text-underline-offset: 3px;
+    }
+
+    .back-link:focus-visible {
+      outline: 3px solid #1e1c19;
+      outline-offset: 2px;
+    }
+
+    .transcript-kicker {
+      margin: 0 0 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6b4e2e;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.6vw, 2.25rem);
+      line-height: 1.2;
+    }
+
+    .clip-meta {
+      margin: 0 0 22px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9375rem;
+      color: #5b554c;
+    }
+
+    .audio-box {
+      margin: 0 0 28px;
+      padding: 16px;
+      border: 1px solid #dbd4c7;
+      border-radius: 6px;
+      background-color: #f4f0e8;
+    }
+
+    .audio-box p {
+      margin: 0 0 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      color: #3a352e;
+    }
+
+    .audio-box audio {
+      display: block;
+      width: 100%;
+    }
+
+    .transcript-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid #dbd4c7;
+    }
+
+    .transcript-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #dbd4c7;
+    }
+
+    .timestamp {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #6b4e2e;
+    }
+
+    .speaker {
+      display: block;
+      margin-bottom: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #1e1c19;
+    }
+
+    .utterance p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="transcript-shell">
+    <a class="back-link" href="host-page.html">&larr; Back to interview article</a>
+
+    <p class="transcript-kicker">Audio Transcript</p>
+    <h1>Studio Notes: Designing Tactile Interfaces with Mara Vance</h1>
+    <p class="clip-meta">Excerpt duration: 0:03.5 (3.5 seconds) · Recorded in Studio B</p>
+
+    <section class="audio-box" aria-label="Clip playback">
+      <p>Source clip: <a href="interview-clip.wav">interview-clip.wav</a> (22.05 kHz mono PCM)</p>
+      <audio controls preload="metadata" src="interview-clip.wav"></audio>
+    </section>
+
+    <ol class="transcript-list">
+      <li class="transcript-row">
+        <span class="timestamp">00:00.0</span>
+        <div class="utterance">
+          <span class="speaker">Studio Cue</span>
+          <p>[Warm two-note studio chime opens the interview excerpt.]</p>
+        </div>
+      </li>
+      <li class="transcript-row">
+        <span class="timestamp">00:00.8</span>
+        <div class="utterance">
+          <span class="speaker">Mara Vance</span>
+          <p>“A physical detent tells your hand what changed before you even look down.”</p>
+        </div>
+      </li>
+      <li class="transcript-row">
+        <span class="timestamp">00:02.1</span>
+        <div class="utterance">
+          <span class="speaker">Mara Vance</span>
+          <p>“Keep the resting state obvious once focus moves away.”</p>
+        </div>
+      </li>
+      <li class="transcript-row">
+        <span class="timestamp">00:03.5</span>
+        <div class="utterance">
+          <span class="speaker">End of Excerpt</span>
+          <p>[Fade out.]</p>
+        </div>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

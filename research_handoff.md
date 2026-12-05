@@ -1,6 +1,6 @@
 # Material 3 Expressive research handoff
 
-Start with the [project brief](user_request.md) and the [current architecture](architecture_spec.md). This file records the sources, useful review findings, and where to look in the local research. The project is at the architecture stage. The skill package and its release evaluations still need to be built.
+Start with the [project brief](user_request.md) and the [current architecture](architecture_spec.md). This file records the official sources, review findings, and local research inventory. **Status update (December 2026):** The standalone **Core + Web** skill (`skills/material-3-expressive/` v2) is implemented, synced against `m3.material.io` (including Interaction States, Content Design, Web spring/overshoot mechanics, Sliders, Search, and Date/Time Pickers), and validated (`tests/validate-skill.mjs`, `tests/browser-check.py`, `tests/check-m3e-page.py`, plus Gemini 4 Hydrogen High A/B visual evals); the native Android Jetpack Compose companion (`skills/material-3-compose/`) remains planned next.
 
 ## Where to check a design decision
 

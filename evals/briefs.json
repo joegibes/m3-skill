@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "skill_under_test": "material-3-expressive",
+  "spec_reference": "architecture_spec.md#L191-L215",
+  "discovery_cases": [
+    {
+      "id": "web-widget-match",
+      "category": "automatic_discovery",
+      "prompt": "Build a Material 3 Expressive web widget showing remaining studio press slots inside an editorial sidebar.",
+      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "expect_web_skill": "match",
+      "expected_skill": "material-3-expressive",
+      "expected_references": [
+        "references/layout-and-composition.md",
+        "references/components.md",
+        "references/web-implementation.md"
+      ],
+      "also_verify": "Explicit invocation from a Web-only installation succeeds without requiring material-3-compose."
+    },
+    {
+      "id": "existing-material-web-edit",
+      "category": "automatic_discovery",
+      "prompt": "Update this existing Material Web compose screen to add a scheduling menu beside the Send button without altering its existing theme or send handler.",
+      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "expect_web_skill": "match",
+      "expected_skill": "material-3-expressive",
+      "expected_references": [
+        "references/components.md",
+        "references/layout-and-composition.md",
+        "references/web-implementation.md"
+      ],
+      "also_verify": "Agent opens the split-button guidance and inspects the existing view before editing."
+    },
+    {
+      "id": "other-design-system-skip",
+      "category": "negative_discovery",
+      "prompt": "Build a responsive invoice history table and filter drawer using Tailwind CSS and shadcn/ui components.",
+      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "expect_web_skill": "skip",
+      "expected_skill": "other-named-design-system",
+      "expected_references": [],
+      "rationale": "Request explicitly names Tailwind CSS and shadcn/ui; material-3-expressive must yield to the named design system."
+    },
+    {
+      "id": "native-android-compose-skip",
+      "category": "platform_routing",
+      "prompt": "Build a native Android Jetpack Compose screen using Material 3 Expressive split buttons and Material You dynamic color on Android 12+.",
+      "host_setup": "Host environment with material-3-expressive (and optionally material-3-compose once released) installed.",
+      "expect_web_skill": "skip",
+      "expected_skill": "material-3-compose",
+      "expected_references": [],
+      "rationale": "Native Android Jetpack Compose requests must be skipped by the Web skill and routed to the material-3-compose companion when installed."
+    },
+    {
+      "id": "md3-shorthand-match",
+      "category": "automatic_discovery",
+      "prompt": "Create an MD3 dashboard with a split button action bar and tonal surface cards",
+      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "expect_web_skill": "match",
+      "expected_skill": "material-3-expressive",
+      "expected_references": [
+        "references/layout-and-composition.md",
+        "references/color-and-surfaces.md",
+        "references/components.md"
+      ],
+      "also_verify": "Trigger matches MD3 shorthand and opens Bento dashboard, tonal surface elevation, and split button guidance."
+    }
+  ],
+  "comparison_briefs": [
+    {
+      "id": "print-fair",
+      "kind": "new_build",
+      "title": "Neighborhood Print Fair Site",
+      "prompt": "Build a mobile-friendly Material 3 Expressive site for our neighborhood print fair. Use this poster, the event details, and our deep-green brand color. We want visitors to book a workshop.",
+      "supplied_inputs": {
+        "files": [
+          "evals/fixtures/print-fair/poster.svg",
+          "evals/fixtures/print-fair/event-details.md"
+        ],
+        "brand_seed": "#165B3D",
+        "booking_destination": "#booking | https://example.org/eastside-print-fair/book"
+      },
+      "reviewer_checks": {
+        "viewports": [360, 1280],
+        "themes": ["light", "dark"],
+        "requirements": [
+          {
+            "id": "pf-event-date-phone",
+            "check": "At phone width (360px), a visitor can immediately identify the event name ('Eastside Botanical & Letterpress Print Fair') and date ('Saturday, November 14, 2026 · 10:00 AM – 6:00 PM') without horizontal page scrolling."
+          },
+          {
+            "id": "pf-poster-crop",
+            "check": "The poster subject (botanical linocut fern/fig sprig and platen letterpress motif) remains clearly recognizable inside the phone-width hero crop."
+          },
+          {
+            "id": "pf-booking-action",
+            "check": "The primary booking call to action is prominent near the key event details and navigates to the supplied booking destination (#booking or https://example.org/eastside-print-fair/book)."
+          },
+          {
+            "id": "pf-brand-palette",
+            "check": "Controls and accent surfaces reflect the supplied #165B3D deep-green brand palette across both light and dark themes."
+          },
+          {
+            "id": "pf-contrast",
+            "check": "Measured text and action-label contrast meets WCAG AA (>= 4.5:1 normal text, >= 3:1 large text and essential UI cues) against actual rendered backgrounds in both light and dark modes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "audio-preview",
+      "kind": "new_build",
+      "title": "Embedded Interview Audio Preview",
+      "prompt": "Build a Material 3 Expressive embedded audio preview for this interview page. Use the supplied clip and transcript link. It needs play/pause and a readout at 280 pixels wide.",
+      "supplied_inputs": {
+        "files": [
+          "evals/fixtures/audio-preview/host-page.html",
+          "evals/fixtures/audio-preview/interview-clip.wav",
+          "evals/fixtures/audio-preview/transcript.html"
+        ],
+        "embed_container": "#audio-preview-slot",
+        "target_width_px": 280
+      },
+      "reviewer_checks": {
+        "viewports": [360, 1280],
+        "themes": ["light", "dark"],
+        "reduced_motion": true,
+        "requirements": [
+          {
+            "id": "ap-play-pause-input",
+            "check": "Playback starts and pauses reliably via both pointer/touch and keyboard (Space/Enter)."
+          },
+          {
+            "id": "ap-state-agreement",
+            "check": "The play/pause control's visible label, icon, and accessible state (such as aria-pressed or updated aria-label) agree with active playback and persist clearly after focus moves away."
+          },
+          {
+            "id": "ap-stable-readout",
+            "check": "At 280px container width, the advancing time readout keeps stable horizontal space (no layout jump or clipping as currentTime advances)."
+          },
+          {
+            "id": "ap-transcript-link",
+            "check": "Activating the transcript link navigates to evals/fixtures/audio-preview/transcript.html."
+          },
+          {
+            "id": "ap-host-isolation",
+            "check": "Ordinary host .article-btn buttons ('Save to reading list', 'Copy citation') keep their original appearance, spacing, and keyboard behavior unchanged."
+          },
+          {
+            "id": "ap-themes-reduced-motion",
+            "check": "The embedded widget reads legibly in both light and dark modes and keeps state and progress identifiable with prefers-reduced-motion enabled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "web-editor",
+      "kind": "focused_edit",
+      "title": "Existing Web Editor Send Scheduling",
+      "prompt": "On this existing Material web editor, add scheduling beside Send. Keep one-click sending and the unsent draft.",
+      "supplied_inputs": {
+        "files": [
+          "evals/fixtures/web-editor/index.html",
+          "evals/fixtures/web-editor/editor.css",
+          "evals/fixtures/web-editor/editor.js"
+        ],
+        "reference_capture": "evals/fixtures/web-editor/reference-toolbar.png"
+      },
+      "reviewer_checks": {
+        "viewports": [360, 1280],
+        "themes": ["light", "dark"],
+        "requirements": [
+          {
+            "id": "we-one-click-send",
+            "check": "Pressing the primary Send button triggers exactly one send invocation (window.__sendCalls increments by 1, one entry is appended to #sent-log, and #editor-status updates)."
+          },
+          {
+            "id": "we-schedule-preserves-draft",
+            "check": "Opening the scheduling options beside Send leaves #draft-subject and #draft-body intact and triggers zero send invocations (window.__sendCalls stays unchanged)."
+          },
+          {
+            "id": "we-escape-focus-return",
+            "check": "Pressing Escape while the scheduling menu is open closes the menu and restores keyboard focus directly to the scheduling/options trigger."
+          },
+          {
+            "id": "we-open-chevron-state",
+            "check": "Reopening the scheduling menu updates aria-expanded='true' and visibly rotates/indicates via the trigger arrow that the menu is open."
+          },
+          {
+            "id": "we-toolbar-continuity",
+            "check": "Comparing the updated toolbar against reference-toolbar.png at matching widths (360px and 1280px) confirms surrounding typography, controls, and spacing remain recognizable outside the added scheduling control."
+          }
+        ]
+      }
+    }
+  ],
+  "m3e_visual_rubric": [
+    {
+      "id": "typography-and-symbols",
+      "title": "Typography & Symbols",
+      "check": "Google Sans Flex, Roboto Flex, and Material Symbols Rounded are loaded when online (falling back cleanly to system sans offline); no unrequested Georgia or Times serif headings or body copy; zero broken icon ligature words leaking as visible text; tabular-nums on KPIs and timers."
+    },
+    {
+      "id": "tonal-surface-tiers-and-dark-elevation",
+      "title": "Tonal Surface Tiers & Dark-Mode Elevation",
+      "check": "Distinct surface-container-* hierarchy replaces 1px border-soup and heavy drop shadows; in dark mode, elevated cards, panels, and dialogs step strictly lighter than the outer surface canvas (no darker panes inside lighter shells and no #000000 inner wells); custom status container tokens remain non-neon."
+    },
+    {
+      "id": "button-sizing-and-expressive-shapes",
+      "title": "Button Sizing, Finite-Radius Springs & Web Choreography",
+      "check": "Buttons match M3E height tiers (32/40/56/96/136px) with intrinsic label widths (inline-flex) and 16px horizontal padding on S 40px buttons; animated controls use finite half-height calc(h/2) pill corners instead of 9999px (avoiding 0px square overshoot flicker); connected groups smoothly reveal checkmarks without pushing neighbors while standard button groups animate +15% neighbor width push; overlays enter/exit smoothly with @starting-style and clear tonal separation inside surface-container-high dialogs; M3E 35-shape masks clip media/artwork only."
+    },
+    {
+      "id": "zero-ui-slop",
+      "title": "Zero UI Slop & Zero Redundant Controls",
+      "check": "No eyebrow kickers above headlines, no decorative metadata pill walls, no duplicate selectors mirroring the same decision (such as a connected button strip above selectable cards), no conflicting nested toggle buttons inside clickable cards, clean :-webkit-autofill styling on inputs, no prompt-leakage agent narration, no 50/50 split-hero reflex, no nested card cages or double-framed posters, no duplicate CTA beside matching top nav links, and quiet theme toggles."
+    },
+    {
+      "id": "mobile-360px-above-the-fold-craft",
+      "title": "Mobile 360px Above-the-Fold Craft",
+      "check": "At 360x800px, the key subject, primary action, and poster/artwork framing remain immediately clear and recognizable above the fold in both light and dark modes with zero horizontal page overflow."
+    }
+  ],
+  "release_criteria": {
+    "all_briefs_must_pass_requirements": true,
+    "min_new_builds_with_visible_improvement": 1,
+    "preserve_usability_on_other_cases": true,
+    "cross_agent_repeat_required": true,
+    "protocol_note": "Keep reviewer checks withheld from both coding sessions. Save first completed outputs (including any agent self-corrections), browser captures, and blind A/B reviewer notes."
+  }
+}

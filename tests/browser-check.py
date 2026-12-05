@@ -1,0 +1,772 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#   "playwright",
+# ]
+# ///
+"""Headless Chromium Playwright verification suite for Material 3 Expressive v2 tokens & theme generator."""
+
+from __future__ import annotations
+
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any, Iterator
+
+from playwright.sync_api import Browser, BrowserContext, Locator, Page, sync_playwright
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SKILL_DIR = REPO_ROOT / "skills" / "material-3-expressive"
+TOKENS_CSS = SKILL_DIR / "assets" / "m3e-tokens.css"
+GENERATOR_SCRIPT = SKILL_DIR / "scripts" / "generate-theme.mjs"
+
+SEED_CASES: list[tuple[str, str]] = [
+    ("#3B5BA9", "expressive"),
+    ("#165B3D", "expressive"),
+    ("#006B61", "tonal-spot"),
+    ("#B43E1A", "fidelity"),
+]
+
+CONTRAST_PAIRS: list[tuple[str, str]] = [
+    ("--md-sys-color-primary", "--md-sys-color-on-primary"),
+    ("--md-sys-color-primary-container", "--md-sys-color-on-primary-container"),
+    ("--md-sys-color-secondary", "--md-sys-color-on-secondary"),
+    ("--md-sys-color-secondary-container", "--md-sys-color-on-secondary-container"),
+    ("--md-sys-color-tertiary", "--md-sys-color-on-tertiary"),
+    ("--md-sys-color-tertiary-container", "--md-sys-color-on-tertiary-container"),
+    ("--md-sys-color-surface", "--md-sys-color-on-surface"),
+    ("--md-sys-color-error", "--md-sys-color-on-error"),
+    ("--md-sys-color-error-container", "--md-sys-color-on-error-container"),
+    ("--md-custom-color-success", "--md-custom-color-on-success"),
+    ("--md-custom-color-success-container", "--md-custom-color-on-success-container"),
+    ("--md-custom-color-warning", "--md-custom-color-on-warning"),
+    ("--md-custom-color-warning-container", "--md-custom-color-on-warning-container"),
+]
+
+ELEVATION_ROLES: list[str] = [
+    "--md-sys-color-surface",
+    "--md-sys-color-surface-container-low",
+    "--md-sys-color-surface-container",
+    "--md-sys-color-surface-container-high",
+    "--md-sys-color-surface-container-highest",
+]
+
+MOTION_DURATION_TOKENS: list[tuple[str, str]] = [
+    ("--md-sys-motion-duration-spatial-fast", "350ms"),
+    ("--md-sys-motion-duration-spatial-default", "500ms"),
+    ("--md-sys-motion-duration-spatial-slow", "650ms"),
+    ("--md-sys-motion-duration-effects-fast", "150ms"),
+    ("--md-sys-motion-duration-effects-default", "200ms"),
+    ("--md-sys-motion-duration-effects-slow", "300ms"),
+    ("--md-sys-motion-duration-standard-spatial-fast", "350ms"),
+]
+
+
+class PageSession:
+    """Tracks console errors, uncaught pageerrors, and failed requests for one page."""
+
+    def __init__(self, page: Page, label: str) -> None:
+        self.page = page
+        self.label = label
+        self.errors: list[str] = []
+        page.on("pageerror", self._on_pageerror)
+        page.on("console", self._on_console)
+        page.on("requestfailed", self._on_requestfailed)
+
+    def _on_pageerror(self, err: Any) -> None:
+        self.errors.append(f"[{self.label}] pageerror: {err}")
+
+    def _on_console(self, msg: Any) -> None:
+        if msg.type == "error":
+            self.errors.append(f"[{self.label}] console.error: {msg.text}")
+
+    def _on_requestfailed(self, req: Any) -> None:
+        self.errors.append(f"[{self.label}] requestfailed: {req.url} ({req.failure})")
+
+    def assert_clean(self) -> None:
+        if self.errors:
+            raise AssertionError("Runtime errors detected:\n  " + "\n  ".join(self.errors))
+
+
+@contextmanager
+def open_html_file(
+    browser: Browser,
+    html_path: Path,
+    label: str,
+    width: int = 1280,
+    height: int = 900,
+    color_scheme: str = "light",
+    reduced_motion: str = "no-preference",
+) -> Iterator[tuple[BrowserContext, PageSession]]:
+    context = browser.new_context(
+        viewport={"width": width, "height": height},
+        color_scheme=color_scheme,
+        reduced_motion=reduced_motion,
+    )
+    page = context.new_page()
+    session = PageSession(page, f"{label}/{color_scheme}/{reduced_motion}")
+    try:
+        page.goto(html_path.resolve().as_uri(), wait_until="load")
+        session.assert_clean()
+        yield context, session
+        session.assert_clean()
+    finally:
+        context.close()
+
+
+def parse_css_color(color_str: str) -> tuple[float, float, float, float]:
+    """Parse computed CSS color string into (r, g, b, a) with RGB in [0, 255], alpha in [0, 1]."""
+    s = color_str.strip().lower()
+    if s == "transparent":
+        return (0.0, 0.0, 0.0, 0.0)
+
+    rgb_match = re.match(r"^rgba?\((.+)\)$", s)
+    if rgb_match:
+        inner = rgb_match.group(1).strip()
+        if "/" in inner:
+            rgb_part, alpha_part = inner.split("/", 1)
+            parts = rgb_part.replace(",", " ").split()
+            a_str = alpha_part.strip()
+            alpha = float(a_str[:-1]) / 100.0 if a_str.endswith("%") else float(a_str)
+        else:
+            parts = [p.strip() for p in inner.replace(",", " ").split()]
+            alpha = float(parts[3]) if len(parts) == 4 else 1.0
+        return (
+            float(parts[0]),
+            float(parts[1]),
+            float(parts[2]),
+            max(0.0, min(1.0, alpha)),
+        )
+
+    srgb_match = re.match(r"^color\(srgb\s+(.+)\)$", s)
+    if srgb_match:
+        inner = srgb_match.group(1).strip()
+        if "/" in inner:
+            rgb_part, alpha_part = inner.split("/", 1)
+            parts = rgb_part.split()
+            a_str = alpha_part.strip()
+            alpha = float(a_str[:-1]) / 100.0 if a_str.endswith("%") else float(a_str)
+        else:
+            parts = inner.split()
+            alpha = 1.0
+        return (
+            float(parts[0]) * 255.0,
+            float(parts[1]) * 255.0,
+            float(parts[2]) * 255.0,
+            max(0.0, min(1.0, alpha)),
+        )
+
+    raise ValueError(f"Unsupported computed CSS color format: {color_str!r}")
+
+
+def alpha_composite(
+    fg: tuple[float, float, float, float], bg: tuple[float, float, float, float]
+) -> tuple[float, float, float, float]:
+    """Porter-Duff source-over composite fg over bg."""
+    fa = fg[3]
+    ba = bg[3]
+    out_a = fa + ba * (1.0 - fa)
+    if out_a <= 0.0:
+        return (0.0, 0.0, 0.0, 0.0)
+    return (
+        (fg[0] * fa + bg[0] * ba * (1.0 - fa)) / out_a,
+        (fg[1] * fa + bg[1] * ba * (1.0 - fa)) / out_a,
+        (fg[2] * fa + bg[2] * ba * (1.0 - fa)) / out_a,
+        out_a,
+    )
+
+
+def relative_luminance(rgb: tuple[float, float, float]) -> float:
+    """Compute exact WCAG 2.2 relative luminance from sRGB 0..255 tuple."""
+
+    def linearize(channel_8bit: float) -> float:
+        c = max(0.0, min(1.0, channel_8bit / 255.0))
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    r = linearize(rgb[0])
+    g = linearize(rgb[1])
+    b = linearize(rgb[2])
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast_ratio(
+    fg_rgb: tuple[float, float, float], bg_rgb: tuple[float, float, float]
+) -> float:
+    """Compute WCAG 2.2 contrast ratio between two opaque sRGB tuples."""
+    l1 = relative_luminance(fg_rgb)
+    l2 = relative_luminance(bg_rgb)
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
+def lab_chroma(rgb: tuple[float, float, float]) -> float:
+    """Compute CIE L*a*b* chroma C*ab from sRGB 0..255 tuple."""
+
+    def linearize(c8: float) -> float:
+        c = max(0.0, min(1.0, c8 / 255.0))
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    r = linearize(rgb[0])
+    g = linearize(rgb[1])
+    b = linearize(rgb[2])
+    x = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047
+    y = (r * 0.2126729 + g * 0.7151522 + b * 0.0721750) / 1.0
+    z = (r * 0.0193339 + g * 0.1191920 + b * 0.9503041) / 1.08883
+
+    def f(t: float) -> float:
+        return t ** (1.0 / 3.0) if t > 0.008856 else (7.787 * t + 16.0 / 116.0)
+
+    fx, fy, fz = f(x), f(y), f(z)
+    a = 500.0 * (fx - fy)
+    b_star = 200.0 * (fy - fz)
+    return math.hypot(a, b_star)
+
+
+def hsv_saturation(rgb: tuple[float, float, float]) -> float:
+    r, g, b = (c / 255.0 for c in rgb)
+    mx = max(r, g, b)
+    mn = min(r, g, b)
+    return 0.0 if mx == 0.0 else (mx - mn) / mx
+
+
+def rgb_to_hex(rgb: tuple[float, float, float]) -> str:
+    r = max(0, min(255, round(rgb[0])))
+    g = max(0, min(255, round(rgb[1])))
+    b = max(0, min(255, round(rgb[2])))
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
+def resolve_effective_colors(
+    locator: Locator,
+) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
+    """Resolve computed foreground and effective opaque background via ancestor compositing."""
+    info = locator.evaluate(
+        """(el) => {
+          const cs = getComputedStyle(el);
+          const bgChain = [];
+          let cur = el;
+          while (cur) {
+            bgChain.push(getComputedStyle(cur).backgroundColor);
+            cur = cur.parentElement;
+          }
+          return { fg: cs.color, bgChain };
+        }"""
+    )
+    eff_bg: tuple[float, float, float, float] = (255.0, 255.0, 255.0, 1.0)
+    for bg_str in reversed(info["bgChain"]):
+        layer = parse_css_color(bg_str)
+        if layer[3] >= 0.9999:
+            eff_bg = (layer[0], layer[1], layer[2], 1.0)
+        elif layer[3] > 0.0:
+            eff_bg = alpha_composite(layer, eff_bg)
+
+    fg_raw = parse_css_color(info["fg"])
+    eff_fg = alpha_composite(fg_raw, eff_bg) if fg_raw[3] < 0.9999 else fg_raw
+    return (eff_fg[:3], eff_bg[:3])
+
+
+def run_generator(args: list[str]) -> str:
+    proc = subprocess.run(
+        ["node", str(GENERATOR_SCRIPT), *args],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return proc.stdout
+
+
+def build_seed_harness_html(tmp_dir: Path, name: str, theme_css_path: Path | None) -> Path:
+    theme_link = (
+        f'<link rel="stylesheet" href="{theme_css_path.resolve().as_uri()}">'
+        if theme_css_path is not None
+        else ""
+    )
+    pair_blocks = "\n".join(
+        f'  <div class="pair" data-bg="{bg}" data-fg="{fg}" '
+        f'style="background-color: var({bg}); color: var({fg}); padding: 12px 16px;">'
+        f"{bg} / {fg}</div>"
+        for bg, fg in CONTRAST_PAIRS
+    )
+    elev_blocks = "\n".join(
+        f'  <div class="elev" data-role="{role}" '
+        f'style="background-color: var({role}); color: var(--md-sys-color-on-surface); padding: 12px 16px;">'
+        f"{role}</div>"
+        for role in ELEVATION_ROLES
+    )
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{name}</title>
+  <link rel="stylesheet" href="{TOKENS_CSS.resolve().as_uri()}">
+  {theme_link}
+  <style>
+    body {{
+      margin: 0;
+      padding: 24px;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--md-ref-typeface-plain);
+    }}
+    #primary-cta {{
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border: none;
+    }}
+  </style>
+</head>
+<body>
+  <button id="primary-cta" type="button">Continue</button>
+  <section id="contrast-pairs">
+{pair_blocks}
+  </section>
+  <section id="elevation-tiers">
+{elev_blocks}
+  </section>
+</body>
+</html>
+"""
+    out_path = tmp_dir / f"{name}.html"
+    out_path.write_text(html, encoding="utf-8")
+    return out_path
+
+
+def verify_light_dark_states(browser: Browser, tmp_dir: Path) -> str:
+    html_path = build_seed_harness_html(tmp_dir, "tokens-states", None)
+
+    # 1. OS light
+    with open_html_file(browser, html_path, "tokens", color_scheme="light") as (_ctx, session):
+        page = session.page
+        _, surface_light = resolve_effective_colors(page.locator("body"))
+        _, cta_light = resolve_effective_colors(page.locator("#primary-cta"))
+        assert rgb_to_hex(surface_light) == "#faf8ff", f"Expected #faf8ff, got {rgb_to_hex(surface_light)}"
+        assert rgb_to_hex(cta_light) == "#3c5caa", f"Expected #3c5caa, got {rgb_to_hex(cta_light)}"
+
+        # 4. data-theme="dark" overriding light OS
+        page.evaluate("() => document.documentElement.setAttribute('data-theme', 'dark')")
+        page.wait_for_timeout(40)
+        _, surface_forced_dark = resolve_effective_colors(page.locator("body"))
+        _, cta_forced_dark = resolve_effective_colors(page.locator("#primary-cta"))
+        assert rgb_to_hex(surface_forced_dark) == "#090e1b", (
+            f"data-theme='dark' override failed: {rgb_to_hex(surface_forced_dark)}"
+        )
+        assert rgb_to_hex(cta_forced_dark) == "#afc2fe", (
+            f"data-theme='dark' CTA override failed: {rgb_to_hex(cta_forced_dark)}"
+        )
+
+    # 2. OS dark
+    with open_html_file(browser, html_path, "tokens", color_scheme="dark") as (_ctx, session):
+        page = session.page
+        _, surface_dark = resolve_effective_colors(page.locator("body"))
+        _, cta_dark = resolve_effective_colors(page.locator("#primary-cta"))
+        assert rgb_to_hex(surface_dark) == "#090e1b", f"Expected #090e1b, got {rgb_to_hex(surface_dark)}"
+        assert rgb_to_hex(cta_dark) == "#afc2fe", f"Expected #afc2fe, got {rgb_to_hex(cta_dark)}"
+
+        # 3. data-theme="light" overriding dark OS
+        page.evaluate("() => document.documentElement.setAttribute('data-theme', 'light')")
+        page.wait_for_timeout(40)
+        _, surface_forced_light = resolve_effective_colors(page.locator("body"))
+        _, cta_forced_light = resolve_effective_colors(page.locator("#primary-cta"))
+        assert rgb_to_hex(surface_forced_light) == "#faf8ff", (
+            f"data-theme='light' override failed: {rgb_to_hex(surface_forced_light)}"
+        )
+        assert rgb_to_hex(cta_forced_light) == "#3c5caa", (
+            f"data-theme='light' CTA override failed: {rgb_to_hex(cta_forced_light)}"
+        )
+
+    return "4/4 states verified (#faf8ff <-> #090e1b, #3c5caa <-> #afc2fe)"
+
+
+def verify_dark_tonal_elevation(browser: Browser, tmp_dir: Path) -> str:
+    summaries: list[str] = []
+    for idx, (seed, scheme) in enumerate(SEED_CASES):
+        css_text = run_generator(["--seed", seed, "--scheme", scheme])
+        css_path = tmp_dir / f"elev-{idx}.css"
+        css_path.write_text(css_text, encoding="utf-8")
+        html_path = build_seed_harness_html(tmp_dir, f"elev-{idx}", css_path)
+
+        with open_html_file(browser, html_path, f"elev-{seed}", color_scheme="dark") as (_ctx, session):
+            page = session.page
+            lums: list[tuple[str, float, str]] = []
+            for role in ELEVATION_ROLES:
+                loc = page.locator(f'.elev[data-role="{role}"]')
+                _, bg_rgb = resolve_effective_colors(loc)
+                lums.append((role.removeprefix("--md-sys-color-"), relative_luminance(bg_rgb), rgb_to_hex(bg_rgb)))
+
+            for i in range(len(lums) - 1):
+                cur_name, cur_l, cur_hex = lums[i]
+                nxt_name, nxt_l, nxt_hex = lums[i + 1]
+                assert cur_l < nxt_l, (
+                    f"{seed}/{scheme} dark elevation not strictly increasing: "
+                    f"{cur_name}={cur_hex}(L={cur_l:.5f}) >= {nxt_name}={nxt_hex}(L={nxt_l:.5f})"
+                )
+            summaries.append(f"{seed}/{scheme}({lums[0][2]}<{lums[-1][2]})")
+
+    return "; ".join(summaries)
+
+
+def verify_wcag_contrast_all_seeds(browser: Browser, tmp_dir: Path) -> str:
+    total_checks = 0
+    min_ratio = 999.0
+    min_desc = ""
+
+    for idx, (seed, scheme) in enumerate(SEED_CASES):
+        css_text = run_generator(["--seed", seed, "--scheme", scheme])
+        css_path = tmp_dir / f"contrast-{idx}.css"
+        css_path.write_text(css_text, encoding="utf-8")
+        html_path = build_seed_harness_html(tmp_dir, f"contrast-{idx}", css_path)
+
+        for mode in ("light", "dark"):
+            with open_html_file(browser, html_path, f"contrast-{seed}", color_scheme=mode) as (_ctx, session):
+                page = session.page
+                for bg_var, fg_var in CONTRAST_PAIRS:
+                    loc = page.locator(f'.pair[data-bg="{bg_var}"]')
+                    fg_rgb, bg_rgb = resolve_effective_colors(loc)
+                    ratio = contrast_ratio(fg_rgb, bg_rgb)
+                    total_checks += 1
+                    if ratio < min_ratio:
+                        min_ratio = ratio
+                        min_desc = f"{seed}/{scheme}/{mode} {bg_var}"
+                    assert ratio >= 4.5, (
+                        f"Contrast < 4.5:1 for {seed}/{scheme}/{mode} {fg_var} on {bg_var}: "
+                        f"{ratio:.2f}:1 (fg={rgb_to_hex(fg_rgb)}, bg={rgb_to_hex(bg_rgb)})"
+                    )
+
+    return f"{total_checks} rendered pairs >= 4.5:1 (min={min_ratio:.2f}:1 at {min_desc})"
+
+
+def verify_non_neon_custom_success(browser: Browser, tmp_dir: Path) -> str:
+    checked: list[str] = []
+    for idx, seed in enumerate(["#165B3D", "#3B5BA9", "#006B61"]):
+        css_text = run_generator(["--seed", seed, "--scheme", "expressive"])
+        css_path = tmp_dir / f"custom-{idx}.css"
+        css_path.write_text(css_text, encoding="utf-8")
+        html_path = build_seed_harness_html(tmp_dir, f"custom-{idx}", css_path)
+
+        for mode in ("light", "dark"):
+            with open_html_file(browser, html_path, f"custom-{seed}", color_scheme=mode) as (_ctx, session):
+                page = session.page
+                loc = page.locator('.pair[data-bg="--md-custom-color-success-container"]')
+                _, bg_rgb = resolve_effective_colors(loc)
+                bg_hex = rgb_to_hex(bg_rgb)
+                chroma = lab_chroma(bg_rgb)
+                g_minus_r = bg_rgb[1] - bg_rgb[0]
+                assert chroma <= 32.0, (
+                    f"{seed} {mode} success-container {bg_hex} CIE Lab chroma {chroma:.2f} > 32.0"
+                )
+                assert g_minus_r <= 70.0, (
+                    f"{seed} {mode} success-container {bg_hex} G-R={g_minus_r:.1f} > 70 (neon green)"
+                )
+                if mode == "light":
+                    sat = hsv_saturation(bg_rgb)
+                    assert sat <= 0.30, (
+                        f"{seed} light success-container {bg_hex} HSV saturation {sat:.3f} > 0.30"
+                    )
+                    checked.append(f"{seed}={bg_hex}(C={chroma:.1f})")
+
+    return f"light & dark non-neon verified: {', '.join(checked)}"
+
+
+def verify_tailwind_and_host_isolation(browser: Browser, tmp_dir: Path) -> str:
+    # Part A: Tailwind v4 @theme CSS parsing sanity
+    tw_css = run_generator(["--seed", "#165B3D", "--format", "tailwind"])
+    tw_path = tmp_dir / "theme-tailwind.css"
+    tw_path.write_text(tw_css, encoding="utf-8")
+
+    # Verify @theme block maps all 53 --color-* vars cleanly when evaluated as CSS custom properties
+    tw_as_root_css = re.sub(r"@theme\s*\{", ":root {", tw_css)
+    tw_eval_path = tmp_dir / "theme-tailwind-eval.css"
+    tw_eval_path.write_text(tw_as_root_css, encoding="utf-8")
+
+    tw_html = tmp_dir / "tailwind-sanity.html"
+    tw_html.write_text(
+        f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tailwind v4 @theme sanity</title>
+  <link rel="stylesheet" href="{TOKENS_CSS.resolve().as_uri()}">
+  <link rel="stylesheet" href="{tw_path.resolve().as_uri()}">
+</head>
+<body style="background-color: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);">
+  <div id="tw-primary" style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">Primary</div>
+</body>
+</html>
+""",
+        encoding="utf-8",
+    )
+
+    with open_html_file(browser, tw_html, "tailwind-raw", color_scheme="light") as (_ctx, session):
+        page = session.page
+        _, p_rgb = resolve_effective_colors(page.locator("#tw-primary"))
+        assert rgb_to_hex(p_rgb) != "#3c5caa", (
+            "Tailwind CSS output failed to override default #3B5BA9 primary with #165B3D primary"
+        )
+        tw_check = page.evaluate(
+            """(text) => {
+              const style = document.createElement('style');
+              style.textContent = text;
+              document.head.appendChild(style);
+              const cs = getComputedStyle(document.documentElement);
+              return {
+                colorPrimary: cs.getPropertyValue('--color-primary').trim(),
+                colorSuccessContainer: cs.getPropertyValue('--color-success-container').trim(),
+                colorSurfaceHighest: cs.getPropertyValue('--color-surface-container-highest').trim()
+              };
+            }""",
+            tw_as_root_css,
+        )
+        assert tw_check["colorPrimary"].startswith("light-dark("), (
+            f"@theme --color-primary failed to resolve: {tw_check}"
+        )
+        assert tw_check["colorSuccessContainer"].startswith("light-dark("), (
+            f"@theme --color-success-container failed to resolve: {tw_check}"
+        )
+        assert tw_check["colorSurfaceHighest"].startswith("light-dark("), (
+            f"@theme --color-surface-container-highest failed to resolve: {tw_check}"
+        )
+
+    # Part B: --root .m3e host isolation
+    scoped_css = run_generator(["--seed", "#165B3D", "--root", ".m3e"])
+    scoped_path = tmp_dir / "theme-scoped.css"
+    scoped_path.write_text(scoped_css, encoding="utf-8")
+
+    host_html = tmp_dir / "host-isolation.html"
+    host_html.write_text(
+        f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Host isolation</title>
+  <style id="host-styles">
+    body {{
+      margin: 24px;
+      font-family: Georgia, serif;
+      background-color: #faf5eb;
+      color: #202020;
+    }}
+    .host-btn {{
+      font-family: Georgia, serif;
+      font-size: 16px;
+      padding: 11px 19px;
+      border: 2px solid #786e5a;
+      border-radius: 3px;
+      background-color: #fff8dc;
+      color: #1a1a1a;
+    }}
+  </style>
+  <link id="m3e-scoped-css" rel="stylesheet" href="{scoped_path.resolve().as_uri()}">
+  <style id="m3e-widget-styles">
+    .m3e {{
+      font-family: "Google Sans Flex", "Roboto Flex", system-ui, sans-serif;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      padding: 16px;
+      border-radius: 20px;
+    }}
+    .m3e-action {{
+      height: 40px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }}
+  </style>
+</head>
+<body>
+  <button class="host-btn" type="button">Host action</button>
+  <section class="m3e">
+    <button class="m3e-action" type="button">M3E action</button>
+  </section>
+</body>
+</html>
+""",
+        encoding="utf-8",
+    )
+
+    with open_html_file(browser, host_html, "host-isolation", color_scheme="light") as (_ctx, session):
+        page = session.page
+        host_props_js = """() => {
+          const btn = document.querySelector('.host-btn');
+          const cs = getComputedStyle(btn);
+          return {
+            fontFamily: cs.fontFamily,
+            paddingTop: cs.paddingTop,
+            paddingRight: cs.paddingRight,
+            paddingBottom: cs.paddingBottom,
+            paddingLeft: cs.paddingLeft,
+            borderTopWidth: cs.borderTopWidth,
+            borderTopColor: cs.borderTopColor,
+            borderRadius: cs.borderRadius,
+            backgroundColor: cs.backgroundColor,
+            color: cs.color
+          };
+        }"""
+
+        host_with_m3e = page.evaluate(host_props_js)
+        page.evaluate("() => { document.getElementById('m3e-scoped-css').disabled = true; }")
+        page.wait_for_timeout(30)
+        host_without_m3e = page.evaluate(host_props_js)
+        assert host_with_m3e == host_without_m3e, (
+            f".host-btn style mutated when .m3e theme CSS loaded: {host_with_m3e} != {host_without_m3e}"
+        )
+
+        page.evaluate("() => { document.getElementById('m3e-scoped-css').disabled = false; }")
+        page.wait_for_timeout(30)
+
+        _, m3e_light_surface = resolve_effective_colors(page.locator(".m3e"))
+        _, m3e_light_btn = resolve_effective_colors(page.locator(".m3e-action"))
+        assert relative_luminance(m3e_light_surface) > 0.7, (
+            f"Expected light .m3e surface, got {rgb_to_hex(m3e_light_surface)}"
+        )
+
+        # Toggle .m3e[data-theme="dark"] independently from light host
+        page.evaluate("() => document.querySelector('.m3e').setAttribute('data-theme', 'dark')")
+        page.wait_for_timeout(40)
+
+        _, m3e_dark_surface = resolve_effective_colors(page.locator(".m3e"))
+        _, m3e_dark_btn = resolve_effective_colors(page.locator(".m3e-action"))
+        assert relative_luminance(m3e_dark_surface) < 0.05, (
+            f".m3e[data-theme='dark'] failed to switch to dark surface: {rgb_to_hex(m3e_dark_surface)}"
+        )
+        assert m3e_dark_btn != m3e_light_btn, ".m3e-action primary did not update in dark mode"
+
+        host_after_dark_m3e = page.evaluate(host_props_js)
+        assert host_after_dark_m3e == host_with_m3e, (
+            f".host-btn changed after toggling .m3e[data-theme='dark']: {host_after_dark_m3e}"
+        )
+
+    return "Tailwind @theme parsed cleanly; .host-btn isolated across .m3e load & [data-theme='dark']"
+
+
+def verify_reduced_motion(browser: Browser, tmp_dir: Path) -> str:
+    html_path = build_seed_harness_html(tmp_dir, "motion-check", None)
+
+    with open_html_file(
+        browser, html_path, "motion", color_scheme="light", reduced_motion="no-preference"
+    ) as (_ctx, session):
+        page = session.page
+        normal_vals = page.evaluate(
+            """(names) => {
+              const cs = getComputedStyle(document.documentElement);
+              return Object.fromEntries(names.map(n => [n, cs.getPropertyValue(n).trim()]));
+            }""",
+            [name for name, _ in MOTION_DURATION_TOKENS],
+        )
+        for name, expected in MOTION_DURATION_TOKENS:
+            assert normal_vals[name] == expected, (
+                f"Normal motion {name} expected {expected!r}, got {normal_vals[name]!r}"
+            )
+
+    with open_html_file(
+        browser, html_path, "motion", color_scheme="light", reduced_motion="reduce"
+    ) as (_ctx, session):
+        page = session.page
+        reduced_vals = page.evaluate(
+            """(names) => {
+              const cs = getComputedStyle(document.documentElement);
+              return Object.fromEntries(names.map(n => [n, cs.getPropertyValue(n).trim()]));
+            }""",
+            [name for name, _ in MOTION_DURATION_TOKENS],
+        )
+        for name, _ in MOTION_DURATION_TOKENS:
+            assert reduced_vals[name] == "0.01ms", (
+                f"Reduced motion {name} expected '0.01ms', got {reduced_vals[name]!r}"
+            )
+
+    return f"All {len(MOTION_DURATION_TOKENS)} --md-sys-motion-duration-* tokens collapse to 0.01ms"
+
+
+def launch_chromium(playwright_ctx: Any) -> Browser:
+    """Launch Playwright Chromium, falling back to any newer installed ms-playwright build."""
+    try:
+        return playwright_ctx.chromium.launch(headless=True)
+    except Exception as first_err:
+        if "Executable doesn't exist" not in str(first_err):
+            raise
+        cache_roots = []
+        if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+            cache_roots.append(Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"]))
+        if os.environ.get("LOCALAPPDATA"):
+            cache_roots.append(Path(os.environ["LOCALAPPDATA"]) / "ms-playwright")
+        cache_roots.append(Path.home() / ".cache" / "ms-playwright")
+        candidates: list[tuple[int, Path]] = []
+        for root in cache_roots:
+            if not root.exists():
+                continue
+            for pattern in (
+                "chromium_headless_shell-*/chrome-headless-shell-win*/chrome-headless-shell.exe",
+                "chromium_headless_shell-*/chrome-headless-shell-linux/chrome-headless-shell",
+                "chromium-*/chrome-win*/chrome.exe",
+                "chromium-*/chrome-linux/chrome",
+            ):
+                for exe in root.glob(pattern):
+                    if exe.is_file():
+                        rev_match = re.search(r"-(\d+)", exe.parent.parent.name)
+                        rev = int(rev_match.group(1)) if rev_match else 0
+                        candidates.append((rev, exe))
+        for _rev, exe in sorted(candidates, key=lambda item: item[0], reverse=True):
+            try:
+                return playwright_ctx.chromium.launch(headless=True, executable_path=str(exe))
+            except Exception:
+                continue
+        raise first_err
+
+
+def main() -> int:
+    with tempfile.TemporaryDirectory(prefix="m3e-browser-check-") as tmp:
+        tmp_dir = Path(tmp)
+        checks = [
+            ("1. light-dark() 4 theme states", lambda b: verify_light_dark_states(b, tmp_dir)),
+            ("2. Dark-mode tonal elevation", lambda b: verify_dark_tonal_elevation(b, tmp_dir)),
+            ("3. WCAG AA contrast (4 seeds)", lambda b: verify_wcag_contrast_all_seeds(b, tmp_dir)),
+            ("4. Non-neon success-container", lambda b: verify_non_neon_custom_success(b, tmp_dir)),
+            (
+                "5. Tailwind @theme & .m3e isolation",
+                lambda b: verify_tailwind_and_host_isolation(b, tmp_dir),
+            ),
+            ("6. prefers-reduced-motion: reduce", lambda b: verify_reduced_motion(b, tmp_dir)),
+        ]
+
+        results: list[tuple[str, str, str]] = []
+        with sync_playwright() as p:
+            browser = launch_chromium(p)
+            try:
+                for name, fn in checks:
+                    try:
+                        detail = fn(browser)
+                        results.append((name, "PASS", detail))
+                    except Exception as exc:
+                        results.append((name, "FAIL", str(exc)))
+            finally:
+                browser.close()
+
+    print("")
+    name_w = max(34, *(len(r[0]) for r in results))
+    print(f"{'Check'.ljust(name_w)} | Status | Details")
+    print(f"{'-' * name_w}-+--------+{'-' * 48}")
+    for name, status, detail in results:
+        print(f"{name.ljust(name_w)} | {status.ljust(6)} | {detail}")
+    print("")
+
+    failed = [r for r in results if r[1] == "FAIL"]
+    if failed:
+        print(f"Browser check FAILED ({len(failed)}/{len(results)} failed).", file=sys.stderr)
+        return 1
+    print(f"Browser check PASSED ({len(results)}/{len(results)} passed).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

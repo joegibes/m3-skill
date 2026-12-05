@@ -1,0 +1,6 @@
+interface:
+  display_name: "Material 3 Expressive (Web)"
+  short_description: "Authentic Material 3 Expressive UI, HCT color tokens, variable typography, shapes, and components for the Web."
+  brand_color: "#3B5BA9"
+policy:
+  allow_implicit_invocation: true
