@@ -1,5 +1,17 @@
 # Material 3 Expressive skill
 
+## A note from the author
+
+I've been frustrated by the existing Material 3 skills out there—I never got good results from them, and **Google still doesn't have their own official Material 3 Expressive agent skill**. Even pointing an agent directly at the M3 docs doesn't work well and takes several revisions to get close.
+
+So this is my attempt to make a decent one. The first pass is for **web design**, for quicker iteration, and an **Android / Jetpack Compose** skill is coming up next too.
+
+Made with Gemini 4 Neon with Antigravity :)
+
+*(The rest of this README was written by Neon.)*
+
+---
+
 An Agent Skill for building polished, usable interfaces with Google’s Material 3 Expressive design system. The goal is to ask Codex, Gemini, or Claude Code for a small app, page, site, or widget and get a thoughtfully designed first pass without having to direct every design decision. [Material 3 Expressive](https://m3.material.io/)
 
 ## What the skill teaches
