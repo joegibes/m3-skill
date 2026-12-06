@@ -28,7 +28,16 @@ Explore and interact with the generated demos directly in your browser (hosted v
 
 ## Without Skill vs. With Skill
 
-### GPT-6.2 Sol Medium
+### Gemini 4 Hydrogen Medium
+
+![Gemini 4 Hydrogen Medium — Light Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/home-assistant-mobile/comparison-light.png)
+
+![Gemini 4 Hydrogen Medium — Dark Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/home-assistant-mobile/comparison-dark.png)
+
+[Open runnable dashboard files](docs/examples/home-assistant-mobile/app/) · [Combined light & dark comparison](docs/examples/home-assistant-mobile/comparison-full.png)
+
+<details>
+<summary><strong>GPT-6.2 Sol Medium — Without Skill vs. With Skill</strong></summary>
 
 <table>
   <thead>
@@ -65,45 +74,7 @@ Explore and interact with the generated demos directly in your browser (hosted v
   </tbody>
 </table>
 
-<details>
-<summary><strong>Gemini 4 Hydrogen Medium — Without Skill vs. With Skill</strong></summary>
-
-<table>
-  <thead>
-    <tr>
-      <th width="50%">Without Skill</th>
-      <th width="50%">With Skill</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center">
-        <img src="docs/examples/home-assistant-mobile/without-light.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium without the skill in light mode" width="47%">
-        &nbsp;
-        <img src="docs/examples/home-assistant-mobile/without-light-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium without the skill in light mode" width="47%">
-      </td>
-      <td align="center">
-        <img src="docs/examples/home-assistant-mobile/with-light.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium with the skill in light mode" width="47%">
-        &nbsp;
-        <img src="docs/examples/home-assistant-mobile/with-light-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium with the skill in light mode" width="47%">
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="docs/examples/home-assistant-mobile/without-dark.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium without the skill in dark mode" width="47%">
-        &nbsp;
-        <img src="docs/examples/home-assistant-mobile/without-dark-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium without the skill in dark mode" width="47%">
-      </td>
-      <td align="center">
-        <img src="docs/examples/home-assistant-mobile/with-dark.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium with the skill in dark mode" width="47%">
-        &nbsp;
-        <img src="docs/examples/home-assistant-mobile/with-dark-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium with the skill in dark mode" width="47%">
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-[Open runnable dashboard files](docs/examples/home-assistant-mobile/app/)
+[Open runnable dashboard files](docs/examples/home-assistant-mobile-sol/app/)
 
 </details>
 
@@ -130,7 +101,8 @@ Try these live in the [interactive showcase](https://joegibes.github.io/m3-skill
 ## TODO / What's Coming
 
 - **More work on color:** Further refinement of M3 Expressive color roles, tonal palettes, and theming guidance.
-- **Component distribution:** Exploring a CDN or shadcn-style copy/registry approach for M3 Expressive web components.
+- **Expand static shadcn registry:** Grow `docs/r/` with additional Light-DOM M3 Expressive React + Tailwind v4 components (navigation rail/bar, menus, tabs, toolbars, text fields).
+- **Android Jetpack Compose companion:** Native Compose M3 Expressive skill (`skills/material-3-compose/`).
 - **General cleanup & fixes:** Ongoing polish, tighter docs, and bug fixes *(I'm on the $20 plans and usage is limiting me!)*.
 
 ## What the skill teaches
@@ -143,28 +115,44 @@ The [skill entrypoint](skills/material-3-expressive/SKILL.md) opens with a task-
 
 ## Status
 
-- **Web skill**. The package includes namespaced component CSS, framework-neutral tokens, fourteen focused guides, seven offline starters, Material Symbols Rounded, Google's Material Web 2.5.0 library and official docs, a bundled theme generator (`generate-theme.mjs`), an official palette comparator (`compare-themes.py`), and a paired visual review helper (`capture-views.py`).
+- **Web skill (`~1.75 MB`, zero external runtime deps).** Ships a hybrid modular architecture:
+  - **Blank canvas / zero-build static HTML (zero config):** Framework-neutral tokens (`m3e-tokens.css`), modular Light-DOM component CSS (`assets/components/` + full `m3e-components.css`), shared interaction helper (`m3e-ui.js`), six offline starters, local `Google Sans Flex` / `Roboto Flex` / `Material Symbols Rounded`, and fifteen focused guides.
+  - **Existing framework repos (`--detect`):** Automatic workspace stack detection in `init-web.mjs --detect`, Tailwind v4 `@theme` output, a static Light-DOM React + Tailwind v4 `shadcn` registry hosted at `https://joegibes.github.io/m3-skill/r/` (compatible with `npx shadcn@latest add` and the official `shadcn` MCP), and an optional [external libraries guide](skills/material-3-expressive/references/external-libraries.md).
+  - **Deterministic tooling (no MCP required):** Bundled offline HCT theme generator (`generate-theme.mjs`), static code + WCAG AA contrast linter (`lint-m3e.mjs`), official palette comparator (`compare-themes.py`), and paired visual review helper (`capture-views.py`).
 - **Android Jetpack Compose companion (`skills/material-3-compose/`):** Planned next to cover native Android components and Material You device dynamic color.
 
 ## Install and use
 
 Install the skill directly with `npx skills add joegibes/m3-skill` (or from a local checkout with `npx skills add ./skills/material-3-expressive`). For a project-local installation, copy the directory into the host's skills folder, for example `.agents/skills/material-3-expressive/`, `.cursor/skills/material-3-expressive/` or `.claude/skills/material-3-expressive/`. An orchestrator can instead give a builder the path to SKILL.md. That exercises the routed workflow directly. Test automatic selection separately by giving a fresh session the product brief after installation. [Agent Skills](https://agentskills.io/specification) · [CLI](https://skills.sh/docs/cli)
 
-From the directory containing your target HTML, run setup with Node 20+ using the path to your installation. It writes the starter and prints the relative stylesheet links and component references in load order.
+On an existing repo, detect the stack first (`--detect` returns JSON and routes React + Tailwind repos to the static registry and blank folders straight to the offline Light-DOM kit):
+
+```bash
+node "<skill-dir>/scripts/init-web.mjs" --detect
+```
+
+On a blank canvas or vanilla web page, run setup with Node 20+ from your target directory. It writes the starter and prints the relative stylesheet links in load order (pass `--components cards,switches,sliders,sheets` to assemble a minimal subset of component CSS):
 
 ```bash
 node "<skill-dir>/scripts/init-web.mjs" --profile app --starter dashboard --scheme expressive --spec 2021 --seed "#00736B" --out-dir .
 ```
 
-Pick the starter matching the screen: `--starter dashboard` for an entity collection with shared editor, `--starter settings` for a single setting and detail sheet, `--starter commands` for selection, filters, or schedules, `--starter panel` for live readings and inline controls, `--starter selection` for an editorial choice page, `--starter inline-actions` for system tiles and actionable notifications, or `--starter material-web` for forms using Google's custom elements (`--material-web` adds the custom-element runtime to any page). Use `compare-themes.py` to compare official palette candidates on the working screen and `capture-views.py` to capture paired phone and desktop sheets before and after refinement. The [local Material Web guide](skills/material-3-expressive/references/material-web.md) routes to original examples, API tables, theming, diagrams and readable component source. The [compact-screen guide](skills/material-3-expressive/references/compact-screens.md) shows how to use the packaged icons and size controls.
+Pick the starter matching the screen: `--starter dashboard` for an entity collection with shared editor, `--starter settings` for a single setting and detail sheet, `--starter commands` for selection, filters, or schedules, `--starter panel` for live readings and inline controls, `--starter selection` for an editorial choice page, or `--starter inline-actions` for system tiles and actionable notifications. Use `compare-themes.py` to compare official palette candidates on the working screen, `lint-m3e.mjs` to catch hardcoded colors, animated `9999px` radii, missing icon labels, and WCAG AA contrast failures, and `capture-views.py` to capture paired phone and desktop sheets before and after refinement.
+
+For React + Tailwind v4 projects, install Light-DOM M3 Expressive tokens and components directly via the static shadcn registry ([`docs/r/registry.json`](docs/r/registry.json) · [`docs/llms.txt`](docs/llms.txt)):
+
+```bash
+npx shadcn@latest add https://joegibes.github.io/m3-skill/r/m3e-theme.json https://joegibes.github.io/m3-skill/r/m3e-button.json
+```
 
 Editorial pages use `--profile editorial`. For a scoped widget, Tailwind or JSON output, use the [lower-level generator](skills/material-3-expressive/scripts/generate-theme.mjs).
 
 ## Package and repository layout
 
-- `skills/material-3-expressive/` — Standalone package with the router, guides, assets, scripts, Codex metadata and licenses.
+- `skills/material-3-expressive/` — Standalone package (`~1.75 MB`) with `SKILL.md`, 15 focused guides, modular Light-DOM component CSS (`assets/components/`), offline starters, fonts/icons, scripts (`init-web.mjs`, `generate-theme.mjs`, `lint-m3e.mjs`, `compare-themes.py`, `capture-views.py`), Codex metadata, and licenses.
+- `docs/r/` & `docs/llms.txt` — Static GitHub Pages `shadcn` registry (`registry.json` + 8 Light-DOM React/Tailwind v4 M3E items) and LLM documentation index.
 - `tools/theme-generator/` — Maintainer build workspace bundling `@material/material-color-utilities` into `scripts/generate-theme.mjs`.
-- `tests/` — Static skill/link/token/install checks (`tests/validate-skill.mjs`), Playwright token & tonal-stepping browser verification (`tests/browser-check.py`), and live page visual/font audit & screenshot capture (`tests/check-m3e-page.py`).
+- `tests/` — Static skill/link/token/registry/install checks (`tests/validate-skill.mjs`), Playwright token & tonal-stepping browser verification (`tests/browser-check.py`), and live page visual/font audit & screenshot capture (`tests/check-m3e-page.py`).
 - `docs/examples/` — Runnable showcases and screenshots.
 - `evals/` — Discovery prompts, visual rubric, quick single-page A/B playbook (`evals/quick-ab-eval.md`), and offline fixtures (`print-fair`, `audio-preview`, `web-editor`) for blind side-by-side With-Skill vs. Without-Skill testing.
 - `sources/` — Canonical Material 3 Expressive, W3C/WAI, and Agent Skills provenance records (`sources/sources.json`).

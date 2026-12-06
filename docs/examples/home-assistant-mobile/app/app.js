@@ -1,559 +1,410 @@
-const COLOR_PRESETS = {
-  warm: { label: "Warm", warmth: 2700, colorMode: "temp", hex: "#FFC880" },
-  daylight: { label: "Daylight", warmth: 4000, colorMode: "temp", hex: "#FFF1DC" },
-  cool: { label: "Cool", warmth: 5600, colorMode: "temp", hex: "#DCEEFF" },
-  amber: { label: "Amber", warmth: 2400, colorMode: "color", hex: "#FF9E64" },
-  rose: { label: "Rose", warmth: 2700, colorMode: "color", hex: "#FF8DA1" },
-  lavender: { label: "Lavender", warmth: 3200, colorMode: "color", hex: "#B388FF" },
-};
-
 const state = {
-  thermostat: {
-    id: "thermostat",
-    name: "Living Room",
-    currentTemp: 69,
-    targetTemp: 71,
-    mode: "heat",
+  activeScene: "Relax",
+  climate: {
+    inside: 19.5,
+    target: 21.0,
+    mode: "Heat",
     eco: false,
-    humidity: 48,
   },
-  lights: {
-    living_room: {
-      id: "living_room",
-      name: "Living Room",
-      icon: "lightbulb",
-      on: true,
-      brightness: 80,
-      warmth: 3000,
-      colorMode: "temp",
-      preset: null,
-      hex: "#FFD9A0",
+  lights: [
+    { id: "living", name: "Living room", icon: "lightbulb", on: true, brightness: 80, warmth: 3000 },
+    { id: "kitchen", name: "Kitchen", icon: "light", on: true, brightness: 65, warmth: 4000 },
+    { id: "bedroom", name: "Bedroom", icon: "bedtime", on: false, brightness: 35, warmth: 2700 },
+    { id: "desk", name: "Desk lamp", icon: "wb_incandescent", on: true, brightness: 90, warmth: 4500 },
+  ],
+  devices: [
+    {
+      id: "lock",
+      name: "Front door",
+      iconOn: "lock",
+      iconOff: "lock_open",
+      active: true,
+      powerLabel: "Locked",
+      activeText: "Locked",
+      inactiveText: "Unlocked",
+      optionLabel: "Auto-lock",
+      options: ["Off", "1 min", "5 min"],
+      optionIndex: 1,
     },
-    kitchen: {
-      id: "kitchen",
-      name: "Kitchen",
-      icon: "kitchen",
-      on: true,
-      brightness: 65,
-      warmth: 4000,
-      colorMode: "temp",
-      preset: "daylight",
-      hex: "#FFF1DC",
-    },
-    bedroom: {
-      id: "bedroom",
-      name: "Bedroom",
-      icon: "bedtime",
-      on: false,
-      brightness: 30,
-      warmth: 2700,
-      colorMode: "temp",
-      preset: "warm",
-      hex: "#FFC880",
-    },
-    desk_lamp: {
-      id: "desk_lamp",
-      name: "Desk Lamp",
-      icon: "desk",
-      on: true,
-      brightness: 45,
-      warmth: 2400,
-      colorMode: "color",
-      preset: "amber",
-      hex: "#FF9E64",
-    },
-  },
-  household: {
-    front_door: {
-      id: "front_door",
-      type: "lock",
-      name: "Front Door",
-      locked: true,
-      autoLock: true,
-    },
-    blinds: {
-      id: "blinds",
-      type: "cover",
-      name: "Living Room Blinds",
-      icon: "blinds",
-      position: 75,
-    },
-    bedroom_fan: {
-      id: "bedroom_fan",
-      type: "mode",
-      name: "Bedroom Fan",
-      icon: "mode_fan",
-      on: true,
-      value: "Low",
-      label: "Speed",
+    {
+      id: "fan",
+      name: "Ceiling fan",
+      iconOn: "mode_fan",
+      iconOff: "mode_fan",
+      active: true,
+      powerLabel: "Power",
+      activeText: "Running",
+      inactiveText: "Off",
+      optionLabel: "Speed",
       options: ["Low", "Medium", "High"],
+      optionIndex: 1,
     },
-    air_purifier: {
-      id: "air_purifier",
-      type: "mode",
-      name: "Air Purifier",
-      icon: "air",
-      on: true,
-      value: "Auto",
-      label: "Mode",
-      options: ["Auto", "Sleep", "Turbo"],
+    {
+      id: "tv",
+      name: "Living room TV",
+      iconOn: "tv",
+      iconOff: "tv",
+      active: false,
+      powerLabel: "Power",
+      activeText: "Playing",
+      inactiveText: "Standby",
+      levelLabel: "Volume",
+      level: 34,
+      unit: "%",
     },
+    {
+      id: "coffee",
+      name: "Coffee maker",
+      iconOn: "coffee",
+      iconOff: "coffee",
+      active: false,
+      powerLabel: "Keep warm",
+      activeText: "Warming",
+      inactiveText: "Ready",
+      optionLabel: "Strength",
+      options: ["Mild", "Regular", "Strong"],
+      optionIndex: 1,
+    },
+  ],
+};
+
+const scenes = {
+  Morning: {
+    climate: { mode: "Heat", target: 21.5, eco: false },
+    lights: { living: [true, 90, 4200], kitchen: [true, 100, 4800], bedroom: [true, 55, 3400], desk: [false, 80, 4500] },
+    devices: { lock: true, fan: false, tv: false, coffee: true },
+  },
+  Relax: {
+    climate: { mode: "Heat", target: 21.0, eco: false },
+    lights: { living: [true, 80, 3000], kitchen: [true, 65, 4000], bedroom: [false, 35, 2700], desk: [true, 90, 4500] },
+    devices: { lock: true, fan: true, tv: false, coffee: false },
+  },
+  Movie: {
+    climate: { mode: "Auto", target: 20.5, eco: false },
+    lights: { living: [true, 20, 2400], kitchen: [false, 40, 3000], bedroom: [false, 25, 2400], desk: [false, 40, 3000] },
+    devices: { lock: true, fan: false, tv: true, coffee: false },
+  },
+  Away: {
+    climate: { mode: "Heat", target: 17.0, eco: true },
+    lights: { living: [false, 80, 3000], kitchen: [false, 65, 4000], bedroom: [false, 35, 2700], desk: [false, 90, 4500] },
+    devices: { lock: true, fan: false, tv: false, coffee: false },
   },
 };
 
-const SCENES = {
-  morning: {
-    thermostat: { mode: "heat", targetTemp: 70, eco: false },
-    lights: {
-      living_room: { on: true, brightness: 85, warmth: 4000, colorMode: "temp", preset: "daylight", hex: "#FFF1DC" },
-      kitchen: { on: true, brightness: 100, warmth: 4500, colorMode: "temp", preset: null, hex: "#F5F7FF" },
-      bedroom: { on: false },
-      desk_lamp: { on: false },
-    },
-    household: {
-      blinds: { position: 100 },
-      bedroom_fan: { on: false },
-      air_purifier: { on: true, value: "Auto" },
-    },
-  },
-  relax: {
-    thermostat: { mode: "heat", targetTemp: 71, eco: false },
-    lights: {
-      living_room: { on: true, brightness: 50, warmth: 2700, colorMode: "temp", preset: "warm", hex: "#FFC880" },
-      kitchen: { on: true, brightness: 30, warmth: 2700, colorMode: "temp", preset: "warm", hex: "#FFC880" },
-      bedroom: { on: true, brightness: 25, warmth: 2400, colorMode: "temp", preset: null, hex: "#FFB668" },
-      desk_lamp: { on: true, brightness: 40, warmth: 2400, colorMode: "color", preset: "amber", hex: "#FF9E64" },
-    },
-    household: {
-      blinds: { position: 40 },
-      air_purifier: { on: true, value: "Sleep" },
-    },
-  },
-  movie: {
-    thermostat: { mode: "cool", targetTemp: 69, eco: false },
-    lights: {
-      living_room: { on: true, brightness: 15, warmth: 3200, colorMode: "color", preset: "lavender", hex: "#B388FF" },
-      kitchen: { on: false },
-      bedroom: { on: false },
-      desk_lamp: { on: true, brightness: 15, warmth: 2400, colorMode: "color", preset: "amber", hex: "#FF9E64" },
-    },
-    household: {
-      blinds: { position: 0 },
-    },
-  },
-  away: {
-    thermostat: { mode: "auto", targetTemp: 64, eco: true },
-    lights: {
-      living_room: { on: false },
-      kitchen: { on: false },
-      bedroom: { on: false },
-      desk_lamp: { on: false },
-    },
-    household: {
-      front_door: { locked: true },
-      blinds: { position: 0 },
-      bedroom_fan: { on: false },
-      air_purifier: { on: true, value: "Auto" },
-    },
-  },
-};
+const warmthPresets = [
+  { label: "Candle", value: 2400 },
+  { label: "Warm", value: 3000 },
+  { label: "Neutral", value: 4200 },
+  { label: "Cool", value: 5800 },
+];
 
-let activeOverlay = null;
+const climateModes = ["Heat", "Cool", "Auto", "Off"];
 
-const sheet = document.querySelector("#entity-sheet");
-const sheetIcon = document.querySelector("#sheet-icon");
-const sheetTitle = document.querySelector("#sheet-title");
-const sheetClose = document.querySelector("#sheet-close");
-const sheetGrip = document.querySelector(".m3e-sheet-grip");
-const panels = document.querySelectorAll(".sheet-panel");
+let editingLight = state.lights[0];
+let editingDevice = state.devices[0];
 
-const thermostatCard = document.querySelector("#thermostat-card");
-const thermostatReading = document.querySelector("#thermostat-reading");
-const thermostatStatus = document.querySelector("#thermostat-status");
+const lightSheet = document.querySelector("#light-sheet");
+const climateSheet = document.querySelector("#climate-sheet");
+const deviceSheet = document.querySelector("#device-sheet");
 
-const sceneButtons = document.querySelectorAll("button[data-scene]");
-const lightTiles = document.querySelectorAll("button[data-entity-kind='light']");
-const householdRows = document.querySelectorAll("button[data-entity-kind='household']");
+const lightPowerInput = document.querySelector("#light-power");
+const lightBrightnessInput = document.querySelector("#light-brightness");
+const lightWarmthInput = document.querySelector("#light-warmth");
+const climateTargetInput = document.querySelector("#climate-target");
+const climateEcoInput = document.querySelector("#climate-eco");
+const devicePowerInput = document.querySelector("#device-power");
+const deviceLevelInput = document.querySelector("#device-level");
 
-// Light sheet controls
-const lightPower = document.querySelector("#light-power");
-const lightBrightness = document.querySelector("#light-brightness");
-const lightBrightnessValue = document.querySelector("#light-brightness-value");
-const lightWarmth = document.querySelector("#light-warmth");
-const lightWarmthValue = document.querySelector("#light-warmth-value");
-const lightPresetChips = document.querySelectorAll("#light-presets button[data-color-preset]");
-
-// Thermostat sheet controls
-const sheetTempValue = document.querySelector("#sheet-temp-value");
-const tempDown = document.querySelector("#temp-down");
-const tempUp = document.querySelector("#temp-up");
-const thermostatSlider = document.querySelector("#thermostat-slider");
-const thermostatAmbient = document.querySelector("#thermostat-ambient");
-const hvacRadios = document.querySelectorAll("input[name='hvac-mode']");
-const thermostatEco = document.querySelector("#thermostat-eco");
-
-// Lock sheet controls
-const lockStateText = document.querySelector("#lock-state-text");
-const lockToggleBtn = document.querySelector("#lock-toggle-btn");
-const lockAutolock = document.querySelector("#lock-autolock");
-
-// Cover sheet controls
-const coverPosition = document.querySelector("#cover-position");
-const coverPositionValue = document.querySelector("#cover-position-value");
-const coverPresets = document.querySelectorAll("button[data-cover-preset]");
-
-// Mode (Fan / Appliance) sheet controls
-const modePower = document.querySelector("#mode-power");
-const modeGroupLabel = document.querySelector("#mode-group-label");
-const modeConnectedGroup = document.querySelector("#mode-connected-group");
-
-function kelvinToHex(kelvin) {
-  if (kelvin <= 2500) return "#FFB668";
-  if (kelvin <= 3200) return "#FFD9A0";
-  if (kelvin <= 4300) return "#FFF1DC";
-  return "#DCEEFF";
-}
-
-function setSliderPosition(input) {
+function syncSlider(input) {
+  const slider = input.closest(".m3e-slider");
+  if (!slider) return;
   const min = Number(input.min || 0);
   const max = Number(input.max || 100);
-  const val = Number(input.value);
-  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-  input.closest(".m3e-slider")?.style.setProperty("--m3e-position", Math.max(0, Math.min(100, pct)) + "%");
+  const pct = max > min ? ((Number(input.value) - min) / (max - min)) * 100 : 0;
+  slider.style.setProperty("--m3e-position", `${Math.max(0, Math.min(100, pct))}%`);
 }
 
-function matchesObject(target, expected) {
-  return Object.entries(expected).every(([key, val]) => {
-    if (val && typeof val === "object" && !Array.isArray(val)) {
-      return matchesObject(target[key], val);
+function formatTemp(value) {
+  return Number.isInteger(value) ? `${value}.0` : String(value);
+}
+
+function warmthLabel(kelvin) {
+  if (kelvin <= 2700) return "Candle";
+  if (kelvin <= 3500) return "Warm";
+  if (kelvin <= 4800) return "Neutral";
+  return "Cool";
+}
+
+function climateDemandText() {
+  const { mode, inside, target } = state.climate;
+  if (mode === "Off") return "Off";
+  if (mode === "Heat") return inside < target ? "Heating" : "Idle";
+  if (mode === "Cool") return inside > target ? "Cooling" : "Idle";
+  if (inside < target - 0.5) return "Heating";
+  if (inside > target + 0.5) return "Cooling";
+  return "Maintaining";
+}
+
+// Mount scene buttons
+const sceneButtons = Object.entries(scenes).map(([name, preset]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "m3e-button";
+  button.textContent = name;
+  button.addEventListener("click", () => {
+    state.activeScene = name;
+    Object.assign(state.climate, preset.climate);
+    for (const light of state.lights) {
+      const [on, brightness, warmth] = preset.lights[light.id];
+      light.on = on;
+      light.brightness = brightness;
+      light.warmth = warmth;
     }
-    return target[key] === val;
+    for (const device of state.devices) {
+      device.active = preset.devices[device.id];
+    }
+    render();
   });
-}
+  document.querySelector("#scenes").append(button);
+  return { name, button };
+});
 
-function matchesScene(sceneId) {
-  return matchesObject(state, SCENES[sceneId]);
-}
+// Mount light cards
+const lightTemplate = document.querySelector("#light-card-template");
+const lightCards = state.lights.map(light => {
+  const card = lightTemplate.content.firstElementChild.cloneNode(true);
+  card.dataset.entityId = light.id;
+  card.querySelector(".m3e-symbol").dataset.icon = light.icon;
+  card.querySelector(".m3e-card-title").textContent = light.name;
+  card.addEventListener("click", () => {
+    editingLight = light;
+    renderLightSheet();
+    lightSheet.showModal();
+  });
+  document.querySelector("#lights-grid").append(card);
+  return { light, card };
+});
 
-function applyScene(sceneId) {
-  const recipe = SCENES[sceneId];
-  if (!recipe) return;
-  if (recipe.thermostat) Object.assign(state.thermostat, recipe.thermostat);
-  if (recipe.lights) {
-    for (const [id, patch] of Object.entries(recipe.lights)) {
-      Object.assign(state.lights[id], patch);
-    }
-  }
-  if (recipe.household) {
-    for (const [id, patch] of Object.entries(recipe.household)) {
-      Object.assign(state.household[id], patch);
-    }
-  }
-  render();
-}
+// Mount household rows
+const deviceTemplate = document.querySelector("#household-row-template");
+const deviceRows = state.devices.map(device => {
+  const row = deviceTemplate.content.firstElementChild.cloneNode(true);
+  row.dataset.entityId = device.id;
+  row.querySelector(".m3e-card-title").textContent = device.name;
+  const glyph = document.createElement("span");
+  glyph.className = "m3e-symbol";
+  glyph.dataset.icon = device.iconOn;
+  row.querySelector(".entity-icon").replaceChildren(glyph);
+  row.addEventListener("click", () => {
+    editingDevice = device;
+    renderDeviceSheet();
+    deviceSheet.showModal();
+  });
+  document.querySelector("#household-list").append(row);
+  return { device, row, glyph };
+});
 
-function formatLightSupporting(light) {
-  if (!light.on) return "Off";
-  const colorLabel =
-    light.colorMode === "color" && light.preset && COLOR_PRESETS[light.preset]
-      ? COLOR_PRESETS[light.preset].label
-      : `${light.warmth}K`;
-  return `${light.brightness}% · ${colorLabel}`;
-}
+// Mount light warmth presets
+const warmthButtons = warmthPresets.map(preset => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "m3e-button";
+  button.textContent = preset.label;
+  button.addEventListener("click", () => {
+    state.activeScene = null;
+    editingLight.on = true;
+    editingLight.warmth = preset.value;
+    render();
+    renderLightSheet();
+  });
+  document.querySelector("#light-presets").append(button);
+  return { ...preset, button };
+});
 
-function formatThermostatSummary(t) {
-  if (t.mode === "off") return `Off · Inside ${t.currentTemp}°F · ${t.humidity}% humidity`;
-  const ecoTag = t.eco ? " · Eco" : "";
-  const verb =
-    t.mode === "heat"
-      ? t.targetTemp > t.currentTemp ? "Heating" : "Heat set"
-      : t.mode === "cool"
-        ? t.targetTemp < t.currentTemp ? "Cooling" : "Cool set"
-        : "Auto";
-  return `${verb} · Inside ${t.currentTemp}°F · ${t.humidity}% humidity${ecoTag}`;
-}
-
-function formatCoverText(pos) {
-  if (pos === 0) return "Closed";
-  if (pos === 100) return "Open";
-  return `${pos}% open`;
-}
+// Mount climate mode buttons
+const climateModeButtons = climateModes.map(mode => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "m3e-button";
+  button.textContent = mode;
+  button.addEventListener("click", () => {
+    state.activeScene = null;
+    state.climate.mode = mode;
+    render();
+    renderClimateSheet();
+  });
+  document.querySelector("#climate-modes").append(button);
+  return { mode, button };
+});
 
 function renderDashboard() {
-  const t = state.thermostat;
-  thermostatReading.textContent = t.mode === "off" ? `${t.currentTemp}°F` : `${t.targetTemp}°F`;
-  thermostatStatus.textContent = formatThermostatSummary(t);
-  thermostatCard.dataset.active = String(t.mode !== "off");
+  const { inside, target, mode, eco } = state.climate;
+  const climateCard = document.querySelector("#climate-card");
+  climateCard.dataset.mode = mode.toLowerCase();
+  document.querySelector("#climate-inside").textContent = formatTemp(inside);
+  document.querySelector("#climate-state").textContent = climateDemandText();
+  const meter = document.querySelector("#climate-meter");
+  meter.value = inside;
+  document.querySelector("#climate-target-label").textContent = mode === "Off"
+    ? "Inside · System off"
+    : `Inside · Set to ${formatTemp(target)}°C${eco ? " · Eco" : ""}`;
 
-  for (const btn of sceneButtons) {
-    btn.setAttribute("aria-pressed", String(matchesScene(btn.dataset.scene)));
+  for (const { name, button } of sceneButtons) {
+    button.setAttribute("aria-pressed", String(state.activeScene === name));
   }
 
-  for (const tile of lightTiles) {
-    const light = state.lights[tile.dataset.entityId];
-    tile.dataset.active = String(light.on);
-    tile.querySelector(".m3e-card-supporting").textContent = formatLightSupporting(light);
-    tile.style.setProperty("--light-swatch-color", light.hex);
+  let lightsOn = 0;
+  for (const { light, card } of lightCards) {
+    if (light.on) lightsOn += 1;
+    card.dataset.active = String(light.on);
+    card.querySelector(".light-level-pill").textContent = light.on ? `${light.brightness}%` : "";
+    card.querySelector(".m3e-card-supporting").textContent = light.on
+      ? `${warmthLabel(light.warmth)} · ${light.warmth} K`
+      : "Off";
   }
+  document.querySelector("#lights-summary").textContent = `${lightsOn} of ${state.lights.length} on`;
 
-  for (const row of householdRows) {
-    const entity = state.household[row.dataset.entityId];
-    const iconEl = row.querySelector(".m3e-symbol");
-    const supportingEl = row.querySelector(".m3e-card-supporting");
-
-    if (entity.type === "lock") {
-      row.dataset.active = String(entity.locked);
-      iconEl.dataset.icon = entity.locked ? "lock" : "lock_open";
-      supportingEl.textContent = entity.locked ? "Locked" : "Unlocked";
-    } else if (entity.type === "cover") {
-      row.dataset.active = String(entity.position > 0);
-      supportingEl.textContent = formatCoverText(entity.position);
-    } else if (entity.type === "mode") {
-      row.dataset.active = String(entity.on);
-      supportingEl.textContent = entity.on ? entity.value : "Off";
+  for (const { device, row, glyph } of deviceRows) {
+    row.dataset.active = String(device.active);
+    glyph.dataset.icon = device.active ? device.iconOn : device.iconOff;
+    let detail = device.active ? device.activeText : device.inactiveText;
+    if (device.active && device.options) {
+      detail = `${detail} · ${device.options[device.optionIndex]}`;
+    } else if (device.active && typeof device.level === "number") {
+      detail = `${detail} · ${device.level}${device.unit}`;
     }
+    row.querySelector(".m3e-card-supporting").textContent = detail;
   }
 }
 
-function renderSheet() {
-  if (!activeOverlay) return;
+function renderLightSheet() {
+  document.querySelector("#light-sheet-title").textContent = editingLight.name;
+  document.querySelector("#light-sheet-state").textContent = editingLight.on ? "On" : "Off";
+  lightPowerInput.checked = editingLight.on;
+  lightBrightnessInput.disabled = !editingLight.on;
+  lightBrightnessInput.value = editingLight.brightness;
+  syncSlider(lightBrightnessInput);
+  document.querySelector("#light-brightness-value").value = `${editingLight.brightness}%`;
+  lightWarmthInput.disabled = !editingLight.on;
+  lightWarmthInput.value = editingLight.warmth;
+  syncSlider(lightWarmthInput);
+  document.querySelector("#light-warmth-value").value = `${warmthLabel(editingLight.warmth)} · ${editingLight.warmth} K`;
+  for (const { value, button } of warmthButtons) {
+    const active = editingLight.on && Math.abs(editingLight.warmth - value) <= 250;
+    button.setAttribute("aria-pressed", String(active));
+  }
+}
 
-  for (const panel of panels) {
-    panel.hidden = panel.dataset.panel !== activeOverlay.panel;
+function renderClimateSheet() {
+  const { inside, target, mode, eco } = state.climate;
+  document.querySelector("#climate-sheet-reading").textContent = `Inside ${formatTemp(inside)}°C · ${climateDemandText()}`;
+  for (const { mode: m, button } of climateModeButtons) {
+    button.setAttribute("aria-pressed", String(mode === m));
+  }
+  climateTargetInput.disabled = mode === "Off";
+  climateTargetInput.value = target;
+  syncSlider(climateTargetInput);
+  document.querySelector("#climate-target-value").value = mode === "Off" ? "Off" : `${formatTemp(target)}°C`;
+  climateEcoInput.checked = eco;
+  climateEcoInput.disabled = mode === "Off";
+}
+
+function renderDeviceSheet() {
+  const d = editingDevice;
+  document.querySelector("#device-sheet-title").textContent = d.name;
+  document.querySelector("#device-sheet-state").textContent = d.active ? d.activeText : d.inactiveText;
+  document.querySelector("#device-power-label").textContent = d.powerLabel;
+  devicePowerInput.checked = d.active;
+
+  const levelBlock = document.querySelector("#device-level-block");
+  if (typeof d.level === "number") {
+    levelBlock.hidden = false;
+    document.querySelector("#device-level-label").textContent = d.levelLabel;
+    deviceLevelInput.disabled = !d.active;
+    deviceLevelInput.value = d.level;
+    syncSlider(deviceLevelInput);
+    document.querySelector("#device-level-value").value = `${d.level}${d.unit}`;
+  } else {
+    levelBlock.hidden = true;
   }
 
-  if (activeOverlay.panel === "light") {
-    const light = state.lights[activeOverlay.id];
-    sheetIcon.dataset.icon = light.icon;
-    sheetTitle.textContent = light.name;
-    lightPower.checked = light.on;
-    lightBrightness.value = light.brightness;
-    lightBrightness.disabled = !light.on;
-    lightBrightnessValue.value = light.on ? `${light.brightness}%` : "Off";
-    setSliderPosition(lightBrightness);
-
-    lightWarmth.value = light.warmth;
-    lightWarmth.disabled = !light.on;
-    lightWarmthValue.value = `${light.warmth}K`;
-    setSliderPosition(lightWarmth);
-
-    for (const chip of lightPresetChips) {
-      chip.disabled = !light.on;
-      chip.setAttribute("aria-pressed", String(light.on && light.preset === chip.dataset.colorPreset));
-    }
-  } else if (activeOverlay.panel === "thermostat") {
-    const t = state.thermostat;
-    sheetIcon.dataset.icon = "thermostat";
-    sheetTitle.textContent = `${t.name} Thermostat`;
-    sheetTempValue.textContent = `${t.targetTemp}°F`;
-    thermostatSlider.value = t.targetTemp;
-    thermostatSlider.disabled = t.mode === "off";
-    tempDown.disabled = t.mode === "off" || t.targetTemp <= Number(thermostatSlider.min);
-    tempUp.disabled = t.mode === "off" || t.targetTemp >= Number(thermostatSlider.max);
-    thermostatAmbient.value = `Inside ${t.currentTemp}°F · ${t.humidity}% humidity`;
-    setSliderPosition(thermostatSlider);
-
-    for (const radio of hvacRadios) {
-      radio.checked = radio.value === t.mode;
-    }
-    thermostatEco.checked = t.eco;
-    thermostatEco.disabled = t.mode === "off";
-  } else if (activeOverlay.panel === "lock") {
-    const entity = state.household[activeOverlay.id];
-    sheetIcon.dataset.icon = entity.locked ? "lock" : "lock_open";
-    sheetTitle.textContent = entity.name;
-    lockStateText.textContent = entity.locked ? "Door is locked" : "Door is unlocked";
-    lockToggleBtn.textContent = entity.locked ? "Unlock" : "Lock";
-    lockAutolock.checked = entity.autoLock;
-  } else if (activeOverlay.panel === "cover") {
-    const entity = state.household[activeOverlay.id];
-    sheetIcon.dataset.icon = entity.icon;
-    sheetTitle.textContent = entity.name;
-    coverPosition.value = entity.position;
-    coverPositionValue.value = formatCoverText(entity.position);
-    setSliderPosition(coverPosition);
-    for (const btn of coverPresets) {
-      btn.setAttribute("aria-pressed", String(entity.position === Number(btn.dataset.coverPreset)));
-    }
-  } else if (activeOverlay.panel === "mode") {
-    const entity = state.household[activeOverlay.id];
-    sheetIcon.dataset.icon = entity.icon;
-    sheetTitle.textContent = entity.name;
-    modePower.checked = entity.on;
-    modeGroupLabel.textContent = entity.label;
-
-    const choices = modeConnectedGroup.querySelectorAll(".m3e-choice");
-    entity.options.forEach((opt, idx) => {
-      const choice = choices[idx];
-      const input = choice.querySelector("input");
-      const span = choice.querySelector("span");
-      input.value = opt;
-      input.checked = entity.value === opt;
-      input.disabled = !entity.on;
-      span.textContent = opt;
-    });
+  const optionsBlock = document.querySelector("#device-options-block");
+  const optionsGroup = document.querySelector("#device-options");
+  if (d.options) {
+    optionsBlock.hidden = false;
+    document.querySelector("#device-options-label").textContent = d.optionLabel;
+    optionsGroup.replaceChildren(...d.options.map((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m3e-button";
+      btn.textContent = opt;
+      btn.setAttribute("aria-pressed", String(d.optionIndex === idx));
+      btn.addEventListener("click", () => {
+        state.activeScene = null;
+        d.optionIndex = idx;
+        render();
+        renderDeviceSheet();
+      });
+      return btn;
+    }));
+  } else {
+    optionsBlock.hidden = true;
+    optionsGroup.replaceChildren();
   }
 }
 
 function render() {
   renderDashboard();
-  renderSheet();
+  if (lightSheet.open) renderLightSheet();
+  if (climateSheet.open) renderClimateSheet();
+  if (deviceSheet.open) renderDeviceSheet();
 }
 
-function openOverlay(panel, id) {
-  activeOverlay = { panel, id };
-  renderSheet();
-  if (!sheet.open) sheet.showModal();
-}
-
-// Dashboard listeners
-thermostatCard.addEventListener("click", () => openOverlay("thermostat", "thermostat"));
-
-for (const btn of sceneButtons) {
-  btn.addEventListener("click", () => applyScene(btn.dataset.scene));
-}
-
-for (const tile of lightTiles) {
-  tile.addEventListener("click", () => openOverlay("light", tile.dataset.entityId));
-}
-
-for (const row of householdRows) {
-  row.addEventListener("click", () => {
-    const entity = state.household[row.dataset.entityId];
-    openOverlay(entity.type, entity.id);
-  });
-}
-
-// Sheet dismissal (grip, close button, scrim-only tap)
-sheetGrip.addEventListener("click", () => sheet.close());
-sheetClose.addEventListener("click", () => sheet.close());
-
-function onScrim(event) {
-  const { left, right, top, bottom } = sheet.getBoundingClientRect();
-  return (
-    event.target === sheet &&
-    (event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom)
-  );
-}
-
-let pressedScrim = false;
-sheet.addEventListener("pointerdown", (event) => {
-  pressedScrim = onScrim(event);
-});
-sheet.addEventListener("click", (event) => {
-  if (pressedScrim && onScrim(event)) sheet.close();
-  pressedScrim = false;
-});
-sheet.addEventListener("pointercancel", () => {
-  pressedScrim = false;
-});
-sheet.addEventListener("close", () => {
-  pressedScrim = false;
-  activeOverlay = null;
+document.querySelector("#climate-card").addEventListener("click", () => {
+  renderClimateSheet();
+  climateSheet.showModal();
 });
 
-// Light controls
-lightPower.addEventListener("change", () => {
-  const light = state.lights[activeOverlay.id];
-  light.on = lightPower.checked;
+lightPowerInput.addEventListener("change", () => {
+  state.activeScene = null;
+  editingLight.on = lightPowerInput.checked;
   render();
 });
 
-lightBrightness.addEventListener("input", () => {
-  const light = state.lights[activeOverlay.id];
-  light.brightness = lightBrightness.valueAsNumber;
+lightBrightnessInput.addEventListener("input", () => {
+  state.activeScene = null;
+  editingLight.brightness = lightBrightnessInput.valueAsNumber;
   render();
 });
 
-lightWarmth.addEventListener("input", () => {
-  const light = state.lights[activeOverlay.id];
-  light.warmth = lightWarmth.valueAsNumber;
-  light.colorMode = "temp";
-  light.preset = null;
-  light.hex = kelvinToHex(light.warmth);
+lightWarmthInput.addEventListener("input", () => {
+  state.activeScene = null;
+  editingLight.warmth = lightWarmthInput.valueAsNumber;
   render();
 });
 
-for (const chip of lightPresetChips) {
-  chip.addEventListener("click", () => {
-    const light = state.lights[activeOverlay.id];
-    const presetKey = chip.dataset.colorPreset;
-    const preset = COLOR_PRESETS[presetKey];
-    light.warmth = preset.warmth;
-    light.colorMode = preset.colorMode;
-    light.preset = presetKey;
-    light.hex = preset.hex;
-    render();
-  });
-}
-
-// Thermostat controls
-function setTargetTemp(nextTemp) {
-  const min = Number(thermostatSlider.min);
-  const max = Number(thermostatSlider.max);
-  state.thermostat.targetTemp = Math.max(min, Math.min(max, nextTemp));
-  render();
-}
-
-tempDown.addEventListener("click", () => setTargetTemp(state.thermostat.targetTemp - 1));
-tempUp.addEventListener("click", () => setTargetTemp(state.thermostat.targetTemp + 1));
-thermostatSlider.addEventListener("input", () => setTargetTemp(thermostatSlider.valueAsNumber));
-
-for (const radio of hvacRadios) {
-  radio.addEventListener("change", () => {
-    if (radio.checked) {
-      state.thermostat.mode = radio.value;
-      render();
-    }
-  });
-}
-
-thermostatEco.addEventListener("change", () => {
-  state.thermostat.eco = thermostatEco.checked;
+climateTargetInput.addEventListener("input", () => {
+  state.activeScene = null;
+  state.climate.target = climateTargetInput.valueAsNumber;
   render();
 });
 
-// Lock controls
-lockToggleBtn.addEventListener("click", () => {
-  const lock = state.household[activeOverlay.id];
-  lock.locked = !lock.locked;
+climateEcoInput.addEventListener("change", () => {
+  state.activeScene = null;
+  state.climate.eco = climateEcoInput.checked;
   render();
 });
 
-lockAutolock.addEventListener("change", () => {
-  const lock = state.household[activeOverlay.id];
-  lock.autoLock = lockAutolock.checked;
+devicePowerInput.addEventListener("change", () => {
+  state.activeScene = null;
+  editingDevice.active = devicePowerInput.checked;
   render();
 });
 
-// Cover controls
-coverPosition.addEventListener("input", () => {
-  const cover = state.household[activeOverlay.id];
-  cover.position = coverPosition.valueAsNumber;
+deviceLevelInput.addEventListener("input", () => {
+  state.activeScene = null;
+  editingDevice.level = deviceLevelInput.valueAsNumber;
   render();
-});
-
-for (const btn of coverPresets) {
-  btn.addEventListener("click", () => {
-    const cover = state.household[activeOverlay.id];
-    cover.position = Number(btn.dataset.coverPreset);
-    render();
-  });
-}
-
-// Fan / Appliance mode controls
-modePower.addEventListener("change", () => {
-  const entity = state.household[activeOverlay.id];
-  entity.on = modePower.checked;
-  render();
-});
-
-modeConnectedGroup.addEventListener("change", (event) => {
-  if (event.target.matches("input[name='entity-mode']") && event.target.checked) {
-    const entity = state.household[activeOverlay.id];
-    entity.value = event.target.value;
-    render();
-  }
 });
 
 render();
