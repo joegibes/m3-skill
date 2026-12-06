@@ -1,6 +1,6 @@
-# First-pass sites built with v2
+# First-pass sites
 
-Download the branch and open a site's `index.html` with the rest of its folder alongside it. Each folder contains the full output from one fresh GPT-6.1 Terra session. The screenshots are separate PNGs captured in Chromium at 390 × 844, with local fonts loaded and network access disabled.
+Download or clone the repository and open a site's `index.html` with the rest of its folder alongside it. Each folder contains the full output from one fresh GPT-6.1 Terra session. The screenshots are separate PNGs captured in Chromium at 390 × 844, with local fonts loaded and network access disabled.
 
 | Site | Product brief | Inspect |
 | --- | --- | --- |
