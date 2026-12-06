@@ -10,6 +10,53 @@ Made with Gemini 4 Neon with Antigravity :)
 
 ---
 
+## Without Skill vs. With Skill
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%">Before — Without Skill</th>
+      <th width="50%">After — With <code>material-3-expressive</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/without-light.png" alt="Home Assistant mobile dashboard built without the skill in light mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/without-light-control.png" alt="Home Assistant light control sheet built without the skill in light mode" width="47%">
+      </td>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/with-light.png" alt="Home Assistant mobile dashboard built with the skill in light mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/with-light-control.png" alt="Home Assistant light control sheet built with the skill in light mode" width="47%">
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/without-dark.png" alt="Home Assistant mobile dashboard built without the skill in dark mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/without-dark-control.png" alt="Home Assistant light control sheet built without the skill in dark mode" width="47%">
+      </td>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/with-dark.png" alt="Home Assistant mobile dashboard built with the skill in dark mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/with-dark-control.png" alt="Home Assistant light control sheet built with the skill in dark mode" width="47%">
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**Prompt** *(Gemini 4 Hydrogen Medium, blind from scratch with the same prompt for both — [open runnable dashboard files](docs/examples/home-assistant-mobile/app/))*:
+
+> Build a Material 3 Expressive mobile Home Assistant-style smart home dashboard for controlling lights, thermostat, scenes, and household entities, with a light and dark mode toggle.
+>
+> Keep this strictly focused as a demo: build ONLY the single mobile dashboard view and the interactive entity control overlay for the entities shown on it (for example, tapping a light card opens a light control overlay/sheet over the dashboard to adjust power, brightness, and warmth/color, and similarly for other entities shown). Do not build extra pages, onboarding flows, or bloated features.
+
+- **Paired HCT Color Roles & Dark Elevation:** Replaces multi-hue warning/amber card borders and bright pill chrome with cohesive generated `tonal-spot` surface containers (`primary-container` / `on-primary-container` for active tiles, `surface-container-low` sheets, and clean upward dark-mode tonal stepping).
+- **Authentic M3 Expressive Controls:** Uses proper M3E vertical-handle sliders with track gaps and end-stop indicators, tonal switches with clean state feedback, and modal bottom sheets with drag handles (`surface-container-low` + 32% scrim).
+- **Typography, Icons & Restraint:** Ships local `Google Sans Flex`, `Roboto Flex`, and `Material Symbols Rounded`, removing fake `HOME ASSISTANT` header badges, ambient status clutter, and redundant tile toggles.
+
 ## Examples
 
 These are first-pass sites from fresh GPT-6.1 Terra sessions. Each builder received a product brief and the skill path. The screenshots show the generated pages at 390 × 844.

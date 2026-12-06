@@ -4,6 +4,7 @@ Download or clone the repository and open a site's `index.html` with the rest of
 
 | Site | Product brief | Inspect |
 | --- | --- | --- |
+| Home Assistant Mobile | Smart home mobile dashboard for thermostat, lights, scenes, and household entities with light/dark entity sheets | [Site files](home-assistant-mobile/app/) · [Light](home-assistant-mobile/with-light.png) · [Dark](home-assistant-mobile/with-dark.png) |
 | Quick Settings | Mobile settings toggles, brightness, actionable message and calendar notifications, theme toggle | [Site files](quick-settings/) · [Screenshot](quick-settings.png) |
 | Northlight Coffee Roasters | A mobile landing page with a hero, a tasting reservation action, three selectable seasonal flights and a theme toggle | [Site files](northlight/) · [Screenshot](northlight.png) |
 | Union Station | A mobile departure board with a sample timetable, rail and bus selection, times, destinations and a theme toggle | [Site files](transit/) · [Screenshot](transit.png) |
