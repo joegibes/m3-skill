@@ -22,13 +22,51 @@ Explore and interact with the generated demos directly in your browser (hosted v
 
 - **Side-by-side comparisons:** Compare **Without Skill** vs. **With Skill** live in paired panes (with cross-model comparison where available), or switch to single-pane view.
 - **Responsive & theme controls:** Switch between phone (`390px`) and desktop viewports, toggle light/dark appearance (automatically synced into the embedded demos), or open any preview full screen in a new tab.
-- **Demo library:** Includes the Home Assistant Mobile A/B benchmarks and published examples (Quick Settings, Northlight Coffee Roasters, Transit Departures).
+- **Demo library:** Includes the Home Assistant Mobile and Pixel Clock Alarm & Bedtime blind A/B benchmarks (across Gemini 4 Neon, Gemini 4 Hydrogen, Grok 4.7, Composer 2.5, and GPT-6.2 Sol) plus published examples (Quick Settings, Northlight Coffee Roasters, Transit Departures).
 
 ---
 
 ## Without Skill vs. With Skill
 
-### Gemini 4 Hydrogen Medium
+### Pixel Clock Alarm & Bedtime — Gemini 4 Neon Medium, Grok 4.7 & Composer 2.5
+
+![Gemini 4 Neon Medium — Light Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/alarm-clock/gemini-4-neon-medium/comparison-light.png)
+
+![Gemini 4 Neon Medium — Dark Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/alarm-clock/gemini-4-neon-medium/comparison-dark.png)
+
+[Open Gemini 4 Neon Medium app](docs/examples/alarm-clock/gemini-4-neon-medium/app/) · [Combined Light+Dark PNG](docs/examples/alarm-clock/gemini-4-neon-medium/comparison-full.png)
+
+<details>
+<summary><strong>Grok 4.7 — Pixel Clock Alarm & Bedtime (Without Skill vs. With Skill)</strong></summary>
+
+![Grok 4.7 — Light Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/alarm-clock/grok-4.7/comparison-light.png)
+
+![Grok 4.7 — Dark Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/alarm-clock/grok-4.7/comparison-dark.png)
+
+[Open Grok 4.7 app](docs/examples/alarm-clock/grok-4.7/app/) · [Combined Light+Dark PNG](docs/examples/alarm-clock/grok-4.7/comparison-full.png)
+
+</details>
+
+<details>
+<summary><strong>Composer 2.5 — Pixel Clock Alarm & Bedtime (Without Skill vs. With Skill)</strong></summary>
+
+![Composer 2.5 — Light Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/alarm-clock/composer-2.5/comparison-light.png)
+
+![Composer 2.5 — Dark Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/alarm-clock/composer-2.5/comparison-dark.png)
+
+[Open Composer 2.5 app](docs/examples/alarm-clock/composer-2.5/app/) · [Combined Light+Dark PNG](docs/examples/alarm-clock/composer-2.5/comparison-full.png)
+
+</details>
+
+**Alarm Clock Prompt** *(Gemini 4 Neon Medium, Grok 4.7, and Composer 2.5 — blind from scratch with the same prompt; all three With-Skill builds passed `lint-m3e.mjs` with `0` errors and `0` warnings)*:
+
+> Build a Material 3 Expressive mobile alarm clock app in the Pixel Clock style, with bedtime schedule and gentle wake-up controls, and a light and dark mode toggle.
+>
+> Keep this strictly focused as a demo: build ONLY the single mobile alarm & bedtime screen and the interactive edit overlay/sheet for editing an alarm or bedtime wake-up settings (for example, tapping an alarm or bedtime card opens an editor sheet over the screen to adjust time, repeat days, gentle wake-up duration/volume slider, and toggle state). Do not build extra pages, stopwatch/timer tabs, onboarding flows, or bloated features.
+
+---
+
+### Home Assistant Mobile — Gemini 4 Hydrogen Medium
 
 ![Gemini 4 Hydrogen Medium — Light Mode blind A/B comparison showing Without Skill vs With Skill](docs/examples/home-assistant-mobile/comparison-light.png)
 
