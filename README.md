@@ -12,11 +12,13 @@ Made with Gemini 4 Neon with Antigravity :)
 
 ## Without Skill vs. With Skill
 
+### Gemini 4 Hydrogen Medium
+
 <table>
   <thead>
     <tr>
-      <th width="50%">Before — Without Skill</th>
-      <th width="50%">After — With <code>material-3-expressive</code></th>
+      <th width="50%">Without Skill</th>
+      <th width="50%">With Skill</th>
     </tr>
   </thead>
   <tbody>
@@ -46,6 +48,20 @@ Made with Gemini 4 Neon with Antigravity :)
     </tr>
   </tbody>
 </table>
+
+<details>
+<summary><strong>GPT-6.2 Sol Medium — Without Skill vs. With Skill</strong></summary>
+
+| View | Without Skill | With Skill |
+| --- | --- | --- |
+| Light dashboard | ![Sol dashboard without the skill in light mode](docs/examples/home-assistant-mobile-sol/without-light.png) | ![Sol dashboard with the skill in light mode](docs/examples/home-assistant-mobile-sol/with-light.png) |
+| Light control sheet | ![Sol control sheet without the skill in light mode](docs/examples/home-assistant-mobile-sol/without-light-control.png) | ![Sol control sheet with the skill in light mode](docs/examples/home-assistant-mobile-sol/with-light-control.png) |
+| Dark dashboard | ![Sol dashboard without the skill in dark mode](docs/examples/home-assistant-mobile-sol/without-dark.png) | ![Sol dashboard with the skill in dark mode](docs/examples/home-assistant-mobile-sol/with-dark.png) |
+| Dark control sheet | ![Sol control sheet without the skill in dark mode](docs/examples/home-assistant-mobile-sol/without-dark-control.png) | ![Sol control sheet with the skill in dark mode](docs/examples/home-assistant-mobile-sol/with-dark-control.png) |
+
+[Open runnable dashboard files](docs/examples/home-assistant-mobile-sol/app/)
+
+</details>
 
 **Prompt** *(Gemini 4 Hydrogen Medium, blind from scratch with the same prompt for both — [open runnable dashboard files](docs/examples/home-assistant-mobile/app/))*:
 

@@ -1,0 +1,296 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: 400 16px/1.5 var(--md-ref-typeface-plain);
+}
+
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--md-ref-typeface-brand); }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--md-sys-focus-color); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dashboard {
+  width: min(100%, 620px);
+  margin-inline: auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+}
+
+.m3e-title-row, .home-title, .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m3e-title-row { margin-bottom: 20px; }
+.home-title { gap: 12px; }
+.home-title h1 { font-size: 36px; line-height: 44px; font-weight: 660; letter-spacing: -.035em; }
+.home-icon, .tile-icon, .sheet-icon, .climate-arrow, .dial-icon {
+  display: grid;
+  place-items: center;
+}
+.home-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+#appearance {
+  width: 48px;
+  height: 48px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+
+.climate {
+  --m3e-card-fill: var(--md-sys-color-primary-container);
+  --m3e-card-ink: var(--md-sys-color-on-primary-container);
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 211px;
+  padding: 20px;
+  border-radius: 32px;
+  isolation: isolate;
+}
+
+.climate-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.climate-label .m3e-symbol { width: 20px; height: 20px; margin-inline-start: -3px; }
+.climate-reading {
+  display: block;
+  font: 640 clamp(48px, 15.4vw, 65px)/1 var(--md-ref-typeface-brand);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.065em;
+}
+
+.temperature-unit { font-size: .52em; vertical-align: .52em; margin-inline-start: 4px; letter-spacing: -.04em; }
+.climate-caption { display: block; margin-top: 5px; font-size: 14px; line-height: 20px; }
+.climate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.climate-status::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: currentColor; }
+.climate[data-off="true"] .climate-status::before { background: transparent; border: 1px solid currentColor; }
+.climate-arrow {
+  position: absolute;
+  top: 15px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.climate-arrow .m3e-symbol, .tile-arrow .m3e-symbol { width: 20px; height: 20px; }
+
+.climate-dial {
+  --dial-progress: 108deg;
+  --dial-start: 225deg;
+  --dial-sweep: 270deg;
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: 22px;
+  inset-block-start: 56%;
+  translate: 0 -50%;
+  width: clamp(105px, 34vw, 154px);
+  aspect-ratio: 1;
+}
+
+.dial-ticks, .dial-track, .dial-dot, .dial-icon { position: absolute; }
+.dial-ticks {
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from var(--dial-start), currentColor 0deg 1.3deg, transparent 1.3deg 9deg);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), black calc(100% - 5px) calc(100% - 1px), transparent),
+    conic-gradient(from var(--dial-start), black var(--dial-sweep), transparent 0);
+  mask-composite: intersect;
+  opacity: .4;
+}
+
+.dial-track {
+  inset: 11%;
+  border-radius: 50%;
+  background: conic-gradient(from var(--dial-start), currentColor var(--dial-progress),
+    color-mix(in srgb, currentColor 15%, transparent) 0 var(--dial-sweep), transparent 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), black calc(100% - 5px) calc(100% - 1px), transparent);
+}
+
+.dial-dot { inset: calc(11% + 3px); rotate: calc(var(--dial-start) + var(--dial-progress)); }
+.dial-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px auto auto calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dial-icon {
+  inset: 32%;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.dial-icon .m3e-symbol { width: 28px; height: 28px; }
+
+.dashboard-section { margin-top: 24px; }
+.section-heading { margin-bottom: 10px; }
+.section-heading h2 { font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: -.02em; }
+.section-heading p { color: var(--md-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; }
+
+.scenes-grid, .devices-grid { display: grid; gap: 8px; }
+.scenes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.devices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scene, .device {
+  position: relative;
+  border-radius: 24px;
+  transition: border-radius var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    scale var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    background-color var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast),
+    color var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast);
+}
+
+.scene:active, .device:active { border-radius: 16px; }
+.scene {
+  --m3e-card-fill: var(--md-sys-color-secondary-container);
+  --m3e-card-ink: var(--md-sys-color-on-secondary-container);
+  min-height: 98px;
+  padding: 13px 12px 12px;
+  align-content: space-between;
+  justify-items: center;
+}
+.scene[data-active="true"] {
+  --m3e-card-fill: var(--md-sys-color-secondary);
+  --m3e-card-ink: var(--md-sys-color-on-secondary);
+}
+.scene .m3e-card-title { font-size: 14px; line-height: 20px; font-weight: 620; }
+.scene-check {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  opacity: 0;
+  scale: .4;
+  transition: opacity var(--md-sys-motion-duration-effects-fast), scale var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast);
+}
+.scene-check .m3e-symbol { width: 15px; height: 15px; }
+.scene[data-active="true"] .scene-check { opacity: 1; scale: 1; }
+
+.device {
+  --m3e-card-fill: var(--md-sys-color-surface-container);
+  min-height: 120px;
+  padding: 13px 14px 12px;
+  grid-template-rows: auto auto 1fr;
+  gap: 1px;
+}
+.tile-icon { width: 40px; height: 40px; border-radius: 15px; margin-bottom: 7px; }
+.device .tile-icon, .scene .tile-icon { background: color-mix(in srgb, currentColor 9%, transparent); }
+.device .m3e-card-title { font-weight: 620; }
+.device:not([data-active="true"]) .m3e-card-supporting { color: var(--md-sys-color-on-surface-variant); }
+.tile-arrow { position: absolute; top: 18px; right: 11px; }
+
+.m3e-sheet {
+  padding-inline: 24px;
+  overscroll-behavior: contain;
+}
+
+body:has(.m3e-sheet[open]) { overflow: hidden; }
+.m3e-sheet-grip:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.sheet-header { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+.sheet-header h2 { font-size: 28px; line-height: 34px; font-weight: 650; letter-spacing: -.025em; }
+.sheet-header p { font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
+.sheet-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 20px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.sheet-panel:not([hidden]) ~ .sheet-panel:not([hidden]) { margin-top: 16px; }
+.power-row, .field-row, .range-ends, .scene-preview > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.power-row {
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-high);
+  font-weight: 600;
+  cursor: pointer;
+}
+.field-row { font-weight: 600; margin-bottom: 3px; }
+output { color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; }
+.m3e-slider + .field-row, .range-ends + .field-row { margin-top: 13px; }
+.range-ends { font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+.m3e-connected-group { margin-top: 8px; }
+.m3e-connected-group .m3e-choice { min-height: 48px; padding-inline: 3px; }
+.m3e-choice:has(input:disabled) { opacity: .5; cursor: default; }
+.m3e-choice input:disabled { cursor: default; }
+.sheet-panel .m3e-switch-thumb {
+  transition: left var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    width var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    height var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    background-color var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast);
+}
+.scene-preview { margin-bottom: 18px; }
+.scene-preview > div { padding: 9px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.scene-preview dt { font-weight: 550; }
+.scene-preview dd { text-align: end; font-size: 14px; color: var(--md-sys-color-on-surface-variant); }
+.apply-scene.m3e-button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 24px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.apply-scene:active { border-radius: 12px; }
+
+@media (max-width: 350px) {
+  .dashboard { padding-inline: 14px; }
+  .climate { padding-inline: 16px; }
+  .climate-dial { inset-inline-end: 15px; }
+  .device { padding-inline: 10px; }
+  .tile-arrow { right: 7px; }
+}
+
+@media (min-width: 600px) {
+  .dashboard { padding-top: 36px; }
+  .climate { min-height: 230px; padding-inline: 26px; }
+  .climate-dial { inset-inline-end: 60px; }
+  .device { min-height: 124px; }
+}
+
+@media (hover: hover) {
+  .climate:hover, .scene:hover, .device:hover {
+    background: color-mix(in srgb, var(--m3e-card-fill), var(--m3e-card-ink) 7%);
+  }
+}

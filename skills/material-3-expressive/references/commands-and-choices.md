@@ -8,6 +8,8 @@ Group related commands such as Add and Clear. Allow room around each button. Def
 
 ## Connected button group
 
+Apply `.m3e-choice` to each visible segment wrapper and use `hidden` to omit a segment. The first and last visible choices keep the rounded outer corners even when the group contains extra inputs or descriptive labels.
+
 Use 2–5 joined segments for persistent single or multiple selection. The native radio group in the recipe retains one sort order and supports arrow navigation. Use pressed buttons or checkboxes for independent choices. Fill the available surface width and cap the whole row on wider screens. Standalone commands can keep intrinsic widths. Use 2dp gaps, finite pill outer ends, 8dp inner corners at S and a pill for selection. Preserve segment widths through selection. Use secondary-container/on-secondary-container at rest and secondary/on-secondary for the selected segment. Baseline segmented buttons are no longer recommended for Expressive designs. [Material group guidelines](https://m3.material.io/components/button-groups/guidelines)
 
 ## Chips

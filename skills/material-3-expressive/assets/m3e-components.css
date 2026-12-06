@@ -24,6 +24,31 @@
 }
 button.m3e-card:enabled:active, a.m3e-card[href]:active,
 button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
+
+:where(button.m3e-card, a.m3e-card[href], label.m3e-card:has(input),
+  button[aria-pressed]:has(.m3e-tile-state), .m3e-button, .m3e-icon-button,
+  .m3e-chip, .m3e-choice, .m3e-sheet-grip) {
+  position: relative;
+  --m3e-layer-opacity: 0;
+
+  &:not(:disabled, [aria-disabled="true"], :has(input:disabled)) {
+    &:hover { --m3e-layer-opacity: var(--md-sys-state-hover-opacity); }
+    &:is(:focus-visible, :has(input:focus-visible)) { --m3e-layer-opacity: var(--md-sys-state-focus-opacity); }
+    &:active { --m3e-layer-opacity: var(--md-sys-state-pressed-opacity); }
+  }
+
+  /* Choices and grips already draw their checkmark or handle with ::before. */
+  &:not(.m3e-choice, .m3e-sheet-grip)::before, &:is(.m3e-choice, .m3e-sheet-grip)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: var(--m3e-layer-opacity);
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast);
+  }
+}
 .m3e-card, .m3e-card-title {
   font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) /
     var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
@@ -87,7 +112,9 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
   background: var(--md-sys-color-outline);
   color: var(--md-sys-color-surface-container-highest);
   font: 16px/1 var(--md-ref-typeface-plain);
-  transition: left var(--md-sys-motion-duration-effects-fast), width var(--md-sys-motion-duration-effects-fast), height var(--md-sys-motion-duration-effects-fast);
+  transition: left var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    width var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    height var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast);
 }
 .m3e-switch input:checked + .m3e-switch-track {
   background: var(--md-sys-color-primary);
@@ -216,7 +243,8 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
   padding: 0 16px max(24px, env(safe-area-inset-bottom));
   border-radius: 28px 28px 0 0;
   background: var(--md-sys-color-surface-container-low);
-  transition: translate var(--md-sys-motion-duration-spatial-default) var(--md-sys-motion-spatial-default),
+  /* A sheet anchored to the viewport must settle without overshooting its edge. */
+  transition: translate var(--md-sys-motion-duration-spatial-default) cubic-bezier(0.38, 1, 0.22, 1),
     display var(--md-sys-motion-duration-spatial-default) allow-discrete,
     overlay var(--md-sys-motion-duration-spatial-default) allow-discrete;
 }
@@ -321,8 +349,15 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
 }
 .m3e-connected-group { width: 100%; max-width: 40rem; gap: 2px; }
 .m3e-choice { position: relative; flex: 1; padding-inline: 8px; border-radius: 8px; }
-.m3e-choice:first-child { border-start-start-radius: 20px; border-end-start-radius: 20px; }
-.m3e-choice:last-child { border-start-end-radius: 20px; border-end-end-radius: 20px; }
+.m3e-choice[hidden] { display: none; }
+.m3e-connected-group > :nth-child(1 of .m3e-choice:not([hidden])) {
+  border-start-start-radius: 20px;
+  border-end-start-radius: 20px;
+}
+.m3e-connected-group > :nth-last-child(1 of .m3e-choice:not([hidden])) {
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+}
 .m3e-choice:has(input:checked) {
   border-radius: 20px;
   background: var(--md-sys-color-secondary);
@@ -370,9 +405,5 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
   background: transparent;
   color: var(--md-sys-color-primary);
 }
-.m3e-notification-actions .m3e-button:is(:hover, :focus-visible, :active) {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
-}
-
 .m3e-title-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .m3e-title-row h1 { margin-block: 12px; font: 500 1.75rem/2.25rem var(--md-ref-typeface-brand); }

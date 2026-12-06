@@ -694,12 +694,75 @@ def verify_reduced_motion(browser: Browser, tmp_dir: Path) -> str:
     return f"All {len(MOTION_DURATION_TOKENS)} --md-sys-motion-duration-* tokens collapse to 0.01ms"
 
 
+def check_tile_and_sheet(page: Page) -> None:
+    tile = page.locator("#tile")
+    tile.hover()
+    layer_matches = """opacity => {
+        const tile = document.querySelector('#tile');
+        const layer = getComputedStyle(tile, '::before');
+        return layer.content === '""' && layer.backgroundColor === getComputedStyle(tile).color &&
+            layer.inset === '0px' && Number(layer.opacity) === opacity;
+    }"""
+    page.wait_for_function(layer_matches, arg=.08)
+    page.mouse.down()
+    try:
+        page.wait_for_function(layer_matches, arg=.10)
+    finally:
+        page.mouse.up()
+
+    sheet = page.locator("#settings")
+    # Seek through the actual translate transition so a slow frame cannot hide overshoot.
+    gap = sheet.evaluate("""sheet => {
+        const slide = sheet.getAnimations().find(a => a.transitionProperty === 'translate');
+        if (!slide) throw new Error('Missing sheet entry transition');
+        slide.pause();
+        const duration = slide.effect.getTiming().duration;
+        let gap = 0;
+        for (let frame = 0; frame <= 50; frame++) {
+            slide.currentTime = duration * frame / 50;
+            gap = Math.max(gap, innerHeight - sheet.getBoundingClientRect().bottom);
+        }
+        slide.finish();
+        return gap;
+    }""")
+    assert gap <= .5, f"Sheet entry exposed {gap}px at the bottom edge"
+
+    # Override only the spatial tokens to verify all three properties follow the theme.
+    thumb = sheet.locator(".m3e-switch-thumb")
+    thumb.evaluate("""el => {
+        el.style.setProperty('--md-sys-motion-duration-spatial-fast', '420ms');
+        el.style.setProperty('--md-sys-motion-spatial-fast', 'ease-in-out');
+    }""")
+    expect(thumb).to_have_css("transition-property", "left, width, height")
+    expect(thumb).to_have_css("transition-duration", "0.42s, 0.42s, 0.42s")
+    expect(thumb).to_have_css("transition-timing-function", "ease-in-out, ease-in-out, ease-in-out")
+    thumb.evaluate("el => el.removeAttribute('style')")
+
+    box = sheet.bounding_box()
+    x = box["x"] + box["width"] / 2
+    padding_y = box["y"] + box["height"] - 5
+    scrim_y = box["y"] - 20
+    assert sheet.evaluate("(el, [x, y]) => document.elementFromPoint(x, y) === el", [x, padding_y])
+    page.mouse.click(x, padding_y)
+    expect(sheet).to_have_js_property("open", True)
+    for start, end in ((padding_y, scrim_y), (scrim_y, padding_y)):
+        page.mouse.move(x, start)
+        page.mouse.down()
+        page.mouse.move(x, end)
+        page.mouse.up()
+        expect(sheet).to_have_js_property("open", True)
+    page.mouse.click(x, scrim_y)
+    expect(sheet).to_be_hidden()
+    expect(tile).to_be_focused()
+
+
 def verify_settings(browser: Browser, install: Path) -> str:
     for theme in ("light", "dark"):
         with open_html_file(browser, install / "assets/recipes/settings.html", "settings",
                             width=390, height=844, color_scheme=theme) as (_, session):
+            check_tile_and_sheet(session.page)
             exercise_settings(session.page, all_sizes=True)
-    return "390×844, both themes; all five slider sizes, 6px gaps, endpoint, switch, sheet, retained value"
+    return "both themes: tile state layers, switch motion, sheet entry and scrim gestures, five slider sizes and retained value"
 
 
 def verify_commands(browser: Browser, install: Path) -> str:
@@ -854,7 +917,15 @@ def verify_panel_and_selection(browser: Browser, install: Path, tmp_dir: Path) -
             page.locator("#appearance").click()
             assert page.locator("#appearance [data-icon=light_mode]").count() == 1
             if starter == "panel":
+                group = page.locator(".m3e-connected-group")
+                group.evaluate("""el => {
+                    el.insertAdjacentHTML('afterbegin', '<input type="hidden"><label class="m3e-choice" hidden>Unused</label>');
+                    el.insertAdjacentHTML('beforeend', '<label style="position:absolute;clip-path:inset(50%)">Channel</label>');
+                }""")
                 page.get_by_label("Left", exact=True).check()
+                segments = group.locator(".m3e-choice:visible")
+                for segment, radius in zip(segments.all(), ("20px 8px 8px 20px", "20px", "8px 20px 20px 8px"), strict=True):
+                    expect(segment).to_have_css("border-radius", radius)
                 page.locator("#level").fill("75")
                 page.get_by_label("Right", exact=True).check()
                 assert page.locator("#reading").inner_text() == "60%"

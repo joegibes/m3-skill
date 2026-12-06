@@ -19,6 +19,21 @@ function render() {
 
 tile.addEventListener("click", () => sheet.showModal());
 sheet.querySelector(".m3e-sheet-grip").addEventListener("click", () => sheet.close());
+
+function onScrim(event) {
+  const { left, right, top, bottom } = sheet.getBoundingClientRect();
+  return event.target === sheet && (event.clientX < left || event.clientX >= right ||
+    event.clientY < top || event.clientY >= bottom);
+}
+
+let pressedScrim = false;
+sheet.addEventListener("pointerdown", event => { pressedScrim = onScrim(event); });
+sheet.addEventListener("click", event => {
+  if (pressedScrim && onScrim(event)) sheet.close();
+  pressedScrim = false;
+});
+sheet.addEventListener("pointercancel", () => { pressedScrim = false; });
+sheet.addEventListener("close", () => { pressedScrim = false; });
 enabled.addEventListener("change", () => {
   preview.enabled = enabled.checked;
   render();
