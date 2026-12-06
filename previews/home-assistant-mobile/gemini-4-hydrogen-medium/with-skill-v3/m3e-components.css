@@ -150,7 +150,9 @@
   color: var(--md-sys-color-on-primary-container);
 }
 .m3e-switch input:checked + * .m3e-switch-thumb,
-.m3e-switch-thumb:not(:empty) { width: 24px; height: 24px; }
+.m3e-switch-thumb:where(:not(:empty, :has(> .m3e-symbol[data-icon="check"]:only-child))) { width: 24px; height: 24px; }
+.m3e-switch-thumb > .m3e-symbol { width: 16px; height: 16px; font-size: 16px; }
+.m3e-switch input:not(:checked) + * .m3e-symbol[data-icon="check"] { display: none; }
 .m3e-switch input:active + * .m3e-switch-thumb { width: 28px; height: 28px; }
 .m3e-switch:dir(rtl) .m3e-switch-thumb { left: 34px; }
 .m3e-switch:dir(rtl) input:checked + * .m3e-switch-thumb { left: 14px; }
@@ -220,6 +222,7 @@
   border-radius: 2px;
   background: var(--md-sys-color-primary);
 }
+.m3e-slider:has(input:enabled:active) .m3e-slider-handle { scale: .5 1; }
 .m3e-switch input:disabled + .m3e-switch-track {
   background: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 12%, transparent);
   border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
@@ -367,16 +370,25 @@
   .m3e-standard-group > :has(+ :last-child:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])) { flex-grow: .85; }
 }
 .m3e-connected-group { width: 100%; max-width: 40rem; gap: 2px; }
+.m3e-connected-group > .m3e-button {
+  flex: 1;
+  padding-inline: 12px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-sys-color-primary);
+}
 .m3e-choice { position: relative; flex: 1; padding-inline: 8px; border-radius: 8px; }
 .m3e-choice[hidden] { display: none; }
-.m3e-connected-group > :nth-child(1 of .m3e-choice:not([hidden])) {
+.m3e-connected-group > :nth-child(1 of :is(.m3e-choice, .m3e-button):not([hidden])) {
   border-start-start-radius: 20px;
   border-end-start-radius: 20px;
 }
-.m3e-connected-group > :nth-last-child(1 of .m3e-choice:not([hidden])) {
+.m3e-connected-group > :nth-last-child(1 of :is(.m3e-choice, .m3e-button):not([hidden])) {
   border-start-end-radius: 20px;
   border-end-end-radius: 20px;
 }
+.m3e-connected-group > .m3e-button:not(:disabled, [aria-disabled="true"]):active { border-radius: 4px; }
 .m3e-choice:has(input:checked) {
   border-radius: 20px;
   background: var(--md-sys-color-secondary);
@@ -440,8 +452,8 @@
   color: var(--md-sys-color-on-surface);
 }
 .m3e-role-surface {
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 .m3e-role-surface[data-role="secondary"] {
   background: var(--md-sys-color-secondary-container);

@@ -2,137 +2,182 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Maple House · Smart Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Home Assistant — Material 3 Expressive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="./styles.css" />
-<script src="../../../../preview-storage.js"></script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="stage">
-    <div class="phone-shell" id="phoneShell">
+  <div class="app-shell">
+    <main class="dashboard" aria-label="Smart Home Dashboard">
       <!-- Top App Bar -->
       <header class="top-bar">
-        <div class="top-bar__title-group">
-          <div class="home-badge">
-            <span class="material-symbols-rounded home-badge__icon" aria-hidden="true">home_iot_device</span>
-            <span class="home-badge__text">Home Assistant</span>
-          </div>
-          <h1 class="top-bar__heading">Maple House</h1>
-          <p class="top-bar__subtitle" id="homeSummary">3 lights on · 21.5°C · Front door locked</p>
+        <div class="top-bar-info">
+          <span class="home-eyebrow">Home Assistant</span>
+          <h1 class="home-title">My Home</h1>
+          <p class="home-subtitle" id="home-summary">4 lights on · 72°F · Secured</p>
         </div>
-        <div class="top-bar__actions">
-          <button
-            type="button"
-            class="icon-btn icon-btn--tonal"
-            id="themeToggle"
-            aria-label="Toggle light and dark theme"
-            title="Toggle light/dark mode"
-          >
-            <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-toggle-btn"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light/dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+            <path
+              d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
       </header>
 
-      <!-- Main Scrollable Dashboard -->
-      <main class="dashboard" id="dashboard">
-        <!-- Room Filter Chips -->
-        <section class="chip-strip" aria-label="Filter by room">
-          <button type="button" class="filter-chip is-active" data-room="all">All</button>
-          <button type="button" class="filter-chip" data-room="Living Room">Living Room</button>
-          <button type="button" class="filter-chip" data-room="Kitchen">Kitchen</button>
-          <button type="button" class="filter-chip" data-room="Bedroom">Bedroom</button>
-          <button type="button" class="filter-chip" data-room="Entry">Entry</button>
-        </section>
+      <!-- Quick Scenes -->
+      <section class="section" aria-labelledby="scenes-heading">
+        <div class="section-header">
+          <h2 id="scenes-heading" class="section-title">Scenes</h2>
+        </div>
+        <div class="scenes-row" role="list">
+          <button type="button" class="scene-chip is-active" data-scene="morning" role="listitem">
+            <span class="scene-icon" aria-hidden="true">☀️</span>
+            <span>Morning</span>
+          </button>
+          <button type="button" class="scene-chip" data-scene="focus" role="listitem">
+            <span class="scene-icon" aria-hidden="true">✨</span>
+            <span>Focus</span>
+          </button>
+          <button type="button" class="scene-chip" data-scene="movie" role="listitem">
+            <span class="scene-icon" aria-hidden="true">🎬</span>
+            <span>Movie Night</span>
+          </button>
+          <button type="button" class="scene-chip" data-scene="goodnight" role="listitem">
+            <span class="scene-icon" aria-hidden="true">🌙</span>
+            <span>Goodnight</span>
+          </button>
+        </div>
+      </section>
 
-        <!-- Scenes Section -->
-        <section class="section" aria-labelledby="scenesHeading">
-          <div class="section__header">
-            <h2 class="section__title" id="scenesHeading">Scenes</h2>
-            <span class="section__meta" id="activeSceneLabel">Custom</span>
+      <!-- Hero Climate / Thermostat Card -->
+      <section class="section" aria-labelledby="climate-heading">
+        <div class="section-header">
+          <h2 id="climate-heading" class="section-title">Climate</h2>
+        </div>
+        <article
+          class="entity-card climate-card"
+          data-entity-type="thermostat"
+          data-entity-id="climate-main"
+          tabindex="0"
+          role="button"
+          aria-label="Thermostat control, 72 degrees target"
+        >
+          <div class="climate-top">
+            <div class="climate-badge-group">
+              <span class="climate-mode-pill" id="climate-mode-pill">Heat · Auto</span>
+              <span class="climate-humidity">44% RH</span>
+            </div>
+            <span class="climate-current">Inside 71°</span>
           </div>
-          <div class="scenes-grid" id="scenesGrid"></div>
-        </section>
-
-        <!-- Climate Hero Card -->
-        <section class="section" aria-labelledby="climateHeading">
-          <div class="section__header">
-            <h2 class="section__title" id="climateHeading">Climate</h2>
-            <span class="section__meta">Nest Thermostat</span>
+          <div class="climate-main">
+            <div class="climate-temp-display">
+              <span class="climate-target-value" id="climate-target-display">72°</span>
+              <span class="climate-unit">Target</span>
+            </div>
+            <div class="climate-quick-actions">
+              <button
+                type="button"
+                class="stepper-btn"
+                data-climate-step="-1"
+                aria-label="Decrease target temperature"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                class="stepper-btn"
+                data-climate-step="1"
+                aria-label="Increase target temperature"
+              >
+                +
+              </button>
+            </div>
           </div>
-          <div id="climateContainer"></div>
-        </section>
+        </article>
+      </section>
 
-        <!-- Lights Grid -->
-        <section class="section" aria-labelledby="lightsHeading">
-          <div class="section__header">
-            <h2 class="section__title" id="lightsHeading">Lights</h2>
-            <button type="button" class="text-btn" id="allLightsOffBtn">Turn all off</button>
-          </div>
-          <div class="entity-grid" id="lightsGrid"></div>
-        </section>
+      <!-- Lights Grid -->
+      <section class="section" aria-labelledby="lights-heading">
+        <div class="section-header">
+          <h2 id="lights-heading" class="section-title">Lights</h2>
+          <span class="section-meta" id="lights-count-label">3 of 4 on</span>
+        </div>
+        <div class="lights-grid" id="lights-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </section>
 
-        <!-- Household Entities -->
-        <section class="section" aria-labelledby="entitiesHeading">
-          <div class="section__header">
-            <h2 class="section__title" id="entitiesHeading">Devices &amp; Security</h2>
-            <span class="section__meta" id="devicesMeta">4 active</span>
-          </div>
-          <div class="entity-grid" id="devicesGrid"></div>
-        </section>
-      </main>
+      <!-- Household Entities -->
+      <section class="section" aria-labelledby="household-heading">
+        <div class="section-header">
+          <h2 id="household-heading" class="section-title">Household</h2>
+        </div>
+        <div class="household-grid" id="household-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </section>
+    </main>
 
-      <!-- M3 Snackbar -->
-      <div class="snackbar" id="snackbar" role="status" aria-live="polite">
-        <span class="snackbar__text" id="snackbarText"></span>
-      </div>
+    <!-- Snackbar for scene / quick feedback -->
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
-      <!-- Entity Control Overlay (M3 Expressive Modal Bottom Sheet) -->
-      <div class="sheet-scrim" id="sheetScrim" aria-hidden="true"></div>
+    <!-- Modal Bottom Sheet Overlay for Entity Controls -->
+    <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true">
       <section
         class="control-sheet"
-        id="controlSheet"
+        id="entity-control-sheet"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="sheetTitle"
-        aria-hidden="true"
+        aria-labelledby="sheet-title"
       >
-        <div class="sheet-handle-bar">
-          <div class="sheet-handle"></div>
+        <div class="sheet-handle-bar" aria-hidden="true">
+          <span class="sheet-handle"></span>
         </div>
-        <div class="sheet-header">
-          <div class="sheet-header__identity">
-            <div class="sheet-avatar" id="sheetAvatar">
-              <span class="material-symbols-rounded" id="sheetIcon">lightbulb</span>
-            </div>
-            <div>
-              <h2 class="sheet-title" id="sheetTitle">Entity</h2>
-              <p class="sheet-subtitle" id="sheetSubtitle">Room · State</p>
-            </div>
+        <header class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="sheet-eyebrow" id="sheet-eyebrow">Entity</span>
+            <h2 class="sheet-title" id="sheet-title">Control</h2>
           </div>
           <button
             type="button"
-            class="icon-btn icon-btn--surface"
-            id="sheetCloseBtn"
+            class="sheet-close-btn"
+            id="sheet-close-btn"
             aria-label="Close control overlay"
           >
-            <span class="material-symbols-rounded">close</span>
+            ✕
           </button>
+        </header>
+        <div class="sheet-body" id="sheet-body">
+          <!-- Dynamic entity controls injected by app.js -->
         </div>
-        <div class="sheet-body" id="sheetBody"></div>
       </section>
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

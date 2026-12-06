@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alarm</title>
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="clock">
+    <header class="m3e-title-row">
+      <h1>Alarm</h1>
+      <button class="m3e-icon-button" type="button" id="appearance" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button>
+    </header>
+    <div class="m3e-pane clock-pane">
+      <div class="clock-lead">
+        <section class="next-alarm m3e-role-surface" aria-labelledby="next-name">
+          <h2 id="next-name">Weekday</h2>
+          <p class="m3e-focal-value" id="next-clock"><span id="next-time">6:30</span> <small id="next-period">AM</small></p>
+          <p id="next-when">Rings in 15 hr</p>
+          <p id="next-gentle">Rises over 10 min</p>
+          <button type="button" class="m3e-button" id="arm-weekday" hidden>Turn on Weekday</button>
+        </section>
+        <button type="button" class="m3e-card bedtime" id="bedtime" data-active-role="tertiary" data-active="true" aria-haspopup="dialog" aria-controls="editor">
+          <span class="m3e-symbol" data-icon="bedtime" aria-hidden="true"></span>
+          <span class="bedtime-copy">
+            <span class="m3e-card-title">Bedtime</span>
+            <span class="m3e-card-supporting" id="bedtime-span">10:30 PM – 6:45 AM</span>
+          </span>
+          <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+        </button>
+      </div>
+      <section class="alarm-column" aria-labelledby="alarms-heading">
+        <h2 id="alarms-heading">Alarms <span id="alarm-count">2 on</span></h2>
+        <div id="alarms" class="alarm-list"></div>
+        <template id="alarm-row">
+          <button type="button" class="m3e-card alarm" data-variant="elevated" aria-haspopup="dialog" aria-controls="editor">
+            <span class="alarm-clock"><span class="alarm-time"></span> <span class="alarm-period"></span></span>
+            <span class="m3e-card-title"></span>
+            <span class="m3e-card-supporting" hidden></span>
+            <span class="week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></span>
+            <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+          </button>
+        </template>
+      </section>
+    </div>
+    <dialog id="editor" class="m3e-sheet" data-scrim-dismiss aria-labelledby="editor-title">
+      <form method="dialog"><button type="submit" class="m3e-sheet-grip" aria-label="Close alarm editor"></button></form>
+      <h2 id="editor-title">Weekday</h2>
+      <div class="sheet-row" id="sleep-row">
+        <label for="sleep-time">Bedtime</label>
+        <input class="time-field" id="sleep-time" type="time" value="22:30">
+      </div>
+      <div class="sheet-row">
+        <label for="alarm-time" id="time-label">Time</label>
+        <input class="time-field" id="alarm-time" type="time" value="06:30">
+      </div>
+      <div class="sheet-row" id="days-label">Repeat</div>
+      <div id="days" class="m3e-connected-group" role="group" aria-labelledby="days-label">
+        <button type="button" class="m3e-button" data-day="0" aria-pressed="false" aria-label="Sunday">S</button>
+        <button type="button" class="m3e-button" data-day="1" aria-pressed="true" aria-label="Monday">M</button>
+        <button type="button" class="m3e-button" data-day="2" aria-pressed="true" aria-label="Tuesday">T</button>
+        <button type="button" class="m3e-button" data-day="3" aria-pressed="true" aria-label="Wednesday">W</button>
+        <button type="button" class="m3e-button" data-day="4" aria-pressed="true" aria-label="Thursday">T</button>
+        <button type="button" class="m3e-button" data-day="5" aria-pressed="true" aria-label="Friday">F</button>
+        <button type="button" class="m3e-button" data-day="6" aria-pressed="false" aria-label="Saturday">S</button>
+      </div>
+      <label class="sheet-row" for="enabled">
+        <span id="enabled-label">Alarm on</span>
+        <span class="m3e-switch">
+          <input id="enabled" type="checkbox" role="switch" checked>
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"><span class="m3e-symbol" data-icon="check"></span></span></span>
+        </span>
+      </label>
+      <div class="sheet-row"><label for="gentle">Gentle wake-up</label><output id="gentle-value" for="gentle">10 min</output></div>
+      <div class="m3e-slider" data-size="m">
+        <input id="gentle" type="range" min="0" max="30" step="5" value="10" aria-label="Gentle wake-up duration">
+        <div class="m3e-slider-rail" aria-hidden="true">
+          <span class="m3e-slider-active"></span>
+          <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+          <span class="m3e-slider-handle"></span>
+        </div>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="theme-light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef1f6">
+  <title>Alarm</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div class="app">
+    <header class="topbar">
+      <h1>Alarm</h1>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light and dark mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M15.4 3.4a8.1 8.1 0 1 0 5.2 12.5A6.9 6.9 0 0 1 15.4 3.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </header>
+
+    <button type="button" id="bedtime-card" class="bedtime-card" aria-label="Bedtime, sleep 10:30 PM, wake-up 6:30 AM, Every day. Edit bedtime">
+      <div class="bedtime-head">
+        <span class="moon-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M14.6 3.1a7.9 7.9 0 1 0 6.3 12.6A6.7 6.7 0 0 1 14.6 3.1z"></path>
+          </svg>
+        </span>
+        <span class="bedtime-name">Bedtime</span>
+        <span class="pill" id="bedtime-status">On</span>
+      </div>
+      <div class="bedtime-times">
+        <div class="bt-col">
+          <span class="bt-k">Sleep</span>
+          <span class="bt-time"><span id="bedtime-sleep">10:30</span> <span class="bt-ap" id="bedtime-sleep-ap">PM</span></span>
+        </div>
+        <div class="bt-col bt-end">
+          <span class="bt-k">Wake-up</span>
+          <span class="bt-time"><span id="bedtime-wake">6:30</span> <span class="bt-ap" id="bedtime-wake-ap">AM</span></span>
+        </div>
+      </div>
+      <div class="night-bar" aria-hidden="true"></div>
+      <p class="bedtime-meta" id="bedtime-meta">Every day · 15 min gentle wake-up</p>
+    </button>
+
+    <section class="alarms" aria-labelledby="alarms-heading">
+      <h2 id="alarms-heading">Alarms</h2>
+      <div id="alarm-list"></div>
+    </section>
+  </div>
+
+  <div id="edit-sheet" class="edit-sheet" hidden data-open="false" aria-hidden="true">
+    <button type="button" id="sheet-scrim" class="scrim" aria-label="Close editor" tabindex="-1"></button>
+    <div id="sheet-panel" class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="edit-title" tabindex="-1">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="edit-title">Edit alarm</h2>
+        <button type="button" id="sheet-close" class="icon-btn sheet-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="enable-row">
+        <span id="enable-label">Alarm</span>
+        <label class="switch">
+          <input id="edit-enabled" class="switch-input" type="checkbox" role="switch" aria-label="Toggle on or off">
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        </label>
+      </div>
+
+      <div id="time-controls" class="sheet-section">
+        <span class="field-label" id="time-label">Time</span>
+        <div class="time-main">
+          <button type="button" class="step" data-delta="-60" aria-label="One hour earlier">−</button>
+          <div class="readout" aria-live="polite">
+            <span id="edit-hour">7</span><span class="colon">:</span><span id="edit-minute">00</span>
+          </div>
+          <button type="button" class="step" data-delta="60" aria-label="One hour later">+</button>
+        </div>
+        <div class="time-sub">
+          <div class="period" role="group" aria-label="AM or PM">
+            <button type="button" id="period-am" data-period="AM" aria-pressed="true">AM</button>
+            <button type="button" id="period-pm" data-period="PM" aria-pressed="false">PM</button>
+          </div>
+          <div class="min-steps">
+            <button type="button" data-delta="-1" aria-label="One minute earlier">−1 min</button>
+            <button type="button" data-delta="1" aria-label="One minute later">+1 min</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sleep-section" class="sheet-section" hidden>
+        <span class="field-label">Sleep</span>
+        <div class="sleep-stepper">
+          <button type="button" class="step step-sm" data-sleep-delta="-15" aria-label="15 minutes earlier bedtime">−</button>
+          <span id="sleep-readout">10:30 PM</span>
+          <button type="button" class="step step-sm" data-sleep-delta="15" aria-label="15 minutes later bedtime">+</button>
+        </div>
+      </div>
+
+      <div id="label-section" class="sheet-section">
+        <label class="field-label" for="alarm-label">Label</label>
+        <input id="alarm-label" class="text-input" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Alarm">
+      </div>
+
+      <div class="sheet-section">
+        <span class="field-label" id="repeat-label">Repeat</span>
+        <div id="edit-days" class="days" role="group" aria-labelledby="repeat-label">
+          <button type="button" data-day="0" aria-label="Sunday">S</button>
+          <button type="button" data-day="1" aria-label="Monday">M</button>
+          <button type="button" data-day="2" aria-label="Tuesday">T</button>
+          <button type="button" data-day="3" aria-label="Wednesday">W</button>
+          <button type="button" data-day="4" aria-label="Thursday">T</button>
+          <button type="button" data-day="5" aria-label="Friday">F</button>
+          <button type="button" data-day="6" aria-label="Saturday">S</button>
+        </div>
+      </div>
+
+      <div class="sheet-section">
+        <div class="gentle-head">
+          <div>
+            <span class="gentle-title">Gentle wake-up</span>
+            <p class="hint">Volume rises gradually before the alarm.</p>
+          </div>
+          <label class="switch">
+            <input id="gentle-toggle" class="switch-input" type="checkbox" role="switch" aria-label="Gentle wake-up">
+            <span class="track" aria-hidden="true"><span class="knob"></span></span>
+          </label>
+        </div>
+        <div id="gentle-controls">
+          <span class="field-label" id="duration-label">Duration</span>
+          <div id="gentle-duration" class="segment" role="group" aria-labelledby="duration-label">
+            <button type="button" data-duration="5">5 min</button>
+            <button type="button" data-duration="10">10 min</button>
+            <button type="button" data-duration="15">15 min</button>
+            <button type="button" data-duration="30">30 min</button>
+          </div>
+          <label class="volume-label" for="gentle-volume">
+            <span>Volume</span>
+            <span id="volume-value">40%</span>
+          </label>
+          <input id="gentle-volume" class="volume-slider" type="range" min="0" max="100" value="40" aria-label="Gentle wake-up volume">
+        </div>
+      </div>
+
+      <button type="button" id="sheet-save" class="save-btn">Save</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

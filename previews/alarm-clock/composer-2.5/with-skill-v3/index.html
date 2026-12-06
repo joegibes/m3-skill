@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alarm</title>
+  <link rel="stylesheet" href="./fonts/type.css">
+  <link rel="stylesheet" href="./icons/symbols.css">
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="clock-app">
+    <header class="m3e-title-row">
+      <h1>Alarm</h1>
+      <button type="button" class="m3e-icon-button" id="appearance" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button>
+    </header>
+    <div class="m3e-pane clock-pane">
+      <section class="clock-hero m3e-role-surface" data-role="secondary" aria-labelledby="next-label">
+        <span class="hero-label" id="next-label">Next alarm</span>
+        <p class="m3e-focal-value hero-time" id="next-time">7:00<small class="hero-period">AM</small></p>
+        <p class="hero-meta" id="next-meta">Morning · Tomorrow</p>
+      </section>
+
+      <section aria-labelledby="bedtime-heading">
+        <h2 id="bedtime-heading">Bedtime</h2>
+        <div class="m3e-row-group">
+          <button type="button" class="m3e-card m3e-action-row bedtime-card" id="bedtime-card" data-variant="elevated" aria-haspopup="dialog" aria-controls="alarm-editor">
+            <span class="m3e-symbol card-leading" data-icon="bedtime" aria-hidden="true"></span>
+            <span class="m3e-card-title" id="bedtime-title">10:30 PM – 7:00 AM</span>
+            <span class="m3e-card-supporting" id="bedtime-status">On · Every day</span>
+            <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="alarms-heading">
+        <h2 id="alarms-heading">Alarms</h2>
+        <div class="m3e-row-group" id="alarm-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <template id="alarm-row">
+    <button type="button" class="m3e-card m3e-action-row alarm-card" data-variant="elevated" aria-haspopup="dialog" aria-controls="alarm-editor">
+      <span class="m3e-symbol card-leading" data-icon="alarm" aria-hidden="true"></span>
+      <span class="m3e-card-title alarm-time"></span>
+      <span class="m3e-card-supporting alarm-status"></span>
+      <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+    </button>
+  </template>
+
+  <dialog class="m3e-sheet" id="alarm-editor" data-scrim-dismiss aria-labelledby="editor-title">
+    <form method="dialog"><button type="submit" class="m3e-sheet-grip" aria-label="Close editor"></button></form>
+    <h2 id="editor-title">Alarm</h2>
+    <label class="sheet-toggle">
+      <span class="m3e-switch">
+        <input id="editor-enabled" type="checkbox" role="switch">
+        <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"><span class="m3e-symbol" data-icon="check"></span></span></span>
+      </span>
+      <span id="editor-enabled-label">Alarm on</span>
+    </label>
+    <div class="sheet-field">
+      <label for="editor-time">Time</label>
+      <input id="editor-time" type="time" class="m3e-time-input">
+    </div>
+    <div class="sheet-field" id="wake-field" hidden>
+      <label for="editor-wake">Wake-up</label>
+      <input id="editor-wake" type="time" class="m3e-time-input">
+    </div>
+    <fieldset class="sheet-days">
+      <legend>Repeat</legend>
+      <div class="m3e-connected-group day-picker" role="group" aria-label="Repeat days" id="day-picker"></div>
+    </fieldset>
+    <p class="sheet-slider-label"><label for="gentle-duration">Gentle wake length</label> <output id="gentle-duration-value" for="gentle-duration"></output></p>
+    <div class="m3e-slider" data-size="xs">
+      <input id="gentle-duration" type="range" min="5" max="30" step="5" value="15">
+      <div class="m3e-slider-rail" aria-hidden="true">
+        <span class="m3e-slider-active"></span>
+        <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+        <span class="m3e-slider-handle"></span>
+      </div>
+    </div>
+    <p class="sheet-slider-label"><label for="gentle-volume">Gentle wake volume</label> <output id="gentle-volume-value" for="gentle-volume"></output></p>
+    <div class="m3e-slider" data-size="xs">
+      <input id="gentle-volume" type="range" min="0" max="100" step="5" value="35">
+      <div class="m3e-slider-rail" aria-hidden="true">
+        <span class="m3e-slider-active"></span>
+        <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+        <span class="m3e-slider-handle"></span>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

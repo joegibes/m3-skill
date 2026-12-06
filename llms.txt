@@ -1,0 +1,66 @@
+# m3-skill — Material 3 Expressive for the Web
+
+> Agent skill, zero-build static HTML/CSS/JS starter kit, and Light-DOM React + Tailwind CSS v4 static shadcn registry for Google's Material 3 Expressive (M3E) design system.
+
+Install the agent skill:
+
+```sh
+npx skills add joegibes/m3-skill
+```
+
+## 1. Zero-Build Static HTML Workflow
+
+Scaffold standalone M3E web screens or detect an existing project setup using the bundled scripts in `skills/material-3-expressive/scripts/`:
+
+- **`init-web.mjs`**: Initialize M3E tokens, component CSS, fonts, icons, and starter recipes.
+  - `--detect`: Inspect an existing project's framework and CSS setup.
+  - `--starter <name>`: Copy a working recipe (`dashboard`, `settings`, `panel`, `inline-actions`, `commands`, `selection`, `material-web`).
+  - `--components <list>`: Install only the requested M3E component CSS/JS modules.
+  - `--scheme expressive --spec 2021 --seed "<hex>" --out-dir .`: Generate and wire a custom seed palette.
+- **`generate-theme.mjs`**: Generate Material Color Utilities light/dark `light-dark()` CSS custom properties from any seed hex color (preserving distinct `primary`, `secondary`, `tertiary`, and all 5 surface container tiers).
+- **`lint-m3e.mjs`**: Validate M3E token usage, finite corner radii, motion curves, and accessibility contracts.
+
+## 2. React + Tailwind v4 Static shadcn Registry
+
+Zero Shadow DOM, zero Lit — pure Light-DOM React 18/19 + TypeScript + Tailwind CSS v4 components hosted at `https://joegibes.github.io/m3-skill/r/`.
+
+Install any component directly via the shadcn CLI:
+
+```sh
+npx shadcn@latest add https://joegibes.github.io/m3-skill/r/m3e-button.json
+```
+
+Or configure the `@m3e` namespace in your project's `components.json`:
+
+```json
+{
+  "registries": {
+    "@m3e": "https://joegibes.github.io/m3-skill/r/{name}.json"
+  }
+}
+```
+
+Then install with:
+
+```sh
+npx shadcn@latest add @m3e/m3e-button @m3e/m3e-button-group @m3e/m3e-card @m3e/m3e-switch @m3e/m3e-slider @m3e/m3e-sheet @m3e/m3e-split-button
+```
+
+## 3. Registry Index & Component Endpoints
+
+- Registry Index: https://joegibes.github.io/m3-skill/r/registry.json
+- [m3e-theme](https://joegibes.github.io/m3-skill/r/m3e-theme.json) — 53 `light-dark()` color tokens, 15 typescale roles, spacing, 10-step corner scale, elevation, spring motion physics, and Tailwind v4 `@theme` mapping (`styles/m3e-theme.css`)
+- [m3e-button](https://joegibes.github.io/m3-skill/r/m3e-button.json) — `M3eButton` (5 sizes XS–XL, 5 styles, finite `calc(var(--_h)/2)` pill corners, spring press/toggle morphing, 48px touch target) & `M3eIconButton` (`components/m3e/m3e-button.tsx`)
+- [m3e-button-group](https://joegibes.github.io/m3-skill/r/m3e-button-group.json) — `M3eStandardButtonGroup` (+15% neighbor-push spring with reduced-motion guard) & `M3eConnectedButtonGroup` (2px gap, radiogroup/multi-select, smooth checkmark reveal) (`components/m3e/m3e-button-group.tsx`)
+- [m3e-card](https://joegibes.github.io/m3-skill/r/m3e-card.json) — `M3eCard` (filled/elevated/outlined, `activeRole`), `M3eRowGroup`, & `M3eActionRow` (`components/m3e/m3e-card.tsx`)
+- [m3e-switch](https://joegibes.github.io/m3-skill/r/m3e-switch.json) — `M3eSwitch` (accessible native checkbox, 52×32px track, 48px hit area, 16/24/28px spring thumb) (`components/m3e/m3e-switch.tsx`)
+- [m3e-slider](https://joegibes.github.io/m3-skill/r/m3e-slider.json) — `M3eSlider` (accessible native range input, XS–XL sizes, detached 4px handle, 6px gaps, trailing stop dot) (`components/m3e/m3e-slider.tsx`)
+- [m3e-sheet](https://joegibes.github.io/m3-skill/r/m3e-sheet.json) — `M3eSheet` (native `<dialog>` modal bottom sheet, `@starting-style` slide-in, pointer-safe scrim dismissal) (`components/m3e/m3e-sheet.tsx`)
+- [m3e-split-button](https://joegibes.github.io/m3-skill/r/m3e-split-button.json) — `M3eSplitButton` (filled/tonal/outlined/elevated, 2px gap, asymmetric leading padding, 180° standard-spatial-fast chevron, WAI-ARIA Menu Button navigation) (`components/m3e/m3e-split-button.tsx`)
+
+## 4. Skill References
+
+- Skill Entry: [skills/material-3-expressive/SKILL.md](https://github.com/joegibes/m3-skill/blob/main/skills/material-3-expressive/SKILL.md)
+- Component Specs & Contracts: [skills/material-3-expressive/references/components.md](https://github.com/joegibes/m3-skill/blob/main/skills/material-3-expressive/references/components.md)
+- Color & Surfaces: [skills/material-3-expressive/references/color-and-surfaces.md](https://github.com/joegibes/m3-skill/blob/main/skills/material-3-expressive/references/color-and-surfaces.md)
+- Type, Shape & Motion: [skills/material-3-expressive/references/type-shape-and-motion.md](https://github.com/joegibes/m3-skill/blob/main/skills/material-3-expressive/references/type-shape-and-motion.md)

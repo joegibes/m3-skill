@@ -1,943 +1,711 @@
 (() => {
-  'use strict';
+  "use strict";
 
   const LIGHT_SWATCHES = [
-    { name: 'Warm Amber', hex: '#FFB347' },
-    { name: 'Soft Coral', hex: '#FF8A7A' },
-    { name: 'Daylight', hex: '#FFE7B8' },
-    { name: 'Cool Sky', hex: '#8CC8FF' },
-    { name: 'Lavender', hex: '#C7A6FF' },
-    { name: 'Mint', hex: '#88E5B8' },
-  ];
-
-  const TRACKS = [
-    { title: 'Ambient Focus', artist: 'Nordic Modular · Living Room' },
-    { title: 'Late Night Lo-Fi', artist: 'Mellow Tape · Sonos' },
-    { title: 'Sunday Morning', artist: 'Acoustic Sessions · Studio' },
+    { name: "Warm White", hex: "#FFD79A", kelvin: 2700 },
+    { name: "Soft Ivory", hex: "#FFF0D1", kelvin: 3500 },
+    { name: "Daylight", hex: "#E4F1FF", kelvin: 5400 },
+    { name: "Sunset", hex: "#FF9F7A", kelvin: 2400 },
+    { name: "Lavender", hex: "#D5BFFF", kelvin: 4200 },
+    { name: "Mint", hex: "#A8F0D1", kelvin: 4800 }
   ];
 
   const state = {
-    theme: 'light',
-    activeRoom: 'all',
-    activeScene: null,
-    openEntityId: null,
+    theme: "light",
+    activeScene: "morning",
     climate: {
-      id: 'climate_nest',
-      name: 'Nest Thermostat',
-      room: 'Living Room',
-      type: 'thermostat',
-      currentTemp: 21.5,
-      targetTemp: 22.0,
-      humidity: 46,
-      mode: 'heat', // heat | cool | eco | off
+      id: "climate-main",
+      name: "Main Thermostat",
+      room: "Hallway",
+      currentTemp: 71,
+      targetTemp: 72,
+      humidity: 44,
+      mode: "heat",
+      fanMode: "Auto"
     },
-    scenes: [
-      { id: 'morning', name: 'Morning', icon: 'wb_sunny' },
-      { id: 'focus', name: 'Focus', icon: 'bolt' },
-      { id: 'movie', name: 'Movie', icon: 'movie' },
-      { id: 'goodnight', name: 'Night', icon: 'bedtime' },
-    ],
-    entities: [
+    lights: [
       {
-        id: 'light_living',
-        name: 'Living Room Arc',
-        room: 'Living Room',
-        type: 'light',
-        icon: 'floor_lamp',
+        id: "light-living-room",
+        name: "Living Room",
+        room: "Main Floor",
         on: true,
-        brightness: 78,
+        brightness: 82,
         kelvin: 2900,
-        color: '#FFB347',
+        color: "#FFD79A"
       },
       {
-        id: 'light_kitchen',
-        name: 'Kitchen Pendant',
-        room: 'Kitchen',
-        type: 'light',
-        icon: 'lightbulb',
+        id: "light-kitchen",
+        name: "Kitchen Island",
+        room: "Main Floor",
         on: true,
-        brightness: 100,
-        kelvin: 4600,
-        color: '#FFE7B8',
+        brightness: 95,
+        kelvin: 3800,
+        color: "#FFF0D1"
       },
       {
-        id: 'light_bedroom',
-        name: 'Bedroom Lamp',
-        room: 'Bedroom',
-        type: 'light',
-        icon: 'bedtime',
-        on: true,
-        brightness: 45,
-        kelvin: 2500,
-        color: '#FF8A7A',
-      },
-      {
-        id: 'light_desk',
-        name: 'Desk Lightbar',
-        room: 'Living Room',
-        type: 'light',
-        icon: 'desk',
+        id: "light-bedroom",
+        name: "Bedroom",
+        room: "Upstairs",
         on: false,
-        brightness: 65,
-        kelvin: 5200,
-        color: '#8CC8FF',
+        brightness: 45,
+        kelvin: 2700,
+        color: "#FF9F7A"
       },
       {
-        id: 'fan_living',
-        name: 'Ceiling Fan',
-        room: 'Living Room',
-        type: 'fan',
-        icon: 'mode_fan',
+        id: "light-studio",
+        name: "Studio Desk",
+        room: "Office",
         on: true,
-        speed: 'Med', // Low | Med | High
-        oscillate: true,
-      },
-      {
-        id: 'speaker_living',
-        name: 'Sonos Living',
-        room: 'Living Room',
-        type: 'speaker',
-        icon: 'speaker',
-        on: true,
-        playing: true,
-        volume: 42,
-        muted: false,
-        trackIndex: 0,
-      },
-      {
-        id: 'lock_front',
-        name: 'Front Door',
-        room: 'Entry',
-        type: 'lock',
-        icon: 'lock',
-        locked: true,
-        battery: 88,
-        lastChanged: 'Today, 08:14 AM',
-      },
-      {
-        id: 'purifier_bed',
-        name: 'Air Purifier',
-        room: 'Bedroom',
-        type: 'purifier',
-        icon: 'air_purifier_gen',
-        on: true,
-        mode: 'Auto', // Sleep | Auto | Turbo
-        pm25: 6,
-      },
+        brightness: 68,
+        kelvin: 4600,
+        color: "#E4F1FF"
+      }
     ],
+    household: [
+      {
+        id: "lock-front-door",
+        type: "lock",
+        name: "Front Door",
+        icon: "🔒",
+        locked: true,
+        battery: 88
+      },
+      {
+        id: "cover-blinds",
+        type: "cover",
+        name: "Living Blinds",
+        icon: "🪟",
+        position: 65
+      },
+      {
+        id: "fan-purifier",
+        type: "purifier",
+        name: "Air Purifier",
+        icon: "🌬️",
+        on: true,
+        speed: "Auto",
+        aqi: 12
+      },
+      {
+        id: "sensor-energy",
+        type: "energy",
+        name: "Home Energy",
+        icon: "⚡",
+        kw: 1.42,
+        solarKw: 0.65
+      }
+    ],
+    openEntity: null
   };
 
-  // DOM References
-  const htmlEl = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const themeIcon = document.getElementById('themeIcon');
-  const homeSummary = document.getElementById('homeSummary');
-  const scenesGrid = document.getElementById('scenesGrid');
-  const activeSceneLabel = document.getElementById('activeSceneLabel');
-  const climateContainer = document.getElementById('climateContainer');
-  const lightsGrid = document.getElementById('lightsGrid');
-  const devicesGrid = document.getElementById('devicesGrid');
-  const devicesMeta = document.getElementById('devicesMeta');
-  const allLightsOffBtn = document.getElementById('allLightsOffBtn');
-  const snackbar = document.getElementById('snackbar');
-  const snackbarText = document.getElementById('snackbarText');
-
-  const sheetScrim = document.getElementById('sheetScrim');
-  const controlSheet = document.getElementById('controlSheet');
-  const sheetCloseBtn = document.getElementById('sheetCloseBtn');
-  const sheetAvatar = document.getElementById('sheetAvatar');
-  const sheetIcon = document.getElementById('sheetIcon');
-  const sheetTitle = document.getElementById('sheetTitle');
-  const sheetSubtitle = document.getElementById('sheetSubtitle');
-  const sheetBody = document.getElementById('sheetBody');
+  const els = {
+    html: document.documentElement,
+    themeToggleBtn: document.getElementById("theme-toggle-btn"),
+    homeSummary: document.getElementById("home-summary"),
+    lightsCountLabel: document.getElementById("lights-count-label"),
+    lightsGrid: document.getElementById("lights-grid"),
+    householdGrid: document.getElementById("household-grid"),
+    climateCard: document.querySelector(".climate-card"),
+    climateModePill: document.getElementById("climate-mode-pill"),
+    climateTargetDisplay: document.getElementById("climate-target-display"),
+    sheetBackdrop: document.getElementById("sheet-backdrop"),
+    controlSheet: document.getElementById("entity-control-sheet"),
+    sheetEyebrow: document.getElementById("sheet-eyebrow"),
+    sheetTitle: document.getElementById("sheet-title"),
+    sheetBody: document.getElementById("sheet-body"),
+    sheetCloseBtn: document.getElementById("sheet-close-btn"),
+    snackbar: document.getElementById("snackbar")
+  };
 
   let snackbarTimer = null;
 
-  function showToast(message) {
-    snackbarText.textContent = message;
-    snackbar.classList.add('is-visible');
-    clearTimeout(snackbarTimer);
-    snackbarTimer = setTimeout(() => {
-      snackbar.classList.remove('is-visible');
+  function showSnackbar(message) {
+    els.snackbar.textContent = message;
+    els.snackbar.classList.add("is-visible");
+    window.clearTimeout(snackbarTimer);
+    snackbarTimer = window.setTimeout(() => {
+      els.snackbar.classList.remove("is-visible");
     }, 2200);
   }
 
-  function findEntity(id) {
-    if (id === state.climate.id) return state.climate;
-    return state.entities.find((item) => item.id === id) || null;
+  function applyTheme(theme) {
+    state.theme = theme;
+    els.html.setAttribute("data-theme", theme);
+    const isDark = theme === "dark";
+    els.themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+    els.themeToggleBtn.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
   }
 
-  function applyTheme(nextTheme) {
-    state.theme = nextTheme;
-    htmlEl.setAttribute('data-theme', nextTheme);
-    themeIcon.textContent = nextTheme === 'dark' ? 'light_mode' : 'dark_mode';
-    try {
-      localStorage.setItem('m3_ha_theme', nextTheme);
-    } catch (_) {
-      // Ignore storage errors in sandboxed contexts
-    }
+  function formatClimateMode(mode) {
+    if (mode === "off") return "Off";
+    return mode.charAt(0).toUpperCase() + mode.slice(1) + " · " + state.climate.fanMode;
   }
 
-  function updateSummary() {
-    const lights = state.entities.filter((e) => e.type === 'light');
-    const lightsOn = lights.filter((e) => e.on).length;
-    const lock = state.entities.find((e) => e.id === 'lock_front');
-    const lockText = lock && lock.locked ? 'Front door locked' : 'Front door unlocked';
-    homeSummary.textContent = `${lightsOn} light${lightsOn === 1 ? '' : 's'} on · ${state.climate.currentTemp.toFixed(1)}°C · ${lockText}`;
+  function renderSummaryAndClimate() {
+    const onCount = state.lights.filter((l) => l.on).length;
+    const lock = state.household.find((h) => h.id === "lock-front-door");
+    const lockLabel = lock && lock.locked ? "Secured" : "Unlocked";
 
-    const activeDevices = state.entities.filter((e) => {
-      if (e.type === 'light') return false;
-      if (e.type === 'lock') return !e.locked;
-      return e.on;
-    }).length;
-    devicesMeta.textContent = `${activeDevices} active`;
+    els.lightsCountLabel.textContent = `${onCount} of ${state.lights.length} on`;
+    els.homeSummary.textContent = `${onCount} lights on · ${state.climate.targetTemp}°F · ${lockLabel}`;
+
+    els.climateTargetDisplay.textContent = `${state.climate.targetTemp}°`;
+    els.climateModePill.textContent = formatClimateMode(state.climate.mode);
+    els.climateCard.setAttribute("data-mode", state.climate.mode);
+    els.climateCard.setAttribute(
+      "aria-label",
+      `Thermostat control, ${state.climate.targetTemp} degrees target, ${state.climate.mode}`
+    );
   }
 
-  function renderScenes() {
-    scenesGrid.innerHTML = '';
-    state.scenes.forEach((scene) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `scene-pill${state.activeScene === scene.id ? ' is-active' : ''}`;
-      btn.innerHTML = `
-        <span class="material-symbols-rounded scene-pill__icon">${scene.icon}</span>
-        <span class="scene-pill__label">${scene.name}</span>
-      `;
-      btn.addEventListener('click', () => activateScene(scene.id));
-      scenesGrid.appendChild(btn);
-    });
-
-    const activeObj = state.scenes.find((s) => s.id === state.activeScene);
-    activeSceneLabel.textContent = activeObj ? activeObj.name : 'Custom';
+  function renderLights() {
+    els.lightsGrid.innerHTML = state.lights
+      .map((light) => {
+        const statusText = light.on ? `${light.brightness}% · ${light.kelvin}K` : "Off";
+        const barWidth = light.on ? light.brightness : 0;
+        return `
+          <article
+            class="light-card ${light.on ? "is-on" : ""}"
+            data-entity-type="light"
+            data-entity-id="${light.id}"
+            tabindex="0"
+            role="button"
+            aria-label="${light.name} light, ${light.on ? `on at ${light.brightness}%` : "off"}"
+          >
+            <div class="light-card-top">
+              <button
+                type="button"
+                class="light-icon-btn"
+                data-quick-toggle="${light.id}"
+                aria-label="Toggle ${light.name} power"
+                aria-pressed="${light.on}"
+              >
+                💡
+              </button>
+              <span
+                class="light-color-dot"
+                style="background: ${light.on ? light.color : "transparent"}; opacity: ${light.on ? 1 : 0.3}"
+                aria-hidden="true"
+              ></span>
+            </div>
+            <div class="light-card-body">
+              <h3 class="light-name">${light.name}</h3>
+              <span class="light-state-text">${statusText}</span>
+              <div class="light-brightness-track" aria-hidden="true">
+                <div class="light-brightness-fill" style="width: ${barWidth}%"></div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
   }
 
-  function activateScene(sceneId) {
-    state.activeScene = sceneId;
-    const setLight = (id, on, brightness, color, kelvin) => {
-      const light = findEntity(id);
+  function renderHousehold() {
+    els.householdGrid.innerHTML = state.household
+      .map((item) => {
+        let pill = "";
+        let status = "";
+        let extraClass = "";
+
+        if (item.type === "lock") {
+          pill = item.locked ? "Locked" : "Open";
+          status = `Battery ${item.battery}%`;
+          extraClass = item.locked ? "is-secured" : "is-highlighted";
+        } else if (item.type === "cover") {
+          pill = `${item.position}%`;
+          status = item.position === 0 ? "Closed" : item.position === 100 ? "Fully open" : "Partially open";
+          extraClass = item.position > 0 ? "is-highlighted" : "";
+        } else if (item.type === "purifier") {
+          pill = item.on ? item.speed : "Off";
+          status = `AQI ${item.aqi} · Clean`;
+          extraClass = item.on ? "is-highlighted" : "";
+        } else if (item.type === "energy") {
+          pill = `${item.kw.toFixed(2)} kW`;
+          status = `Solar +${item.solarKw.toFixed(2)} kW`;
+        }
+
+        return `
+          <article
+            class="household-card ${extraClass}"
+            data-entity-type="${item.type}"
+            data-entity-id="${item.id}"
+            tabindex="0"
+            role="button"
+            aria-label="${item.name}, ${pill}, ${status}"
+          >
+            <div class="household-top">
+              <span class="household-icon" aria-hidden="true">${item.icon}</span>
+              <span class="household-pill">${pill}</span>
+            </div>
+            <div>
+              <h3 class="household-name">${item.name}</h3>
+              <span class="household-status">${status}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderDashboard() {
+    renderSummaryAndClimate();
+    renderLights();
+    renderHousehold();
+  }
+
+  function renderSheetContent() {
+    if (!state.openEntity) return;
+    const { type, id } = state.openEntity;
+
+    if (type === "light") {
+      const light = state.lights.find((l) => l.id === id);
       if (!light) return;
-      light.on = on;
-      if (brightness !== undefined) light.brightness = brightness;
-      if (color) light.color = color;
-      if (kelvin) light.kelvin = kelvin;
-    };
 
-    const speaker = findEntity('speaker_living');
-    const lock = findEntity('lock_front');
-    const purifier = findEntity('purifier_bed');
+      els.sheetEyebrow.textContent = `Light · ${light.room}`;
+      els.sheetTitle.textContent = light.name;
 
-    if (sceneId === 'morning') {
-      setLight('light_living', true, 85, '#FFE7B8', 4200);
-      setLight('light_kitchen', true, 100, '#FFE7B8', 4800);
-      setLight('light_bedroom', true, 60, '#FFB347', 3200);
-      setLight('light_desk', false);
-      state.climate.mode = 'heat';
-      state.climate.targetTemp = 21.5;
-      if (speaker) {
-        speaker.on = true;
-        speaker.playing = true;
-        speaker.trackIndex = 2;
-      }
-      showToast('Morning scene activated');
-    } else if (sceneId === 'focus') {
-      setLight('light_living', true, 70, '#8CC8FF', 5000);
-      setLight('light_kitchen', false);
-      setLight('light_bedroom', false);
-      setLight('light_desk', true, 95, '#8CC8FF', 5400);
-      state.climate.mode = 'eco';
-      state.climate.targetTemp = 20.5;
-      if (speaker) {
-        speaker.on = true;
-        speaker.playing = true;
-        speaker.trackIndex = 0;
-      }
-      showToast('Focus scene activated');
-    } else if (sceneId === 'movie') {
-      setLight('light_living', true, 24, '#FF8A7A', 2400);
-      setLight('light_kitchen', false);
-      setLight('light_bedroom', false);
-      setLight('light_desk', false);
-      state.climate.mode = 'heat';
-      state.climate.targetTemp = 22.0;
-      if (speaker) {
-        speaker.on = true;
-        speaker.playing = false;
-      }
-      showToast('Movie Night scene activated');
-    } else if (sceneId === 'goodnight') {
-      setLight('light_living', false);
-      setLight('light_kitchen', false);
-      setLight('light_bedroom', true, 15, '#FFB347', 2200);
-      setLight('light_desk', false);
-      state.climate.mode = 'eco';
-      state.climate.targetTemp = 19.0;
-      if (lock) {
-        lock.locked = true;
-        lock.lastChanged = 'Just now';
-      }
-      if (purifier) {
-        purifier.on = true;
-        purifier.mode = 'Sleep';
-      }
-      if (speaker) speaker.playing = false;
-      showToast('Goodnight: lights dimmed & front door locked');
-    }
+      els.sheetBody.innerHTML = `
+        <div class="sheet-hero-row">
+          <div>
+            <div class="sheet-big-value" id="sheet-light-pct">${light.on ? `${light.brightness}%` : "Off"}</div>
+            <div class="sheet-sublabel" id="sheet-light-kelvin">${light.kelvin}K · ${light.on ? "Active" : "Standby"}</div>
+          </div>
+          <button
+            type="button"
+            class="power-pill-btn ${light.on ? "is-on" : ""}"
+            id="sheet-light-power"
+          >
+            ${light.on ? "Turn Off" : "Turn On"}
+          </button>
+        </div>
 
-    renderAll();
-  }
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="sheet-brightness-slider">Brightness</label>
+            <span id="sheet-brightness-val">${light.brightness}%</span>
+          </div>
+          <input
+            id="sheet-brightness-slider"
+            class="m3-slider"
+            type="range"
+            min="1"
+            max="100"
+            value="${light.brightness}"
+          />
+        </div>
 
-  function renderClimate() {
-    const c = state.climate;
-    const modeMap = {
-      heat: { label: 'Heating', icon: 'local_fire_department', cls: 'is-heating' },
-      cool: { label: 'Cooling', icon: 'ac_unit', cls: 'is-cooling' },
-      eco: { label: 'Eco', icon: 'eco', cls: '' },
-      off: { label: 'Off', icon: 'power_settings_new', cls: '' },
-    };
-    const info = modeMap[c.mode];
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="sheet-warmth-slider">Color Warmth</label>
+            <span id="sheet-warmth-val">${light.kelvin}K</span>
+          </div>
+          <input
+            id="sheet-warmth-slider"
+            class="m3-slider warmth-slider"
+            type="range"
+            min="2200"
+            max="6500"
+            step="100"
+            value="${light.kelvin}"
+          />
+        </div>
 
-    climateContainer.innerHTML = `
-      <article class="climate-card ${info.cls}" id="climateHeroCard" tabindex="0" role="button" aria-label="Open thermostat controls">
-        <div class="climate-card__info">
-          <span class="climate-card__mode-pill">
-            <span class="material-symbols-rounded">${info.icon}</span>
-            <span>${info.label} · ${c.humidity}% RH</span>
-          </span>
-          <div class="climate-card__temps">
-            <span class="climate-card__target">${c.mode === 'off' ? 'Off' : `${c.targetTemp.toFixed(1)}°`}</span>
-            <span class="climate-card__current">Indoor ${c.currentTemp.toFixed(1)}°C</span>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span>Color Presets</span>
+          </div>
+          <div class="swatch-row">
+            ${LIGHT_SWATCHES.map(
+              (s) => `
+                <button
+                  type="button"
+                  class="color-swatch-btn ${light.color === s.hex ? "is-selected" : ""}"
+                  data-swatch-hex="${s.hex}"
+                  data-swatch-kelvin="${s.kelvin}"
+                  style="background: ${s.hex}"
+                  aria-label="${s.name}"
+                  title="${s.name}"
+                ></button>
+              `
+            ).join("")}
           </div>
         </div>
-        <div class="climate-card__controls">
-          <button type="button" class="stepper-btn" data-temp-delta="-0.5" aria-label="Decrease target temperature">
-            <span class="material-symbols-rounded">remove</span>
-          </button>
-          <button type="button" class="stepper-btn" data-temp-delta="0.5" aria-label="Increase target temperature">
-            <span class="material-symbols-rounded">add</span>
-          </button>
-        </div>
-      </article>
-    `;
+      `;
 
-    const card = document.getElementById('climateHeroCard');
-    card.addEventListener('click', (e) => {
-      const stepper = e.target.closest('[data-temp-delta]');
-      if (stepper) {
-        e.stopPropagation();
-        adjustTargetTemp(parseFloat(stepper.dataset.tempDelta));
-        return;
-      }
-      openControlSheet(c.id);
-    });
-  }
+      document.getElementById("sheet-light-power").addEventListener("click", () => {
+        light.on = !light.on;
+        renderDashboard();
+        renderSheetContent();
+      });
 
-  function adjustTargetTemp(delta) {
-    if (state.climate.mode === 'off') state.climate.mode = 'heat';
-    state.climate.targetTemp = Math.min(28, Math.max(15, +(state.climate.targetTemp + delta).toFixed(1)));
-    state.activeScene = null;
-    renderAll();
-    if (state.openEntityId === state.climate.id) {
-      renderSheetContent(state.climate);
-    }
-  }
+      const bSlider = document.getElementById("sheet-brightness-slider");
+      bSlider.addEventListener("input", (e) => {
+        light.brightness = Number(e.target.value);
+        if (!light.on) light.on = true;
+        document.getElementById("sheet-brightness-val").textContent = `${light.brightness}%`;
+        document.getElementById("sheet-light-pct").textContent = `${light.brightness}%`;
+        document.getElementById("sheet-light-kelvin").textContent = `${light.kelvin}K · Active`;
+        const pBtn = document.getElementById("sheet-light-power");
+        pBtn.classList.add("is-on");
+        pBtn.textContent = "Turn Off";
+        renderDashboard();
+      });
 
-  function getEntityStatusText(entity) {
-    if (entity.type === 'light') {
-      return entity.on ? `${entity.brightness}% · ${entity.kelvin}K` : 'Off';
-    }
-    if (entity.type === 'fan') {
-      return entity.on ? `${entity.speed}${entity.oscillate ? ' · Oscillating' : ''}` : 'Off';
-    }
-    if (entity.type === 'speaker') {
-      if (!entity.on) return 'Standby';
-      return entity.playing ? `Playing · ${entity.volume}%` : `Paused · ${entity.volume}%`;
-    }
-    if (entity.type === 'lock') {
-      return entity.locked ? `Locked · ${entity.battery}%` : `Unlocked · ${entity.battery}%`;
-    }
-    if (entity.type === 'purifier') {
-      return entity.on ? `${entity.mode} · PM2.5 ${entity.pm25}` : 'Off';
-    }
-    return '';
-  }
+      const wSlider = document.getElementById("sheet-warmth-slider");
+      wSlider.addEventListener("input", (e) => {
+        light.kelvin = Number(e.target.value);
+        if (!light.on) light.on = true;
+        document.getElementById("sheet-warmth-val").textContent = `${light.kelvin}K`;
+        document.getElementById("sheet-light-kelvin").textContent = `${light.kelvin}K · Active`;
+        renderDashboard();
+      });
 
-  function createEntityCard(entity) {
-    const card = document.createElement('article');
-    const isActive = entity.type === 'lock' ? entity.locked : entity.on;
-    const lockUnlockedClass = entity.type === 'lock' && !entity.locked ? ' is-unlocked' : '';
-
-    card.className = `entity-card${isActive ? ' is-on' : ''}${lockUnlockedClass}`;
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `${entity.name}, ${getEntityStatusText(entity)}. Tap to open controls.`);
-
-    const fillStyle =
-      entity.type === 'light' && entity.on
-        ? `style="width: ${entity.brightness}%; background: ${entity.color};"`
-        : 'style="width: 0%;"';
-
-    const iconStyle =
-      entity.type === 'light' && entity.on
-        ? `style="background: ${entity.color}; color: #1a1b21;"`
-        : '';
-
-    const dotMarkup =
-      entity.type === 'light'
-        ? `<span class="entity-dot" style="background: ${entity.on ? entity.color : 'var(--md-outline-variant)'};"></span>`
-        : `<span class="material-symbols-rounded" style="font-size: 16px; color: var(--md-on-surface-variant);">chevron_right</span>`;
-
-    const iconName =
-      entity.type === 'lock' ? (entity.locked ? 'lock' : 'lock_open') : entity.icon;
-
-    card.innerHTML = `
-      <div class="entity-card__fill" ${fillStyle}></div>
-      <div class="entity-card__top">
-        <button type="button" class="entity-icon-btn" ${iconStyle} aria-label="Quick toggle ${entity.name}">
-          <span class="material-symbols-rounded">${iconName}</span>
-        </button>
-        ${dotMarkup}
-      </div>
-      <div class="entity-card__meta">
-        <div class="entity-card__name">${entity.name}</div>
-        <div class="entity-card__state">${getEntityStatusText(entity)}</div>
-      </div>
-    `;
-
-    const quickBtn = card.querySelector('.entity-icon-btn');
-    quickBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      quickToggleEntity(entity.id);
-    });
-
-    card.addEventListener('click', () => openControlSheet(entity.id));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openControlSheet(entity.id);
-      }
-    });
-
-    return card;
-  }
-
-  function quickToggleEntity(id) {
-    const entity = findEntity(id);
-    if (!entity) return;
-    state.activeScene = null;
-
-    if (entity.type === 'lock') {
-      entity.locked = !entity.locked;
-      entity.lastChanged = 'Just now';
-      showToast(`${entity.name} ${entity.locked ? 'locked' : 'unlocked'}`);
-    } else if (entity.type === 'speaker') {
-      if (!entity.on) {
-        entity.on = true;
-        entity.playing = true;
-      } else {
-        entity.playing = !entity.playing;
-      }
-    } else {
-      entity.on = !entity.on;
-    }
-    renderAll();
-  }
-
-  function renderEntities() {
-    lightsGrid.innerHTML = '';
-    devicesGrid.innerHTML = '';
-
-    const matchesRoom = (item) => state.activeRoom === 'all' || item.room === state.activeRoom;
-
-    const lights = state.entities.filter((e) => e.type === 'light' && matchesRoom(e));
-    const others = state.entities.filter((e) => e.type !== 'light' && matchesRoom(e));
-
-    lights.forEach((light) => lightsGrid.appendChild(createEntityCard(light)));
-    others.forEach((device) => devicesGrid.appendChild(createEntityCard(device)));
-
-    if (lights.length === 0) {
-      lightsGrid.innerHTML = `<p style="grid-column: 1/-1; font-size: 13px; color: var(--md-on-surface-variant);">No lights in ${state.activeRoom}.</p>`;
-    }
-    if (others.length === 0) {
-      devicesGrid.innerHTML = `<p style="grid-column: 1/-1; font-size: 13px; color: var(--md-on-surface-variant);">No other devices in ${state.activeRoom}.</p>`;
-    }
-  }
-
-  /* ========================================================================
-     Entity Control Overlay (Modal Bottom Sheet)
-     ======================================================================== */
-
-  function openControlSheet(entityId) {
-    const entity = findEntity(entityId);
-    if (!entity) return;
-
-    state.openEntityId = entityId;
-    renderSheetContent(entity);
-
-    sheetScrim.classList.add('is-open');
-    controlSheet.classList.add('is-open');
-    sheetScrim.setAttribute('aria-hidden', 'false');
-    controlSheet.setAttribute('aria-hidden', 'false');
-  }
-
-  function closeControlSheet() {
-    state.openEntityId = null;
-    sheetScrim.classList.remove('is-open');
-    controlSheet.classList.remove('is-open');
-    sheetScrim.setAttribute('aria-hidden', 'true');
-    controlSheet.setAttribute('aria-hidden', 'true');
-  }
-
-  function renderSheetContent(entity) {
-    sheetTitle.textContent = entity.name;
-
-    if (entity.type === 'thermostat') {
-      sheetIcon.textContent = 'thermostat';
-      sheetAvatar.style.background = 'var(--md-tertiary-container)';
-      sheetAvatar.style.color = 'var(--md-on-tertiary-container)';
-      sheetSubtitle.textContent = `${entity.room} · Indoor ${entity.currentTemp.toFixed(1)}°C`;
-      renderThermostatSheet(entity);
+      els.sheetBody.querySelectorAll("[data-swatch-hex]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          light.color = btn.dataset.swatchHex;
+          light.kelvin = Number(btn.dataset.swatchKelvin);
+          light.on = true;
+          renderDashboard();
+          renderSheetContent();
+        });
+      });
       return;
     }
 
-    sheetSubtitle.textContent = `${entity.room} · ${getEntityStatusText(entity)}`;
+    if (type === "thermostat") {
+      const c = state.climate;
+      els.sheetEyebrow.textContent = `Climate · ${c.room}`;
+      els.sheetTitle.textContent = c.name;
 
-    if (entity.type === 'light') {
-      sheetIcon.textContent = entity.icon;
-      sheetAvatar.style.background = entity.on ? entity.color : 'var(--md-surface-container-highest)';
-      sheetAvatar.style.color = entity.on ? '#1a1b21' : 'var(--md-on-surface-variant)';
-      renderLightSheet(entity);
-    } else if (entity.type === 'fan' || entity.type === 'purifier') {
-      sheetIcon.textContent = entity.icon;
-      sheetAvatar.style.background = 'var(--md-primary-container)';
-      sheetAvatar.style.color = 'var(--md-on-primary-container)';
-      renderAirSheet(entity);
-    } else if (entity.type === 'speaker') {
-      sheetIcon.textContent = entity.icon;
-      sheetAvatar.style.background = 'var(--md-primary-container)';
-      sheetAvatar.style.color = 'var(--md-on-primary-container)';
-      renderSpeakerSheet(entity);
-    } else if (entity.type === 'lock') {
-      sheetIcon.textContent = entity.locked ? 'lock' : 'lock_open';
-      sheetAvatar.style.background = entity.locked ? 'var(--md-primary-container)' : 'var(--md-warning-container)';
-      sheetAvatar.style.color = entity.locked ? 'var(--md-on-primary-container)' : 'var(--md-on-warning-container)';
-      renderLockSheet(entity);
+      els.sheetBody.innerHTML = `
+        <div class="sheet-hero-row">
+          <div>
+            <div class="sheet-big-value" id="sheet-climate-val">${c.targetTemp}°F</div>
+            <div class="sheet-sublabel">Inside ${c.currentTemp}°F · ${c.humidity}% RH</div>
+          </div>
+          <div class="climate-quick-actions">
+            <button type="button" class="stepper-btn" data-sheet-temp="-1" aria-label="Decrease target temperature">−</button>
+            <button type="button" class="stepper-btn" data-sheet-temp="1" aria-label="Increase target temperature">+</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="sheet-temp-slider">Target Temperature</label>
+            <span id="sheet-temp-readout">${c.targetTemp}°F</span>
+          </div>
+          <input
+            id="sheet-temp-slider"
+            class="m3-slider"
+            type="range"
+            min="60"
+            max="85"
+            value="${c.targetTemp}"
+          />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row"><span>HVAC Mode</span></div>
+          <div class="segmented-row">
+            ${["heat", "cool", "auto", "off"]
+              .map(
+                (m) => `
+                  <button
+                    type="button"
+                    class="segmented-btn ${c.mode === m ? "is-selected" : ""}"
+                    data-climate-mode="${m}"
+                  >
+                    ${m.charAt(0).toUpperCase() + m.slice(1)}
+                  </button>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      els.sheetBody.querySelectorAll("[data-sheet-temp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.sheetTemp);
+          c.targetTemp = Math.min(85, Math.max(60, c.targetTemp + delta));
+          renderDashboard();
+          renderSheetContent();
+        });
+      });
+
+      document.getElementById("sheet-temp-slider").addEventListener("input", (e) => {
+        c.targetTemp = Number(e.target.value);
+        document.getElementById("sheet-climate-val").textContent = `${c.targetTemp}°F`;
+        document.getElementById("sheet-temp-readout").textContent = `${c.targetTemp}°F`;
+        renderDashboard();
+      });
+
+      els.sheetBody.querySelectorAll("[data-climate-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.mode = btn.dataset.climateMode;
+          renderDashboard();
+          renderSheetContent();
+        });
+      });
+      return;
+    }
+
+    const item = state.household.find((h) => h.id === id);
+    if (!item) return;
+
+    if (item.type === "lock") {
+      els.sheetEyebrow.textContent = "Security · Entry";
+      els.sheetTitle.textContent = item.name;
+      els.sheetBody.innerHTML = `
+        <div class="sheet-hero-row">
+          <div>
+            <div class="sheet-big-value">${item.locked ? "Locked" : "Unlocked"}</div>
+            <div class="sheet-sublabel">Smart Deadbolt · ${item.battery}% battery</div>
+          </div>
+          <button type="button" class="power-pill-btn ${item.locked ? "is-on" : ""}" id="sheet-lock-btn">
+            ${item.locked ? "Unlock" : "Lock"}
+          </button>
+        </div>
+      `;
+      document.getElementById("sheet-lock-btn").addEventListener("click", () => {
+        item.locked = !item.locked;
+        renderDashboard();
+        renderSheetContent();
+        showSnackbar(`${item.name} ${item.locked ? "locked" : "unlocked"}`);
+      });
+    } else if (item.type === "cover") {
+      els.sheetEyebrow.textContent = "Cover · Shade";
+      els.sheetTitle.textContent = item.name;
+      els.sheetBody.innerHTML = `
+        <div class="sheet-hero-row">
+          <div>
+            <div class="sheet-big-value" id="sheet-cover-pct">${item.position}%</div>
+            <div class="sheet-sublabel">Open position</div>
+          </div>
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="sheet-cover-slider">Position</label>
+            <span id="sheet-cover-val">${item.position}%</span>
+          </div>
+          <input id="sheet-cover-slider" class="m3-slider" type="range" min="0" max="100" value="${item.position}" />
+        </div>
+        <div class="segmented-row">
+          ${[0, 50, 100]
+            .map(
+              (pos) => `
+                <button type="button" class="segmented-btn ${item.position === pos ? "is-selected" : ""}" data-cover-pos="${pos}">
+                  ${pos === 0 ? "Close" : pos === 50 ? "Half" : "Open"}
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+      document.getElementById("sheet-cover-slider").addEventListener("input", (e) => {
+        item.position = Number(e.target.value);
+        document.getElementById("sheet-cover-pct").textContent = `${item.position}%`;
+        document.getElementById("sheet-cover-val").textContent = `${item.position}%`;
+        renderDashboard();
+      });
+      els.sheetBody.querySelectorAll("[data-cover-pos]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          item.position = Number(btn.dataset.coverPos);
+          renderDashboard();
+          renderSheetContent();
+        });
+      });
+    } else if (item.type === "purifier") {
+      els.sheetEyebrow.textContent = "Air Quality";
+      els.sheetTitle.textContent = item.name;
+      els.sheetBody.innerHTML = `
+        <div class="sheet-hero-row">
+          <div>
+            <div class="sheet-big-value">AQI ${item.aqi}</div>
+            <div class="sheet-sublabel">${item.on ? `Running · ${item.speed}` : "Standby"}</div>
+          </div>
+          <button type="button" class="power-pill-btn ${item.on ? "is-on" : ""}" id="sheet-purifier-power">
+            ${item.on ? "Turn Off" : "Turn On"}
+          </button>
+        </div>
+        <div class="segmented-row">
+          ${["Sleep", "Auto", "Turbo"]
+            .map(
+              (spd) => `
+                <button type="button" class="segmented-btn ${item.speed === spd && item.on ? "is-selected" : ""}" data-fan-speed="${spd}">
+                  ${spd}
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+      document.getElementById("sheet-purifier-power").addEventListener("click", () => {
+        item.on = !item.on;
+        renderDashboard();
+        renderSheetContent();
+      });
+      els.sheetBody.querySelectorAll("[data-fan-speed]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          item.speed = btn.dataset.fanSpeed;
+          item.on = true;
+          renderDashboard();
+          renderSheetContent();
+        });
+      });
+    } else if (item.type === "energy") {
+      els.sheetEyebrow.textContent = "Energy Monitor";
+      els.sheetTitle.textContent = item.name;
+      els.sheetBody.innerHTML = `
+        <div class="sheet-hero-row">
+          <div>
+            <div class="sheet-big-value">${item.kw.toFixed(2)} kW</div>
+            <div class="sheet-sublabel">Net home draw</div>
+          </div>
+        </div>
+        <div class="energy-list">
+          <div class="energy-row"><span>HVAC System</span><span>0.78 kW</span></div>
+          <div class="energy-row"><span>Lighting &amp; Outlets</span><span>0.42 kW</span></div>
+          <div class="energy-row"><span>Solar Generation</span><span>−${item.solarKw.toFixed(2)} kW</span></div>
+        </div>
+      `;
     }
   }
 
-  function renderLightSheet(light) {
-    const presets = [25, 50, 75, 100];
-    sheetBody.innerHTML = `
-      <div class="control-row">
-        <div>
-          <div class="control-row__label">Power</div>
-          <div class="control-row__hint">${light.on ? 'Light is illuminated' : 'Light is off'}</div>
-        </div>
-        <button type="button" class="m3-switch${light.on ? ' is-checked' : ''}" id="lightPowerSwitch" role="switch" aria-checked="${light.on}" aria-label="Toggle ${light.name} power">
-          <span class="m3-switch__thumb"></span>
-        </button>
-      </div>
-
-      <div class="slider-block">
-        <div class="slider-block__header">
-          <span class="slider-block__title">Brightness</span>
-          <span class="slider-block__value" id="brightnessReadout">${light.brightness}%</span>
-        </div>
-        <input type="range" min="1" max="100" value="${light.brightness}" class="m3-slider" id="brightnessSlider" aria-label="Brightness" />
-        <div class="preset-row">
-          ${presets
-            .map(
-              (p) =>
-                `<button type="button" class="preset-pill${light.brightness === p ? ' is-active' : ''}" data-bright="${p}">${p}%</button>`
-            )
-            .join('')}
-        </div>
-      </div>
-
-      <div class="slider-block">
-        <div class="slider-block__header">
-          <span class="slider-block__title">Color Temperature</span>
-          <span class="slider-block__value" id="kelvinReadout">${light.kelvin}K</span>
-        </div>
-        <input type="range" min="2200" max="6500" step="100" value="${light.kelvin}" class="m3-slider m3-slider--warmth" id="kelvinSlider" aria-label="Color temperature in Kelvin" />
-        <div class="swatch-row" aria-label="Color presets">
-          ${LIGHT_SWATCHES.map(
-            (s) =>
-              `<button type="button" class="swatch-btn${light.color === s.hex ? ' is-active' : ''}" style="background: ${s.hex};" data-color="${s.hex}" title="${s.name}" aria-label="${s.name}"></button>`
-          ).join('')}
-        </div>
-      </div>
-    `;
-
-    document.getElementById('lightPowerSwitch').addEventListener('click', () => {
-      light.on = !light.on;
-      state.activeScene = null;
-      renderAll();
-      renderSheetContent(light);
-    });
-
-    const brightnessSlider = document.getElementById('brightnessSlider');
-    const brightnessReadout = document.getElementById('brightnessReadout');
-    brightnessSlider.addEventListener('input', (e) => {
-      light.brightness = Number(e.target.value);
-      if (!light.on) light.on = true;
-      brightnessReadout.textContent = `${light.brightness}%`;
-      state.activeScene = null;
-      renderAll();
-    });
-    brightnessSlider.addEventListener('change', () => renderSheetContent(light));
-
-    sheetBody.querySelectorAll('[data-bright]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        light.brightness = Number(btn.dataset.bright);
-        light.on = true;
-        state.activeScene = null;
-        renderAll();
-        renderSheetContent(light);
-      });
-    });
-
-    const kelvinSlider = document.getElementById('kelvinSlider');
-    const kelvinReadout = document.getElementById('kelvinReadout');
-    kelvinSlider.addEventListener('input', (e) => {
-      light.kelvin = Number(e.target.value);
-      if (!light.on) light.on = true;
-      kelvinReadout.textContent = `${light.kelvin}K`;
-      state.activeScene = null;
-      renderAll();
-    });
-
-    sheetBody.querySelectorAll('[data-color]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        light.color = btn.dataset.color;
-        light.on = true;
-        state.activeScene = null;
-        renderAll();
-        renderSheetContent(light);
-      });
-    });
+  function openSheet(type, id) {
+    state.openEntity = { type, id };
+    renderSheetContent();
+    els.sheetBackdrop.classList.add("is-open");
+    els.sheetBackdrop.setAttribute("aria-hidden", "false");
+    els.sheetCloseBtn.focus();
   }
 
-  function renderThermostatSheet(climate) {
-    const minT = 15;
-    const maxT = 28;
-    const ratio = (climate.targetTemp - minT) / (maxT - minT);
-    const radius = 84;
-    const circumference = 2 * Math.PI * radius;
-    const arcLength = circumference * 0.75; // 270 deg arc
-    const dashOffset = arcLength * (1 - ratio);
-    const strokeColor =
-      climate.mode === 'cool'
-        ? 'var(--md-primary)'
-        : climate.mode === 'off'
-          ? 'var(--md-outline)'
-          : 'var(--md-tertiary)';
-
-    const modes = [
-      { id: 'heat', label: 'Heat', icon: 'local_fire_department' },
-      { id: 'cool', label: 'Cool', icon: 'ac_unit' },
-      { id: 'eco', label: 'Eco', icon: 'eco' },
-      { id: 'off', label: 'Off', icon: 'power_settings_new' },
-    ];
-
-    sheetBody.innerHTML = `
-      <div class="thermostat-dial-card">
-        <div class="thermostat-dial">
-          <svg width="196" height="196" viewBox="0 0 196 196" aria-hidden="true">
-            <circle
-              cx="98" cy="98" r="${radius}"
-              fill="none"
-              stroke="var(--md-surface-container-highest)"
-              stroke-width="14"
-              stroke-linecap="round"
-              stroke-dasharray="${arcLength} ${circumference}"
-            />
-            <circle
-              cx="98" cy="98" r="${radius}"
-              fill="none"
-              stroke="${strokeColor}"
-              stroke-width="14"
-              stroke-linecap="round"
-              stroke-dasharray="${arcLength} ${circumference}"
-              stroke-dashoffset="${dashOffset}"
-            />
-          </svg>
-          <div class="thermostat-dial__readout">
-            <div class="thermostat-dial__temp">${climate.mode === 'off' ? 'Off' : `${climate.targetTemp.toFixed(1)}°`}</div>
-            <div class="thermostat-dial__label">Target · ${climate.humidity}% Humidity</div>
-          </div>
-        </div>
-        <div class="thermostat-steppers">
-          <button type="button" class="fab-tonal" data-sheet-temp="-0.5" aria-label="Decrease target temperature">
-            <span class="material-symbols-rounded">remove</span>
-          </button>
-          <button type="button" class="fab-tonal" data-sheet-temp="0.5" aria-label="Increase target temperature">
-            <span class="material-symbols-rounded">add</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="segmented-group" role="group" aria-label="Thermostat mode">
-        ${modes
-          .map(
-            (m) => `
-          <button type="button" class="segmented-btn${climate.mode === m.id ? ' is-active' : ''}" data-hvac-mode="${m.id}">
-            <span class="material-symbols-rounded" style="font-size: 16px;">${m.icon}</span>
-            <span>${m.label}</span>
-          </button>
-        `
-          )
-          .join('')}
-      </div>
-    `;
-
-    sheetBody.querySelectorAll('[data-sheet-temp]').forEach((btn) => {
-      btn.addEventListener('click', () => adjustTargetTemp(parseFloat(btn.dataset.sheetTemp)));
-    });
-
-    sheetBody.querySelectorAll('[data-hvac-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        climate.mode = btn.dataset.hvacMode;
-        state.activeScene = null;
-        renderAll();
-        renderSheetContent(climate);
-      });
-    });
+  function closeSheet() {
+    state.openEntity = null;
+    els.sheetBackdrop.classList.remove("is-open");
+    els.sheetBackdrop.setAttribute("aria-hidden", "true");
   }
 
-  function renderAirSheet(entity) {
-    const isFan = entity.type === 'fan';
-    const options = isFan ? ['Low', 'Med', 'High'] : ['Sleep', 'Auto', 'Turbo'];
-    const currentOpt = isFan ? entity.speed : entity.mode;
-
-    sheetBody.innerHTML = `
-      <div class="control-row">
-        <div>
-          <div class="control-row__label">Power</div>
-          <div class="control-row__hint">${entity.on ? 'Running' : 'Turned off'}</div>
-        </div>
-        <button type="button" class="m3-switch${entity.on ? ' is-checked' : ''}" id="airPowerSwitch" role="switch" aria-checked="${entity.on}">
-          <span class="m3-switch__thumb"></span>
-        </button>
-      </div>
-
-      <div class="slider-block">
-        <div class="slider-block__header">
-          <span class="slider-block__title">${isFan ? 'Fan Speed' : 'Purifier Mode'}</span>
-          <span class="slider-block__value">${currentOpt}</span>
-        </div>
-        <div class="segmented-group">
-          ${options
-            .map(
-              (opt) =>
-                `<button type="button" class="segmented-btn${currentOpt === opt ? ' is-active' : ''}" data-air-opt="${opt}">${opt}</button>`
-            )
-            .join('')}
-        </div>
-      </div>
-
-      ${
-        isFan
-          ? `
-        <div class="control-row">
-          <div>
-            <div class="control-row__label">Oscillation</div>
-            <div class="control-row__hint">Sweep airflow across room</div>
-          </div>
-          <button type="button" class="m3-switch${entity.oscillate ? ' is-checked' : ''}" id="fanOscSwitch" role="switch" aria-checked="${entity.oscillate}">
-            <span class="m3-switch__thumb"></span>
-          </button>
-        </div>`
-          : `
-        <div class="info-pills">
-          <div class="info-pill">
-            <div class="info-pill__k">Air Quality</div>
-            <div class="info-pill__v">Excellent · PM2.5 ${entity.pm25}</div>
-          </div>
-          <div class="info-pill">
-            <div class="info-pill__k">Filter Life</div>
-            <div class="info-pill__v">84% remaining</div>
-          </div>
-        </div>`
-      }
-    `;
-
-    document.getElementById('airPowerSwitch').addEventListener('click', () => {
-      entity.on = !entity.on;
-      renderAll();
-      renderSheetContent(entity);
+  function applyScene(sceneKey) {
+    state.activeScene = sceneKey;
+    document.querySelectorAll(".scene-chip").forEach((chip) => {
+      chip.classList.toggle("is-active", chip.dataset.scene === sceneKey);
     });
 
-    sheetBody.querySelectorAll('[data-air-opt]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (isFan) entity.speed = btn.dataset.airOpt;
-        else entity.mode = btn.dataset.airOpt;
-        entity.on = true;
-        renderAll();
-        renderSheetContent(entity);
+    if (sceneKey === "morning") {
+      state.lights[0].on = true;
+      state.lights[0].brightness = 82;
+      state.lights[0].kelvin = 3200;
+      state.lights[1].on = true;
+      state.lights[1].brightness = 95;
+      state.lights[2].on = false;
+      state.lights[3].on = true;
+      state.lights[3].brightness = 68;
+      state.climate.targetTemp = 72;
+      state.climate.mode = "heat";
+      showSnackbar("Morning scene activated");
+    } else if (sceneKey === "focus") {
+      state.lights[0].on = false;
+      state.lights[1].on = true;
+      state.lights[1].brightness = 75;
+      state.lights[2].on = false;
+      state.lights[3].on = true;
+      state.lights[3].brightness = 100;
+      state.lights[3].kelvin = 5200;
+      state.lights[3].color = "#E4F1FF";
+      state.climate.targetTemp = 70;
+      showSnackbar("Focus scene activated");
+    } else if (sceneKey === "movie") {
+      state.lights[0].on = true;
+      state.lights[0].brightness = 22;
+      state.lights[0].color = "#FF9F7A";
+      state.lights[0].kelvin = 2400;
+      state.lights[1].on = false;
+      state.lights[2].on = false;
+      state.lights[3].on = false;
+      state.climate.targetTemp = 71;
+      showSnackbar("Movie Night scene activated");
+    } else if (sceneKey === "goodnight") {
+      state.lights.forEach((l) => {
+        l.on = false;
       });
-    });
-
-    const oscSwitch = document.getElementById('fanOscSwitch');
-    if (oscSwitch) {
-      oscSwitch.addEventListener('click', () => {
-        entity.oscillate = !entity.oscillate;
-        renderAll();
-        renderSheetContent(entity);
-      });
+      const lock = state.household.find((h) => h.id === "lock-front-door");
+      if (lock) lock.locked = true;
+      state.climate.targetTemp = 67;
+      showSnackbar("Goodnight scene activated");
     }
-  }
 
-  function renderSpeakerSheet(speaker) {
-    const track = TRACKS[speaker.trackIndex % TRACKS.length];
-    sheetBody.innerHTML = `
-      <div class="media-card">
-        <div class="media-track">
-          <div class="media-art">
-            <span class="material-symbols-rounded icon-filled">graphic_eq</span>
-          </div>
-          <div>
-            <div class="media-track__title">${track.title}</div>
-            <div class="media-track__artist">${track.artist}</div>
-          </div>
-        </div>
-        <div class="media-transport">
-          <button type="button" class="icon-btn icon-btn--surface" id="prevTrackBtn" aria-label="Previous track">
-            <span class="material-symbols-rounded">skip_previous</span>
-          </button>
-          <button type="button" class="play-fab${speaker.playing ? ' is-playing' : ''}" id="playPauseBtn" aria-label="${speaker.playing ? 'Pause' : 'Play'}">
-            <span class="material-symbols-rounded icon-filled" style="font-size: 30px;">${speaker.playing ? 'pause' : 'play_arrow'}</span>
-          </button>
-          <button type="button" class="icon-btn icon-btn--surface" id="nextTrackBtn" aria-label="Next track">
-            <span class="material-symbols-rounded">skip_next</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="slider-block">
-        <div class="slider-block__header">
-          <span class="slider-block__title">Volume</span>
-          <span class="slider-block__value" id="volumeReadout">${speaker.muted ? 'Muted' : `${speaker.volume}%`}</span>
-        </div>
-        <input type="range" min="0" max="100" value="${speaker.volume}" class="m3-slider" id="volumeSlider" aria-label="Speaker volume" />
-      </div>
-    `;
-
-    document.getElementById('playPauseBtn').addEventListener('click', () => {
-      speaker.on = true;
-      speaker.playing = !speaker.playing;
-      renderAll();
-      renderSheetContent(speaker);
-    });
-
-    document.getElementById('prevTrackBtn').addEventListener('click', () => {
-      speaker.trackIndex = (speaker.trackIndex - 1 + TRACKS.length) % TRACKS.length;
-      speaker.on = true;
-      speaker.playing = true;
-      renderAll();
-      renderSheetContent(speaker);
-    });
-
-    document.getElementById('nextTrackBtn').addEventListener('click', () => {
-      speaker.trackIndex = (speaker.trackIndex + 1) % TRACKS.length;
-      speaker.on = true;
-      speaker.playing = true;
-      renderAll();
-      renderSheetContent(speaker);
-    });
-
-    const volSlider = document.getElementById('volumeSlider');
-    const volReadout = document.getElementById('volumeReadout');
-    volSlider.addEventListener('input', (e) => {
-      speaker.volume = Number(e.target.value);
-      speaker.muted = speaker.volume === 0;
-      volReadout.textContent = speaker.muted ? 'Muted' : `${speaker.volume}%`;
-      renderAll();
-    });
-  }
-
-  function renderLockSheet(lock) {
-    sheetBody.innerHTML = `
-      <button type="button" class="lock-action-btn${lock.locked ? '' : ' is-unlocked'}" id="lockToggleBtn">
-        <span class="material-symbols-rounded icon-filled">${lock.locked ? 'lock_open' : 'lock'}</span>
-        <span>${lock.locked ? 'Tap to Unlock Front Door' : 'Tap to Lock Front Door'}</span>
-      </button>
-
-      <div class="info-pills">
-        <div class="info-pill">
-          <div class="info-pill__k">Status</div>
-          <div class="info-pill__v">${lock.locked ? 'Secured' : 'Unlocked'}</div>
-        </div>
-        <div class="info-pill">
-          <div class="info-pill__k">Battery</div>
-          <div class="info-pill__v">${lock.battery}%</div>
-        </div>
-      </div>
-
-      <div class="control-row">
-        <div>
-          <div class="control-row__label">Last Activity</div>
-          <div class="control-row__hint">${lock.lastChanged}</div>
-        </div>
-        <span class="material-symbols-rounded" style="color: var(--md-on-surface-variant);">history</span>
-      </div>
-    `;
-
-    document.getElementById('lockToggleBtn').addEventListener('click', () => {
-      lock.locked = !lock.locked;
-      lock.lastChanged = 'Just now';
-      showToast(`${lock.name} ${lock.locked ? 'locked' : 'unlocked'}`);
-      renderAll();
-      renderSheetContent(lock);
-    });
-  }
-
-  function renderAll() {
-    updateSummary();
-    renderScenes();
-    renderClimate();
-    renderEntities();
+    renderDashboard();
   }
 
   // Event Listeners
-  themeToggle.addEventListener('click', () => {
-    applyTheme(state.theme === 'light' ? 'dark' : 'light');
+  els.themeToggleBtn.addEventListener("click", () => {
+    applyTheme(state.theme === "light" ? "dark" : "light");
   });
 
-  document.querySelectorAll('.filter-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
-      state.activeRoom = chip.dataset.room;
-      renderEntities();
-    });
+  document.querySelectorAll(".scene-chip").forEach((chip) => {
+    chip.addEventListener("click", () => applyScene(chip.dataset.scene));
   });
 
-  allLightsOffBtn.addEventListener('click', () => {
-    state.entities.forEach((e) => {
-      if (e.type === 'light') e.on = false;
-    });
-    state.activeScene = null;
-    showToast('All lights turned off');
-    renderAll();
+  els.climateCard.addEventListener("click", (e) => {
+    const stepBtn = e.target.closest("[data-climate-step]");
+    if (stepBtn) {
+      e.stopPropagation();
+      const delta = Number(stepBtn.dataset.climateStep);
+      state.climate.targetTemp = Math.min(85, Math.max(60, state.climate.targetTemp + delta));
+      renderDashboard();
+      return;
+    }
+    openSheet("thermostat", state.climate.id);
   });
 
-  sheetScrim.addEventListener('click', closeControlSheet);
-  sheetCloseBtn.addEventListener('click', closeControlSheet);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.openEntityId) {
-      closeControlSheet();
+  els.lightsGrid.addEventListener("click", (e) => {
+    const quickBtn = e.target.closest("[data-quick-toggle]");
+    if (quickBtn) {
+      e.stopPropagation();
+      const light = state.lights.find((l) => l.id === quickBtn.dataset.quickToggle);
+      if (light) {
+        light.on = !light.on;
+        renderDashboard();
+      }
+      return;
+    }
+
+    const card = e.target.closest(".light-card");
+    if (card) {
+      openSheet("light", card.dataset.entityId);
     }
   });
 
-  // Init
-  try {
-    const savedTheme = localStorage.getItem('m3_ha_theme');
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      applyTheme(savedTheme);
+  els.householdGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".household-card");
+    if (card) {
+      openSheet(card.dataset.entityType, card.dataset.entityId);
     }
-  } catch (_) {
-    // Ignore storage errors
-  }
+  });
 
-  renderAll();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.openEntity) {
+      closeSheet();
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-entity-id][role='button']")) {
+      e.preventDefault();
+      openSheet(e.target.dataset.entityType, e.target.dataset.entityId);
+    }
+  });
+
+  els.sheetCloseBtn.addEventListener("click", closeSheet);
+  els.sheetBackdrop.addEventListener("click", (e) => {
+    if (e.target === els.sheetBackdrop) {
+      closeSheet();
+    }
+  });
+
+  applyTheme("light");
+  renderDashboard();
 })();

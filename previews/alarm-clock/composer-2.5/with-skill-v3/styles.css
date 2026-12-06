@@ -1,0 +1,150 @@
+body {
+  margin: 0;
+  font: 1rem/1.5 var(--md-ref-typeface-plain);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+}
+
+main.clock-app {
+  max-width: 28rem;
+  margin: auto;
+  padding: 16px;
+}
+
+h1,
+h2 {
+  font-family: var(--md-ref-typeface-brand);
+}
+
+.clock-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.clock-pane h2 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.clock-hero {
+  padding: 24px 20px 28px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  text-align: center;
+}
+
+.hero-label {
+  font-size: 0.875rem;
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.hero-time {
+  margin: 4px 0 0;
+  font-size: clamp(3.5rem, 14vw, 4.5rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.hero-period {
+  display: inline-block;
+  margin-inline-start: 0.15em;
+  font-size: 0.35em;
+  font-weight: 500;
+  vertical-align: super;
+  letter-spacing: 0;
+}
+
+.hero-meta {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.m3e-pane .m3e-card {
+  inline-size: 100%;
+}
+
+.card-leading {
+  margin-inline-end: 4px;
+  color: var(--md-sys-color-primary);
+}
+
+.m3e-sheet h2 {
+  margin-block-start: 0;
+}
+
+.sheet-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 12px 20px;
+}
+
+.sheet-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 16px;
+}
+
+.sheet-field[hidden] {
+  display: none;
+}
+
+.sheet-field label {
+  font-weight: 500;
+}
+
+.m3e-time-input {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 12px;
+  border-radius: var(--md-sys-shape-corner-small);
+  border: 1px solid var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.sheet-days {
+  border: 0;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.sheet-days legend {
+  font-weight: 500;
+  margin-block-end: 8px;
+}
+
+.day-picker {
+  width: 100%;
+}
+
+.day-picker {
+  flex-wrap: nowrap;
+}
+
+.day-picker .day-chip {
+  flex: 1 1 0;
+  min-width: 2.25rem;
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.sheet-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-block: 16px 8px;
+}
+
+.sheet-slider-label output {
+  font-variant-numeric: tabular-nums;
+}
+
+.m3e-sheet .m3e-slider {
+  margin-block-end: 8px;
+}

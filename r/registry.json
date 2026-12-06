@@ -1,0 +1,132 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "m3-skill",
+  "homepage": "https://joegibes.github.io/m3-skill/",
+  "items": [
+    {
+      "name": "m3e-theme",
+      "type": "registry:style",
+      "title": "Material 3 Expressive Theme",
+      "description": "Material 3 Expressive (M3E) foundation CSS tokens (53 light-dark() color roles, 15 typescale roles, spacing, 10-step corner scale, elevation, spring motion physics) and Tailwind CSS v4 @theme mapping.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/m3e-theme.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "m3e-button",
+      "type": "registry:component",
+      "title": "Material 3 Expressive Button & Icon Button",
+      "description": "Light-DOM React + Tailwind v4 M3E Button (5 sizes XS-XL, 5 styles, finite half-height pill corners, spring press/toggle shape morphing, 48px touch target) and M3eIconButton.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://joegibes.github.io/m3-skill/r/m3e-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/m3e/m3e-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "m3e-button-group",
+      "type": "registry:component",
+      "title": "Material 3 Expressive Button Groups",
+      "description": "Light-DOM React + Tailwind v4 M3eStandardButtonGroup (+15% neighbor-push spring animation with reduced-motion guard) and M3eConnectedButtonGroup (2px gap, radiogroup or multi-select, animated checkmark reveal without display:none).",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://joegibes.github.io/m3-skill/r/m3e-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/m3e/m3e-button-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "m3e-card",
+      "type": "registry:component",
+      "title": "Material 3 Expressive Card & Segmented Rows",
+      "description": "Light-DOM React + Tailwind v4 M3eCard (filled/elevated/outlined, interactive activeRole primary/secondary/tertiary), M3eRowGroup, and M3eActionRow (2px gap, 4px inner / 16px outer corners).",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://joegibes.github.io/m3-skill/r/m3e-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/m3e/m3e-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "m3e-switch",
+      "type": "registry:component",
+      "title": "Material 3 Expressive Switch",
+      "description": "Light-DOM React + Tailwind v4 accessible native checkbox switch with M3E tonal 52x32px track, 48px hit area, 16/24/28px spring thumb, and optional checkmark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://joegibes.github.io/m3-skill/r/m3e-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/m3e/m3e-switch.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "m3e-slider",
+      "type": "registry:component",
+      "title": "Material 3 Expressive Slider",
+      "description": "Light-DOM React + Tailwind v4 accessible native range slider with XS-XL track sizes, detached 4px vertical handle that narrows on active press, 6px gaps, and trailing stop indicator dot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://joegibes.github.io/m3-skill/r/m3e-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/m3e/m3e-slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "m3e-sheet",
+      "type": "registry:component",
+      "title": "Material 3 Expressive Modal Bottom Sheet",
+      "description": "Light-DOM React + Tailwind v4 native <dialog> modal bottom sheet (M3eSheet) with drag handle grip, @starting-style slide-in animation, and pointer-safe scrim dismissal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://joegibes.github.io/m3-skill/r/m3e-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/m3e/m3e-sheet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "m3e-split-button",
+      "type": "registry:component",
+      "title": "Material 3 Expressive Split Button",
+      "description": "Light-DOM React + Tailwind v4 M3eSplitButton (filled/tonal/outlined/elevated, 2px gap, asymmetric leading padding, 180deg standard-spatial-fast chevron rotation, full WAI-ARIA Menu Button keyboard navigation).",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://joegibes.github.io/m3-skill/r/m3e-theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/m3e/m3e-split-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

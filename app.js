@@ -198,7 +198,7 @@ function showPlaceholder(view, entry, paneModel) {
 function alignAppearance(frame) {
   const doc = frame.contentDocument;
   if (!doc?.body) return;
-  const toggle = doc.querySelector('#appearance, #themeToggle, #theme-toggle, #theme-button, #theme');
+  const toggle = doc.querySelector('#appearance, #themeToggle, #theme-toggle, #theme-toggle-btn, #theme-button, #theme');
   if (!toggle) return;
   const desired = document.documentElement.dataset.theme ??
     (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

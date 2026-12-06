@@ -8,26 +8,6 @@ window.__M3E_SHOWCASE_MANIFEST__ = {
       "group": "Compare models",
       "models": [
         {
-          "id": "gpt-6.2-sol-medium",
-          "name": "GPT 6.2 Sol · Medium",
-          "arms": [
-            {
-              "id": "without",
-              "label": "Without Skill",
-              "path": "../home-assistant-mobile/gpt-6.2-sol-medium/without/index.html",
-              "available": true,
-              "previewPath": "./previews/home-assistant-mobile/gpt-6.2-sol-medium/without/index.html"
-            },
-            {
-              "id": "with-skill-v3",
-              "label": "With Skill",
-              "path": "../skill-v3-rounds/round-8/home-assistant-mobile/gpt-6.2-sol/index.html",
-              "available": true,
-              "previewPath": "./previews/home-assistant-mobile/gpt-6.2-sol-medium/with-skill-v3/index.html"
-            }
-          ]
-        },
-        {
           "id": "gemini-4-hydrogen-medium",
           "name": "Gemini 4 Hydrogen · Medium",
           "arms": [
@@ -48,6 +28,26 @@ window.__M3E_SHOWCASE_MANIFEST__ = {
           ]
         },
         {
+          "id": "gpt-6.2-sol-medium",
+          "name": "GPT 6.2 Sol · Medium",
+          "arms": [
+            {
+              "id": "without",
+              "label": "Without Skill",
+              "path": "../home-assistant-mobile/gpt-6.2-sol-medium/without/index.html",
+              "available": true,
+              "previewPath": "./previews/home-assistant-mobile/gpt-6.2-sol-medium/without/index.html"
+            },
+            {
+              "id": "with-skill-v3",
+              "label": "With Skill",
+              "path": "../skill-v3-rounds/round-8/home-assistant-mobile/gpt-6.2-sol/index.html",
+              "available": true,
+              "previewPath": "./previews/home-assistant-mobile/gpt-6.2-sol-medium/with-skill-v3/index.html"
+            }
+          ]
+        },
+        {
           "id": "gpt-6.1-terra",
           "name": "GPT 6.1 Terra · Medium",
           "arms": [
@@ -63,6 +63,75 @@ window.__M3E_SHOWCASE_MANIFEST__ = {
               "path": "../skill-v3-rounds/round-7/home-assistant-mobile/gpt-6.1-terra/index.html",
               "available": true,
               "previewPath": "./previews/home-assistant-mobile/gpt-6.1-terra/with-skill-v3/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alarm-clock",
+      "title": "Alarm Clock & Bedtime",
+      "icon": "alarm",
+      "viewport": "phone",
+      "group": "Compare models",
+      "models": [
+        {
+          "id": "gemini-4-neon-medium",
+          "name": "Gemini 4 Neon · Medium",
+          "arms": [
+            {
+              "id": "without",
+              "label": "Without Skill",
+              "path": "../alarm-clock-v3/gemini-4-neon-medium/without-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/alarm-clock/gemini-4-neon-medium/without/index.html"
+            },
+            {
+              "id": "with-skill-v3",
+              "label": "With Skill",
+              "path": "../alarm-clock-v3/gemini-4-neon-medium/with-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/alarm-clock/gemini-4-neon-medium/with-skill-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "grok-4.7",
+          "name": "Grok 4.7",
+          "arms": [
+            {
+              "id": "without",
+              "label": "Without Skill",
+              "path": "../alarm-clock-v3/grok-4.7/without-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/alarm-clock/grok-4.7/without/index.html"
+            },
+            {
+              "id": "with-skill-v3",
+              "label": "With Skill",
+              "path": "../alarm-clock-v3/grok-4.7/with-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/alarm-clock/grok-4.7/with-skill-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "composer-2.5",
+          "name": "Composer 2.5",
+          "arms": [
+            {
+              "id": "without",
+              "label": "Without Skill",
+              "path": "../alarm-clock-v3/composer-2.5/without-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/alarm-clock/composer-2.5/without/index.html"
+            },
+            {
+              "id": "with-skill-v3",
+              "label": "With Skill",
+              "path": "../alarm-clock-v3/composer-2.5/with-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/alarm-clock/composer-2.5/with-skill-v3/index.html"
             }
           ]
         }

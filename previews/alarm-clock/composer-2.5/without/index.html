@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pixel Clock — Alarms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top-bar">
+      <div class="top-bar__title">
+        <span class="top-bar__greeting" id="greeting">Good evening</span>
+        <h1 class="top-bar__clock" id="live-clock" aria-live="polite">8:42</h1>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10m0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1m0 19a1 1 0 0 1-1-1v-2a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1M5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 1 1-1.41 1.42L5.64 7.06a1 1 0 0 1 0-1.42m10.9 10.9a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 1 1-1.41 1.42l-1.42-1.41a1 1 0 0 1 0-1.42M3 13a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1m16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1M5.64 18.36a1 1 0 0 1 0-1.41l1.42-1.42a1 1 0 1 1 1.41 1.42l-1.41 1.41a1 1 0 0 1-1.42 0m10.9-10.9a1 1 0 0 1 0-1.41l1.42-1.42a1 1 0 1 1 1.41 1.42l-1.41 1.41a1 1 0 0 1-1.42 0"/></svg>
+        </span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v1.07a7 7 0 0 1 4.93 11.93 1 1 0 1 1-1.41-1.41A5 5 0 0 0 13 6.07V5a1 1 0 0 1 1-1m7.07 4.93a1 1 0 0 1 1.41 0A9 9 0 1 1 9.66 5.34a1 1 0 0 1 1.41 1.41A7 7 0 0 0 19.07 7.93"/></svg>
+        </span>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="section" aria-labelledby="bedtime-heading">
+        <h2 id="bedtime-heading" class="section__label">Bedtime</h2>
+        <button type="button" class="schedule-card schedule-card--bedtime" id="bedtime-card" data-edit-type="bedtime" aria-haspopup="dialog">
+          <div class="card-blob card-blob--bedtime" aria-hidden="true"></div>
+          <div class="schedule-card__inner">
+            <div class="schedule-card__row">
+              <span class="schedule-card__icon" aria-hidden="true">🌙</span>
+              <div class="schedule-card__text">
+                <span class="schedule-card__title">Wind down</span>
+                <span class="schedule-card__meta" id="bedtime-meta">10:30 PM · Wake 6:45 AM</span>
+              </div>
+              <span class="schedule-card__chevron" aria-hidden="true">›</span>
+            </div>
+            <div class="schedule-card__stats">
+              <span class="pill" id="bedtime-hours-pill">8h 15m sleep goal</span>
+              <span class="pill pill--soft" id="bedtime-gentle-pill">Gentle wake 30 min</span>
+            </div>
+            <label class="switch-row" onclick="event.stopPropagation()">
+              <span class="switch-row__label">Bedtime reminder</span>
+              <input type="checkbox" class="switch-row__input" id="bedtime-enabled" checked />
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </button>
+      </section>
+
+      <section class="section" aria-labelledby="alarms-heading">
+        <h2 id="alarms-heading" class="section__label">Alarms</h2>
+        <ul class="alarm-list" id="alarm-list"></ul>
+      </section>
+    </main>
+
+    <h1 class="sr-only" id="edit-sheet-title">Edit schedule</h1>
+  </div>
+
+  <div class="scrim" id="edit-scrim" hidden></div>
+  <div
+    class="edit-sheet"
+    id="edit-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="edit-sheet-heading"
+    hidden
+  >
+    <div class="edit-sheet__handle" aria-hidden="true"></div>
+    <header class="edit-sheet__header">
+      <button type="button" class="edit-sheet__close" id="edit-close" aria-label="Close editor">✕</button>
+      <h2 class="edit-sheet__heading" id="edit-sheet-heading">Edit alarm</h2>
+      <button type="button" class="edit-sheet__save text-button" id="edit-save">Done</button>
+    </header>
+
+    <h3 class="sr-only" id="edit-time-heading">Time</h3>
+    <div class="time-wheel" role="group" aria-labelledby="edit-time-heading">
+      <div class="time-wheel__col">
+        <label for="edit-hour">Hour</label>
+        <input type="number" id="edit-hour" min="1" max="12" class="time-wheel__input" />
+      </div>
+      <span class="time-wheel__sep">:</span>
+      <div class="time-wheel__col">
+        <label for="edit-minute">Minute</label>
+        <input type="number" id="edit-minute" min="0" max="59" class="time-wheel__input" />
+      </div>
+      <div class="time-wheel__ampm" id="edit-ampm-group" role="group" aria-label="AM or PM">
+        <button type="button" class="chip chip--toggle" data-ampm="AM" id="ampm-am">AM</button>
+        <button type="button" class="chip chip--toggle" data-ampm="PM" id="ampm-pm">PM</button>
+      </div>
+    </div>
+
+    <div class="edit-sheet__field" id="field-repeat">
+      <span class="edit-sheet__field-label">Repeat</span>
+      <div class="day-row" id="day-row" role="group" aria-label="Repeat days"></div>
+    </div>
+
+    <div class="edit-sheet__field" id="field-wake-time">
+      <span class="edit-sheet__field-label">Wake-up time</span>
+      <div class="inline-time">
+        <input type="number" id="edit-wake-hour" min="1" max="12" class="inline-time__input" aria-label="Wake hour" />
+        <span>:</span>
+        <input type="number" id="edit-wake-minute" min="0" max="59" class="inline-time__input" aria-label="Wake minute" />
+        <button type="button" class="chip chip--toggle chip--sm" data-wake-ampm="AM">AM</button>
+        <button type="button" class="chip chip--toggle chip--sm" data-wake-ampm="PM">PM</button>
+      </div>
+    </div>
+
+    <div class="edit-sheet__field">
+      <div class="slider-header">
+        <span class="edit-sheet__field-label">Gentle wake-up</span>
+        <span class="slider-value" id="gentle-duration-label">30 min</span>
+      </div>
+      <input type="range" id="gentle-duration" min="5" max="60" step="5" value="30" class="m3-slider" />
+      <p class="hint">Volume ramps gradually before your alarm</p>
+    </div>
+
+    <div class="edit-sheet__field">
+      <div class="slider-header">
+        <span class="edit-sheet__field-label">Start volume</span>
+        <span class="slider-value" id="gentle-volume-label">25%</span>
+      </div>
+      <input type="range" id="gentle-volume" min="0" max="100" step="5" value="25" class="m3-slider" />
+    </div>
+
+    <label class="switch-row switch-row--sheet">
+      <span class="switch-row__label" id="edit-enabled-label">Alarm enabled</span>
+      <input type="checkbox" class="switch-row__input" id="edit-enabled" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
