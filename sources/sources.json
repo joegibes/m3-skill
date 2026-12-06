@@ -611,13 +611,13 @@
     {
       "name": "m3e-tokens.css",
       "path": "skills/material-3-expressive/assets/m3e-tokens.css",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "origin": "Framework-agnostic Material 3 Expressive CSS foundation tokens (colors using light-dark(), 30 type roles, spacing, 10-step corners, elevation, state opacities, and Google Web motion curves)."
     },
     {
       "name": "agents/openai.yaml",
       "path": "skills/material-3-expressive/agents/openai.yaml",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "origin": "OpenAI Codex skill UI and invocation policy metadata."
     },
     {
@@ -633,7 +633,7 @@
     {
       "name": "THIRD-PARTY-NOTICES.md",
       "path": "skills/material-3-expressive/LICENSES/THIRD-PARTY-NOTICES.md",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "origin": "Package attribution and third-party license summary."
     }
   ]

@@ -1,7 +1,7 @@
 ---
 name: material-3-expressive
 description: Build or update Material 3 Expressive web interfaces, including interactive apps, editorial pages, dashboards and embedded controls. Use for M3E, MD3, Material Design 3 or Material You web requests. Native Compose and Flutter use their platform components.
-license: MIT
+license: Apache-2.0
 ---
 
 # Material 3 Expressive for the Web

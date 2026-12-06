@@ -191,4 +191,4 @@ The spec contains the proposed package structure, `SKILL.md` workflow, and the d
 
 The handoff points to official Material and Android sources by design question, records what the project drew from Google, Anthropic, and OpenAI design skills, and summarizes the architecture review findings. [Research handoff](research_handoff.md)
 
-[MIT License](LICENSE)
+Licensed under the [Apache License 2.0](LICENSE). This project is a derivative of [Material Web](https://material-web.dev/) ([material-components/material-web](https://github.com/material-components/material-web)). Required attribution is in [NOTICE](NOTICE).

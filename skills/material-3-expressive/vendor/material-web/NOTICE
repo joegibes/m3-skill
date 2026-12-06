@@ -1,0 +1,21 @@
+This directory is a modified redistribution of Material Web (@material/web)
+version 2.5.0.
+
+https://material-web.dev/
+https://github.com/material-components/material-web
+https://github.com/material-components/material-web/tree/b4de401eb665ec63474f39319a4ba8f2145974cc
+
+Copyright 2018-2023 Google, Inc.
+
+Copyright notices in individual source files ("Copyright 20xx Google LLC")
+and SPDX-License-Identifier: Apache-2.0 headers are retained. The upstream
+Apache License 2.0 text is in LICENSE in this directory.
+
+Modifications by joegibes, 2026:
+- Build-only source map comments were omitted from the readable modules
+  under source/.
+- material-web.js is a bundled transformation of the published
+  @material/web/all.js entrypoint. Combined dependency notices are in
+  material-web-LICENSES.txt.
+- Upstream documentation, including images and example code, is reproduced
+  under docs/.
