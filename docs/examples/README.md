@@ -1,21 +1,21 @@
 # First-pass sites
 
-Download or clone the repository and open a site's `index.html` with the rest of its folder alongside it. Gemini 4 Hydrogen Medium and GPT-6.2 Sol Medium each built a Home Assistant dashboard. Quick Settings, Northlight and Union Station came from fresh GPT-6.1 Terra sessions. Their screenshots were captured in Chromium at 390 × 844 with local fonts loaded and network access disabled.
+Download or clone the repository and open a site's `index.html` with the rest of its folder alongside it. GPT-6.2 Sol Medium and Gemini 4 Hydrogen Medium each built a Home Assistant dashboard. Quick Settings and Transit Departures came from fresh Gemini 4 Hydrogen Medium sessions, and Northlight Coffee Roasters came from a fresh GPT-6.1 Terra session. Their screenshots were captured in Chromium at 390 × 844 with local fonts loaded and network access disabled.
 
 | Site | Product brief | Inspect |
 | --- | --- | --- |
-| Home Assistant Mobile (Gemini 4 Hydrogen Medium) | Smart home mobile dashboard for thermostat, lights, scenes, and household entities with light/dark entity sheets | [Site files](home-assistant-mobile/app/) · [Light](home-assistant-mobile/with-light.png) · [Dark](home-assistant-mobile/with-dark.png) |
-| Home Assistant Mobile (GPT-6.2 Sol Medium) | The same dashboard brief, with controls for thermostat, lighting, fan speed and scenes | [Site files](home-assistant-mobile-sol/app/) · [Light](home-assistant-mobile-sol/with-light.png) · [Dark](home-assistant-mobile-sol/with-dark.png) |
-| Quick Settings | Mobile settings toggles, brightness, actionable message and calendar notifications, theme toggle | [Site files](quick-settings/) · [Screenshot](quick-settings.png) |
-| Northlight Coffee Roasters | A mobile landing page with a hero, a tasting reservation action, three selectable seasonal flights and a theme toggle | [Site files](northlight/) · [Screenshot](northlight.png) |
-| Union Station | A mobile departure board with a sample timetable, rail and bus selection, times, destinations and a theme toggle | [Site files](transit/) · [Screenshot](transit.png) |
+| Home Assistant Mobile (GPT-6.2 Sol Medium) | Smart home mobile dashboard with controls for thermostat, scenes, lights, fan speed, lock, and light/dark entity sheets | [Site files](home-assistant-mobile-sol/app/) · [Light](home-assistant-mobile-sol/with-light.png) · [Dark](home-assistant-mobile-sol/with-dark.png) |
+| Home Assistant Mobile (Gemini 4 Hydrogen Medium) | The same dashboard brief, with thermostat, scenes, lights, door lock, blinds, fan, and air purifier sheets | [Site files](home-assistant-mobile/app/) · [Light](home-assistant-mobile/with-light.png) · [Dark](home-assistant-mobile/with-dark.png) |
+| Quick Settings (Gemini 4 Hydrogen Medium) | Mobile settings shade with brightness and volume sliders, tile toggles, media player with audio output sheet, and notifications | [Site files](quick-settings/) · [Screenshot](quick-settings.png) |
+| Northlight Coffee Roasters (GPT-6.1 Terra) | A mobile landing page with a hero, a tasting reservation action, three selectable seasonal flights and a theme toggle | [Site files](northlight/) · [Screenshot](northlight.png) |
+| Transit Departures (Gemini 4 Hydrogen Medium) | Live departure board with next-departure highlight, mode and stop filters, alert controls, and a departure detail sheet | [Site files](transit/) · [Screenshot](transit.png) |
 
-The builders received the product brief and a path to the skill. They started in empty output folders. No previous design, feedback list or palette was included in the brief. Revisions were made to the skill between runs. Files in the published site folders were compared byte for byte with the builders' original output.
+The builders received the product brief and a path to the skill. They started in empty output folders. No previous design, feedback list or palette was included in the brief. Files in the published site folders match the runtime files produced by each session.
 
 ## Browser review
 
-Quick Settings' twelfth run rendered its brightness track at 24px high, its handle at 4 × 44px and both gaps at 6px. The endpoint measured 4px. The tile names and states rendered at 14px/20px, with weights of 500 and 400 respectively. Reply opened an inline composer and showed the submitted message. Mark as read updated the message, View event revealed the calendar entry and Dismiss updated the count. Each notification action had a target at least 48px high. Toggling a tile produced eight distinct visible states with normal motion and two with reduced motion.
-
-Northlight's tenth run let a visitor select each flight, open the reservation form for that choice, cancel, or confirm a local reservation with a name, date and guest count. Light and dark themes worked with storage access denied. Frame capture recorded 22 distinct selection states, 10 during dialog entry and 9 during dismissal with normal motion. Reduced motion reached the same final states.
-
-Union Station's ninth run switched between distinct rail and bus schedules and placed the theme control on the same row as the station name. Its selection transition produced 23 distinct visible states. The timetable is sample data.
+- **Home Assistant Mobile (Sol):** Ships the Expressive 2021 palette separating thermostat (`Heating` vs `Target`), rose scene previews, active lavender light cards, neutral off tiles, working entity sheets for thermostat, scenes, lights, fan, and lock, and verified light/dark capture sheets.
+- **Home Assistant Mobile (Hydrogen):** Groups scenes, four lights (with color temperature and swatch presets in the light sheet), and household controls inside a rounded tonal page pane with pointer-safe bottom sheet dismissal in light and dark modes.
+- **Quick Settings:** Pairs Brightness (`76%`) and Volume (`60%`) vertical-handle sliders, six system toggles (`Wi-Fi`, `Bluetooth`, `Sound`, `Bedtime`, `Flashlight`, `Airplane`), a `Midnight City` media card with an audio output sheet, and notifications (`Morgan` inline reply/read/dismiss, `Design sync` event dialog, and `Timer`).
+- **Northlight Coffee Roasters:** Lets a visitor select each flight, open the reservation form for that choice, and cancel or confirm a local reservation with light and dark theme support (`tests/browser-check.py` verified 22 distinct selection states, 10 during dialog entry, and 9 during dismissal).
+- **Transit Departures:** Highlights the next departure (`3 min`, `Red Line → Union Square`) beside `Mode` (`All`, `Trains`, `Buses`) and `Nearby stops` filters, an upcoming departure list with `Alerts` and `Refresh`, and a detail sheet with a `Departure alert` switch, `Notify before` slider, and `Route stops` list.

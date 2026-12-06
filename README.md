@@ -12,7 +12,7 @@ Made with Gemini 4 Neon with Antigravity :)
 
 ## Without Skill vs. With Skill
 
-### Gemini 4 Hydrogen Medium
+### GPT-6.2 Sol Medium
 
 <table>
   <thead>
@@ -24,62 +24,90 @@ Made with Gemini 4 Neon with Antigravity :)
   <tbody>
     <tr>
       <td align="center">
-        <img src="docs/examples/home-assistant-mobile/without-light.png" alt="Home Assistant mobile dashboard built without the skill in light mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/without-light.png" alt="Home Assistant mobile dashboard built by GPT-6.2 Sol Medium without the skill in light mode" width="47%">
         &nbsp;
-        <img src="docs/examples/home-assistant-mobile/without-light-control.png" alt="Home Assistant light control sheet built without the skill in light mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/without-light-control.png" alt="Home Assistant light control sheet built by GPT-6.2 Sol Medium without the skill in light mode" width="47%">
       </td>
       <td align="center">
-        <img src="docs/examples/home-assistant-mobile/with-light.png" alt="Home Assistant mobile dashboard built with the skill in light mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/with-light.png" alt="Home Assistant mobile dashboard built by GPT-6.2 Sol Medium with the skill in light mode" width="47%">
         &nbsp;
-        <img src="docs/examples/home-assistant-mobile/with-light-control.png" alt="Home Assistant light control sheet built with the skill in light mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/with-light-control.png" alt="Home Assistant light control sheet built by GPT-6.2 Sol Medium with the skill in light mode" width="47%">
       </td>
     </tr>
     <tr>
       <td align="center">
-        <img src="docs/examples/home-assistant-mobile/without-dark.png" alt="Home Assistant mobile dashboard built without the skill in dark mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/without-dark.png" alt="Home Assistant mobile dashboard built by GPT-6.2 Sol Medium without the skill in dark mode" width="47%">
         &nbsp;
-        <img src="docs/examples/home-assistant-mobile/without-dark-control.png" alt="Home Assistant light control sheet built without the skill in dark mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/without-dark-control.png" alt="Home Assistant light control sheet built by GPT-6.2 Sol Medium without the skill in dark mode" width="47%">
       </td>
       <td align="center">
-        <img src="docs/examples/home-assistant-mobile/with-dark.png" alt="Home Assistant mobile dashboard built with the skill in dark mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/with-dark.png" alt="Home Assistant mobile dashboard built by GPT-6.2 Sol Medium with the skill in dark mode" width="47%">
         &nbsp;
-        <img src="docs/examples/home-assistant-mobile/with-dark-control.png" alt="Home Assistant light control sheet built with the skill in dark mode" width="47%">
+        <img src="docs/examples/home-assistant-mobile-sol/with-dark-control.png" alt="Home Assistant light control sheet built by GPT-6.2 Sol Medium with the skill in dark mode" width="47%">
       </td>
     </tr>
   </tbody>
 </table>
 
 <details>
-<summary><strong>GPT-6.2 Sol Medium — Without Skill vs. With Skill</strong></summary>
+<summary><strong>Gemini 4 Hydrogen Medium — Without Skill vs. With Skill</strong></summary>
 
-| View | Without Skill | With Skill |
-| --- | --- | --- |
-| Light dashboard | ![Sol dashboard without the skill in light mode](docs/examples/home-assistant-mobile-sol/without-light.png) | ![Sol dashboard with the skill in light mode](docs/examples/home-assistant-mobile-sol/with-light.png) |
-| Light control sheet | ![Sol control sheet without the skill in light mode](docs/examples/home-assistant-mobile-sol/without-light-control.png) | ![Sol control sheet with the skill in light mode](docs/examples/home-assistant-mobile-sol/with-light-control.png) |
-| Dark dashboard | ![Sol dashboard without the skill in dark mode](docs/examples/home-assistant-mobile-sol/without-dark.png) | ![Sol dashboard with the skill in dark mode](docs/examples/home-assistant-mobile-sol/with-dark.png) |
-| Dark control sheet | ![Sol control sheet without the skill in dark mode](docs/examples/home-assistant-mobile-sol/without-dark-control.png) | ![Sol control sheet with the skill in dark mode](docs/examples/home-assistant-mobile-sol/with-dark-control.png) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%">Without Skill</th>
+      <th width="50%">With Skill</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/without-light.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium without the skill in light mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/without-light-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium without the skill in light mode" width="47%">
+      </td>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/with-light.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium with the skill in light mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/with-light-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium with the skill in light mode" width="47%">
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/without-dark.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium without the skill in dark mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/without-dark-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium without the skill in dark mode" width="47%">
+      </td>
+      <td align="center">
+        <img src="docs/examples/home-assistant-mobile/with-dark.png" alt="Home Assistant mobile dashboard built by Gemini 4 Hydrogen Medium with the skill in dark mode" width="47%">
+        &nbsp;
+        <img src="docs/examples/home-assistant-mobile/with-dark-control.png" alt="Home Assistant light control sheet built by Gemini 4 Hydrogen Medium with the skill in dark mode" width="47%">
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-[Open runnable dashboard files](docs/examples/home-assistant-mobile-sol/app/)
+[Open runnable dashboard files](docs/examples/home-assistant-mobile/app/)
 
 </details>
 
-**Prompt** *(Gemini 4 Hydrogen Medium, blind from scratch with the same prompt for both — [open runnable dashboard files](docs/examples/home-assistant-mobile/app/))*:
+**Prompt** *(GPT-6.2 Sol Medium and Gemini 4 Hydrogen Medium, blind from scratch with the same prompt for both — [Sol runnable dashboard files](docs/examples/home-assistant-mobile-sol/app/) · [Hydrogen runnable dashboard files](docs/examples/home-assistant-mobile/app/))*:
 
 > Build a Material 3 Expressive mobile Home Assistant-style smart home dashboard for controlling lights, thermostat, scenes, and household entities, with a light and dark mode toggle.
 >
 > Keep this strictly focused as a demo: build ONLY the single mobile dashboard view and the interactive entity control overlay for the entities shown on it (for example, tapping a light card opens a light control overlay/sheet over the dashboard to adjust power, brightness, and warmth/color, and similarly for other entities shown). Do not build extra pages, onboarding flows, or bloated features.
 
-- **Paired HCT Color Roles & Dark Elevation:** Replaces multi-hue warning/amber card borders and bright pill chrome with cohesive generated `tonal-spot` surface containers (`primary-container` / `on-primary-container` for active tiles, `surface-container-low` sheets, and clean upward dark-mode tonal stepping).
-- **Authentic M3 Expressive Controls:** Uses proper M3E vertical-handle sliders with track gaps and end-stop indicators, tonal switches with clean state feedback, and modal bottom sheets with drag handles (`surface-container-low` + 32% scrim).
-- **Typography, Icons & Restraint:** Ships local `Google Sans Flex`, `Roboto Flex`, and `Material Symbols Rounded`, removing fake `HOME ASSISTANT` header badges, ambient status clutter, and redundant tile toggles.
+- **Official Material Color Utilities Role Mapping & Dark Elevation:** Uses bundled `compare-themes.py` candidate comparisons (`expressive` and `tonal-spot`) on the working interface so `primary`, `secondary`, and `tertiary` take distinct roles across the focal hero, scenes, active device cards, and clean dark-mode tonal surface stepping.
+- **Authentic M3 Expressive Controls & Safe Gestures:** Pairs vertical-handle sliders with track gaps and endpoints, tonal switches with motion, native modal bottom sheets with drag handles and pointer-safe scrim dismissal, and state-derived status copy.
+- **Typography, Icons, Layout Restraint & Visual Refinement:** Ships local `Google Sans Flex`, `Roboto Flex`, and `Material Symbols Rounded`, frames groups in responsive rounded page panes without decorative eyebrows or subtitles, and inspects paired phone and desktop drafts before and after refinement.
 
 ## Examples
 
-These are first-pass sites from fresh GPT-6.1 Terra sessions. Each builder received a product brief and the skill path. The screenshots show the generated pages at 390 × 844.
+These are first-pass sites from fresh sessions: Quick Settings and Transit Departures by Gemini 4 Hydrogen Medium, and Northlight Coffee Roasters by GPT-6.1 Terra. Each builder received a product brief and the skill path. The screenshots show the generated pages at 390 × 844.
 
-| Quick Settings | Northlight Coffee Roasters | Union Station |
+| Quick Settings | Northlight Coffee Roasters | Transit Departures |
 | --- | --- | --- |
-| [![Quick Settings shade with brightness and notifications](docs/examples/quick-settings.png)](docs/examples/quick-settings.png) | [![Northlight tasting flight selection](docs/examples/northlight.png)](docs/examples/northlight.png) | [![Union Station departure board](docs/examples/transit.png)](docs/examples/transit.png) |
+| [![Quick Settings panel with brightness, volume, tiles, media player, and notifications](docs/examples/quick-settings.png)](docs/examples/quick-settings.png) | [![Northlight tasting flight selection](docs/examples/northlight.png)](docs/examples/northlight.png) | [![Transit Departures live board](docs/examples/transit.png)](docs/examples/transit.png) |
 
 Download or clone this repository and open the corresponding `index.html` in a browser. Each demo includes its local CSS, JavaScript, fonts and icons. [Demo folders and browser results](docs/examples/)
 
@@ -89,26 +117,26 @@ Download or clone this repository and open the corresponding `index.html` in a b
 - Choose controls by what they do. Use the appropriate Material component and check how its shape, color, and motion communicate presses, selections, and other state changes. Check that the interface reads well in both light and dark themes.
 - Open the result at the size people will use, try the main action, and check that the interface makes the outcome clear. Fix visible problems and check again. Apply this workflow to new interfaces and focused changes to existing ones.
 
-The [skill entrypoint](skills/material-3-expressive/SKILL.md) opens with three routes for interactive apps, editorial pages and existing interfaces or embeds. Its task table links directly to local specifications and runnable controls. Open the [settings recipe](skills/material-3-expressive/assets/recipes/settings.html) to adjust a value in a sheet, or [collection controls](skills/material-3-expressive/assets/recipes/commands.html) to try selection, commands and confirmation.
+The [skill entrypoint](skills/material-3-expressive/SKILL.md) opens with a task-to-starter table leading with the [dashboard recipe](skills/material-3-expressive/assets/recipes/dashboard.html), [settings recipe](skills/material-3-expressive/assets/recipes/settings.html), and [collection controls](skills/material-3-expressive/assets/recipes/commands.html), then walks through official Google palette comparison on the working interface and paired phone/desktop before-and-after inspection.
 
 ## Status
 
-- **Web skill**. The package includes namespaced component CSS, framework-neutral tokens, thirteen focused guides, six offline starters, Material Symbols Rounded, Google's Material Web 2.5.0 library and official docs, and a bundled theme generator.
+- **Web skill**. The package includes namespaced component CSS, framework-neutral tokens, fourteen focused guides, seven offline starters, Material Symbols Rounded, Google's Material Web 2.5.0 library and official docs, a bundled theme generator (`generate-theme.mjs`), an official palette comparator (`compare-themes.py`), and a paired visual review helper (`capture-views.py`).
 - **Android Jetpack Compose companion (`skills/material-3-compose/`):** Planned next to cover native Android components and Material You device dynamic color.
 
 ## Install and use
 
 Install the skill directly with `npx skills add joegibes/m3-skill` (or from a local checkout with `npx skills add ./skills/material-3-expressive`). For a project-local installation, copy the directory into the host's skills folder, for example `.agents/skills/material-3-expressive/`, `.cursor/skills/material-3-expressive/` or `.claude/skills/material-3-expressive/`. An orchestrator can instead give a builder the path to SKILL.md. That exercises the routed workflow directly. Test automatic selection separately by giving a fresh session the product brief after installation. [Agent Skills](https://agentskills.io/specification) · [CLI](https://skills.sh/docs/cli)
 
-From the directory containing your target HTML, run setup with Node 20+ using the path to your installation. It prints the relative stylesheet links in load order.
+From the directory containing your target HTML, run setup with Node 20+ using the path to your installation. It writes the starter and prints the relative stylesheet links and component references in load order.
 
 ```bash
-node "<skill-dir>/scripts/init-web.mjs" --profile app --seed "#00736B" --out-dir "./styles"
+node "<skill-dir>/scripts/init-web.mjs" --profile app --starter dashboard --scheme expressive --spec 2021 --seed "#00736B" --out-dir .
 ```
 
-For a working page, add `--starter settings` for a tile and sheet, `--starter commands` for selection and actions, `--starter panel` for readings and inline controls, `--starter selection` for a compact editorial page, `--starter inline-actions` for system tiles and actionable notifications, or `--starter material-web` for a form using Google's custom elements. Use `--out-dir .` in the new page directory. To add the component library to an existing page, pass `--material-web`. The [local Material Web guide](skills/material-3-expressive/references/material-web.md) routes to original examples, API tables, theming, diagrams and readable component source. The [compact-screen guide](skills/material-3-expressive/references/compact-screens.md) shows how to use the packaged icons and size controls.
+Pick the starter matching the screen: `--starter dashboard` for an entity collection with shared editor, `--starter settings` for a single setting and detail sheet, `--starter commands` for selection, filters, or schedules, `--starter panel` for live readings and inline controls, `--starter selection` for an editorial choice page, `--starter inline-actions` for system tiles and actionable notifications, or `--starter material-web` for forms using Google's custom elements (`--material-web` adds the custom-element runtime to any page). Use `compare-themes.py` to compare official palette candidates on the working screen and `capture-views.py` to capture paired phone and desktop sheets before and after refinement. The [local Material Web guide](skills/material-3-expressive/references/material-web.md) routes to original examples, API tables, theming, diagrams and readable component source. The [compact-screen guide](skills/material-3-expressive/references/compact-screens.md) shows how to use the packaged icons and size controls.
 
-App setup uses tonal-spot. Editorial setup uses expressive. For a scoped widget, Tailwind or JSON output, use the [lower-level generator](skills/material-3-expressive/scripts/generate-theme.mjs). Its default scheme remains expressive.
+Editorial pages use `--profile editorial`. For a scoped widget, Tailwind or JSON output, use the [lower-level generator](skills/material-3-expressive/scripts/generate-theme.mjs).
 
 ## Package and repository layout
 

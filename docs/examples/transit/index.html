@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Union Station departures</title>
+  <title>Departures</title>
   <link rel="stylesheet" href="./m3e-tokens.css">
   <link rel="stylesheet" href="./theme.css">
   <link rel="stylesheet" href="./m3e-components.css">
@@ -12,16 +12,92 @@
   <script defer src="./app.js"></script>
 </head>
 <body>
-  <main class="board">
-    <header class="m3e-title-row"><h1>Union Station</h1><button type="button" id="appearance" class="m3e-icon-button" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
-    <section aria-labelledby="departures-title">
-      <div class="heading"><h2 id="departures-title">Departures</h2><span>Sample timetable</span></div>
-      <div class="m3e-connected-group modes" role="radiogroup" aria-label="Departure mode">
-        <label class="m3e-choice"><input type="radio" name="mode" value="rail" checked><span class="m3e-symbol" data-icon="train" aria-hidden="true"></span>Rail</label>
-        <label class="m3e-choice"><input type="radio" name="mode" value="bus"><span class="m3e-symbol" data-icon="directions_bus" aria-hidden="true"></span>Bus</label>
+  <main class="transit">
+    <header class="m3e-title-row">
+      <h1>Departures</h1>
+      <button class="m3e-icon-button" type="button" id="appearance" aria-label="Switch to dark theme">
+        <span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="m3e-pane transit-pane">
+      <div class="transit-controls">
+        <section class="next-card m3e-role-surface" aria-labelledby="next-label">
+          <div class="next-head">
+            <h2 id="next-label">Next departure</h2>
+            <button type="button" class="m3e-button next-details" id="open-next" aria-haspopup="dialog" aria-controls="departure-sheet">Details</button>
+          </div>
+          <p class="m3e-focal-value"><span id="next-mins"></span> <small id="next-unit">min</small></p>
+          <p class="next-line" id="next-line"></p>
+          <meter id="next-meter" aria-label="Minutes until next departure" min="0" max="20"></meter>
+          <p class="next-meta" id="next-meta"></p>
+        </section>
+
+        <section aria-labelledby="mode-heading">
+          <h2 id="mode-heading">Mode</h2>
+          <div id="mode-filter" class="m3e-connected-group" role="radiogroup" aria-label="Transit mode">
+            <label class="m3e-choice"><input type="radio" name="mode" value="all" checked>All</label>
+            <label class="m3e-choice"><input type="radio" name="mode" value="train">Trains</label>
+            <label class="m3e-choice"><input type="radio" name="mode" value="bus">Buses</label>
+          </div>
+        </section>
+
+        <section aria-labelledby="stops-heading">
+          <h2 id="stops-heading">Nearby stops</h2>
+          <div id="stop-chips" class="chip-group" role="group" aria-label="Filter by nearby stop"></div>
+        </section>
       </div>
-      <div id="departures" class="departures" aria-live="polite"></div>
-    </section>
+
+      <section class="departures-section" aria-labelledby="departures-heading">
+        <div class="section-bar">
+          <h2 id="departures-heading">Upcoming <span id="departures-count" class="heading-count"></span></h2>
+          <div class="section-actions">
+            <button type="button" class="m3e-chip" id="alerts-only" aria-pressed="false">Alerts</button>
+            <button type="button" class="m3e-button refresh-btn" id="refresh-btn">
+              <span class="m3e-symbol" data-icon="refresh" aria-hidden="true"></span>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div id="departures" class="m3e-row-group"></div>
+        <p id="empty-state" class="empty-state" hidden>No departures match this filter.</p>
+        <template id="departure-row">
+          <button type="button" class="m3e-card m3e-action-row departure" data-active-role="tertiary" aria-haspopup="dialog" aria-controls="departure-sheet">
+            <span class="mode-badge" aria-hidden="true"></span>
+            <span class="departure-main">
+              <span class="m3e-card-title"></span>
+              <span class="departure-sub"></span>
+            </span>
+            <span class="departure-eta">
+              <span class="m3e-card-supporting eta-mins"></span>
+              <span class="eta-status"></span>
+            </span>
+            <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+          </button>
+        </template>
+      </section>
+    </div>
+
+    <dialog id="departure-sheet" class="m3e-sheet" data-scrim-dismiss aria-labelledby="sheet-title">
+      <button type="button" class="m3e-sheet-grip" aria-label="Close departure details"></button>
+      <h2 id="sheet-title"></h2>
+      <p id="sheet-meta" class="sheet-meta"></p>
+      <div class="sheet-stats" id="sheet-stats"></div>
+      <label class="sheet-row">
+        <span>Departure alert</span>
+        <span class="m3e-switch">
+          <input type="checkbox" id="alert-toggle" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+      <div class="sheet-row">
+        <label for="alert-lead">Notify before</label>
+        <output id="alert-lead-value" for="alert-lead"></output>
+      </div>
+      <input type="range" id="alert-lead" min="2" max="15" step="1" data-size="s">
+      <h3 class="sheet-subheading">Route stops</h3>
+      <ol id="sheet-stops" class="route-stops"></ol>
+    </dialog>
   </main>
 </body>
 </html>

@@ -6,173 +6,196 @@
 
 body {
   margin: 0;
-  min-height: 100dvh;
-  font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) /
-    var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
+  font: 1rem/1.5 var(--md-ref-typeface-plain);
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-surface);
+  -webkit-font-smoothing: antialiased;
 }
 
-.dashboard {
-  max-width: 30rem;
-  margin: 0 auto;
-  padding: 8px 16px max(28px, env(safe-area-inset-bottom));
-  display: grid;
-  gap: 20px;
+main {
+  max-width: 38rem;
+  margin: auto;
+  padding: 12px 16px 32px;
 }
 
-.m3e-title-row {
-  min-height: 56px;
-}
-
-.m3e-title-row h1 {
-  margin: 0;
+h1, h2 {
   font-family: var(--md-ref-typeface-brand);
-  font-size: var(--md-sys-typescale-headline-medium-size);
-  line-height: var(--md-sys-typescale-headline-medium-line-height);
-  font-weight: 500;
-  letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
 }
 
-.section {
+.dashboard-pane {
+  gap: 18px;
+}
+
+.dashboard-col-primary,
+.dashboard-col-secondary {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.dashboard-section {
   display: grid;
   gap: 10px;
 }
 
-.section-heading {
+.dashboard-section h2 {
   margin: 0;
-  font-family: var(--md-ref-typeface-brand);
-  font-size: var(--md-sys-typescale-title-small-size);
-  line-height: var(--md-sys-typescale-title-small-line-height);
-  font-weight: 500;
-  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   color: var(--md-sys-color-on-surface-variant);
 }
 
-/* Scenes row */
-.scene-group {
+/* Focal Thermostat Card */
+.thermostat-card {
+  --m3e-active-fill: var(--md-sys-color-surface-container-low);
+  --m3e-active-ink: var(--md-sys-color-on-surface);
   width: 100%;
-  max-width: none;
+  padding: 16px 18px;
+  gap: 4px;
+  border-radius: var(--md-sys-shape-corner-large);
+  cursor: pointer;
+}
+
+.thermostat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.thermostat-label {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
 }
 
-.scene-button {
-  min-height: 44px;
-  padding-inline: 12px;
-  gap: 6px;
+.thermostat-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
 }
 
-.scene-button .m3e-symbol {
+.thermostat-icon-badge .m3e-symbol {
+  font-size: 18px;
   width: 18px;
   height: 18px;
-  font-size: 18px;
 }
 
-.scene-button[aria-pressed="true"] {
+.thermostat-card[data-active="false"] .thermostat-icon-badge {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.thermostat-card .m3e-focal-value {
+  margin-block: 4px 2px;
+  color: var(--md-sys-color-primary);
+}
+
+.thermostat-card[data-active="false"] .m3e-focal-value {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.thermostat-card .m3e-card-supporting {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Scenes */
+.scenes-group {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scenes-group > .m3e-button {
+  flex: 1 1 calc(50% - 4px);
+  min-width: 0;
+  padding-inline: 12px;
+}
+
+.scenes-group > .m3e-button[aria-pressed="true"] {
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
 }
 
-/* Climate focal card */
-.climate-card {
+/* Lights Grid */
+.lights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.m3e-entity-tile {
   width: 100%;
-  gap: 12px;
+  min-block-size: 108px;
+  align-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
   cursor: pointer;
 }
 
-.climate-header {
+.m3e-entity-tile[data-active="false"] {
+  --m3e-card-fill: var(--md-sys-color-surface-container-low);
+  --m3e-card-ink: var(--md-sys-color-on-surface);
+}
+
+.m3e-entity-tile[data-active="false"] .m3e-card-supporting {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.tile-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-
-.climate-title-wrap {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
 }
 
-.climate-mode-label {
-  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) /
-    var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
-  color: inherit;
+.light-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light-swatch-color, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast);
 }
 
-.climate-readings {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
+.m3e-entity-tile[data-active="true"] .light-swatch {
+  opacity: 1;
 }
 
-.climate-current {
-  font-family: var(--md-ref-typeface-brand);
-  font-size: var(--md-sys-typescale-display-small-size);
-  line-height: 1.05;
-  font-weight: 500;
-  letter-spacing: var(--md-sys-typescale-display-small-tracking);
-  font-variant-numeric: tabular-nums;
+.m3e-entity-tile .m3e-card-title {
+  display: block;
 }
 
-.climate-metrics {
-  display: flex;
-  gap: 20px;
-  margin: 0;
-}
-
-.climate-metrics > div {
-  display: grid;
-  gap: 2px;
-}
-
-.climate-metrics dt {
-  font: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size) /
-    var(--md-sys-typescale-body-small-line-height) var(--md-ref-typeface-plain);
-  opacity: 0.85;
-}
-
-.climate-metrics dd {
-  margin: 0;
-  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) /
-    var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Entity grid */
-.entity-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.entity-tile {
-  min-height: 108px;
-  align-content: space-between;
+/* Household Rows */
+.m3e-row-group > .m3e-action-row {
+  width: 100%;
   cursor: pointer;
 }
 
-.entity-tile-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-
-.entity-tile .m3e-card-title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.entity-tile .m3e-card-supporting {
+.m3e-action-row .m3e-card-supporting {
   font-variant-numeric: tabular-nums;
-  opacity: 0.88;
 }
 
-/* Modal bottom sheet */
+.m3e-action-row[data-active="false"] {
+  --m3e-card-fill: var(--md-sys-color-surface-container-low);
+  --m3e-card-ink: var(--md-sys-color-on-surface);
+}
+
+.m3e-action-row[data-active="false"] .m3e-card-supporting {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Modal Bottom Sheet */
 .m3e-sheet {
-  padding: 0 20px max(28px, env(safe-area-inset-bottom));
+  padding-inline: 20px;
 }
 
 .sheet-header {
@@ -180,141 +203,130 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-block-end: 16px;
 }
 
 .sheet-title-wrap {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
-.sheet-title-wrap h2 {
+.sheet-header h2 {
   margin: 0;
-  font-family: var(--md-ref-typeface-brand);
-  font-size: var(--md-sys-typescale-title-large-size);
-  line-height: var(--md-sys-typescale-title-large-line-height);
-  font-weight: 500;
+  font-size: var(--md-sys-typescale-headline-small-size);
+  font-weight: var(--md-sys-typescale-headline-small-weight);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
 }
 
-.sheet-close {
+#sheet-close {
   background: transparent;
   color: var(--md-sys-color-on-surface-variant);
 }
 
 .sheet-panel {
   display: grid;
-  gap: 18px;
+  gap: 20px;
 }
 
 .sheet-panel[hidden] {
   display: none;
 }
 
-.switch-row {
+.sheet-switch-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 48px;
-  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) /
-    var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
+  min-block-size: 48px;
+  padding: 6px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  font-weight: 500;
   cursor: pointer;
 }
 
-.control-block {
+.sheet-control {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
-.control-label-row {
+.sheet-control-label {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
-.control-label-row label,
-.control-group-label {
-  font: var(--md-sys-typescale-title-small-weight) var(--md-sys-typescale-title-small-size) /
-    var(--md-sys-typescale-title-small-line-height) var(--md-ref-typeface-plain);
+.sheet-control-label label,
+.sheet-control-title {
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.control-label-row output {
-  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) /
-    var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
+.sheet-control-label output {
   font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
 }
 
-/* Thermostat dial inside sheet */
-.thermostat-dial {
+.sheet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  flex: none;
+}
+
+.thermostat-sheet-reading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 16px;
-  border-radius: 16px;
+  padding: 16px 20px;
+  border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface-container);
 }
 
-.thermostat-dial-readout {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-}
-
-.thermostat-dial-readout output {
-  font-family: var(--md-ref-typeface-brand);
-  font-size: var(--md-sys-typescale-display-small-size);
-  line-height: 1.1;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.thermostat-ambient {
-  font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) /
-    var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain);
-  color: var(--md-sys-color-on-surface-variant);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Speaker transport */
-.speaker-transport {
+.thermostat-steppers {
   display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.speaker-transport .m3e-button {
-  width: 100%;
-  min-height: 48px;
-}
-
-/* Purifier metrics */
-.purifier-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 12px 16px;
-  border-radius: 16px;
+.sheet-action-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface-container);
+  font-weight: 500;
 }
 
-.purifier-metrics > div {
-  display: grid;
-  gap: 2px;
+.sheet-cover-presets {
+  width: 100%;
 }
 
-.purifier-metrics dt {
-  font: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size) /
-    var(--md-sys-typescale-body-small-line-height) var(--md-ref-typeface-plain);
-  color: var(--md-sys-color-on-surface-variant);
-}
+@media (min-width: 48rem) {
+  main {
+    max-width: 58rem;
+    padding: 20px 24px 40px;
+  }
 
-.purifier-metrics dd {
-  margin: 0;
-  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) /
-    var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
-  font-variant-numeric: tabular-nums;
+  .dashboard-pane {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 24px;
+  }
 }

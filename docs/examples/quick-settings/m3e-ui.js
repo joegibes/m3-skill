@@ -48,6 +48,37 @@
   }).observe(document.body, {childList:true, subtree:true});
 })();
 
+// Opt-in for native dialogs whose backdrop dismisses a sheet or a decision.
+(() => {
+  let pressedDialog = null;
+  let pressedPointer = null;
+  function backdropAt(event) {
+    const dialog = event.target;
+    if (!(dialog instanceof HTMLDialogElement) || !dialog.matches("[open][data-scrim-dismiss]")) return null;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    const outside = event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+    return outside ? dialog : null;
+  }
+  document.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pressedDialog = backdropAt(event);
+    pressedPointer = event.pointerId;
+  }, true);
+  document.addEventListener("pointercancel", event => {
+    if (event.pointerId === pressedPointer) pressedDialog = null;
+  }, true);
+  document.addEventListener("close", event => {
+    if (event.target === pressedDialog) pressedDialog = null;
+  }, true);
+  document.addEventListener("click", event => {
+    const dialog = pressedDialog;
+    pressedDialog = null;
+    if (!dialog || !event.detail || event.defaultPrevented) return;
+    if (event.pointerId !== undefined && event.pointerId !== pressedPointer) return;
+    if (backdropAt(event) === dialog) dialog.close();
+  });
+})();
+
 (() => {
   const appearance = document.querySelector("#appearance");
   if (!appearance) return;
