@@ -15,9 +15,15 @@
   <main class="panel">
     <header class="m3e-title-row"><h1>Playback</h1><button type="button" id="appearance" class="m3e-icon-button" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
     <div class="m3e-pane">
-      <section class="readings m3e-role-surface" aria-labelledby="subject">
+      <section class="readings m3e-role-surface" data-role="tertiary" aria-labelledby="subject">
         <h2 id="subject">Studio monitor</h2>
-        <dl><div><dt>Channels</dt><dd>2</dd></div><div><dt>Rate</dt><dd>48 <small>kHz</small></dd></div><div><dt>Depth</dt><dd>24 <small>bit</small></dd></div></dl>
+        <label for="level">Output level</label>
+        <output class="m3e-focal-value" id="reading" for="level">60%</output>
+        <div class="m3e-slider" data-size="s">
+          <input type="range" id="level" min="0" max="100" value="60">
+          <div class="m3e-slider-rail" aria-hidden="true"><span class="m3e-slider-active"></span><span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span><span class="m3e-slider-handle"></span></div>
+        </div>
+        <p>48 kHz · 24 bit</p>
       </section>
       <section class="panel-controls" aria-labelledby="channel">
         <h2 id="channel">Channel</h2>
@@ -25,11 +31,6 @@
           <label class="m3e-choice"><input type="radio" name="channel" value="Stereo" checked>Stereo</label>
           <label class="m3e-choice"><input type="radio" name="channel" value="Left">Left</label>
           <label class="m3e-choice"><input type="radio" name="channel" value="Right">Right</label>
-        </div>
-        <div class="level-row"><label for="level">Output level</label><output id="reading" for="level">60%</output></div>
-        <div class="m3e-slider" data-size="s">
-          <input type="range" id="level" min="0" max="100" value="60">
-          <div class="m3e-slider-rail" aria-hidden="true"><span class="m3e-slider-active"></span><span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span><span class="m3e-slider-handle"></span></div>
         </div>
       </section>
     </div>

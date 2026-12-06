@@ -6,53 +6,40 @@ license: MIT
 
 # Material 3 Expressive for the Web
 
-Build the requested product from its content and working controls. Inspect the first rendered draft, make at least one visible design refinement, then inspect the revised result.
+Give the most important subject the strongest type and shape. Group related content on a shared surface, then use color and movement to show where a person can act and what changed. Build the screen, inspect the first render, make a visible refinement and compare the result.
 
-## Before building
+## Choose the layout before choosing the controls
 
-Resolve the links below from this file’s directory. Open the [composition guide](references/layout-and-composition.md), [color roles](references/color-and-surfaces.md), [type, shape and motion](references/type-shape-and-motion.md) and [Material Web implementation guide](references/material-web.md). Use the [upstream introduction](vendor/material-web/docs/intro.md) to see how Google composes controls. For the controls your screen needs, open the matching upstream component guide from the implementation guide. The [registered element list](vendor/material-web/source/all.js) points to the implementation. Inspect the matching module for behavior you will adapt. The offline [library](vendor/material-web/material-web.js) supplies working baseline elements.
+Start with the row that describes the **screen**. Open its guide and runnable example. The example supplies component anatomy and behavior; replace its sample content with the product’s own subjects, values and actions.
 
-Choose the main task, a focal subject or value, and which controls set a persistent value versus run a command. Choose the starter that demonstrates the hardest interaction. Read its HTML, adjacent JS and CSS together. Combine parts when the product needs more than one pattern.
-
-| Interaction | Start from | Open for details |
+| Screen | Read first | Starting example |
 | --- | --- | --- |
-| Live values, playback, modes | [Panel](assets/recipes/panel.html) · [behavior](assets/recipes/panel.js) | [Compact screens](references/compact-screens.md) |
-| Open an item and edit it in place | [Settings sheet](assets/recipes/settings.html) · [model and dismissal](assets/recipes/settings.js) | [Cards and tiles](references/cards-and-tiles.md), [switches](references/switches.md), [sliders](references/sliders.md), [sheets and dialogs](references/sheets-and-dialogs.md) |
-| Commands, selection, filtering | [Command groups](assets/recipes/commands.html) · [behavior](assets/recipes/commands.js) | [Commands and choices](references/commands-and-choices.md) |
-| Quick controls and updates | [Inline actions](assets/recipes/inline-actions.html) · [behavior](assets/recipes/inline-actions.js) | [System controls](references/system-controls.md) |
-| Editorial offer, selection or booking | [Selection](assets/recipes/selection.html) · [behavior](assets/recipes/selection.js) | [Layout and composition](references/layout-and-composition.md) |
-| Baseline forms, menus, tabs or dialogs | [Material Web form](assets/recipes/material-web.html) · [behavior](assets/recipes/material-web.js) | [Component catalog](references/components.md), [web integration](references/web-implementation.md) |
+| Dashboard, companion app or controls for a collection | [Cards, grouped rows and their text](references/cards-and-tiles.md), then [compact screen composition](references/compact-screens.md) | [Settings](assets/recipes/settings.html) for object editors, [panel](assets/recipes/panel.html) for live readings |
+| System tiles, notifications or a quick control panel | [System controls and text roles](references/system-controls.md) | [Inline actions](assets/recipes/inline-actions.html) |
+| Editorial offer, booking, or a collection where a person chooses an item | [Layout and composition](references/layout-and-composition.md) | [Editorial selection](assets/recipes/selection.html) |
+| Form, tabs, menus or a tool inside an existing app | [Material Web component guide](references/material-web.md) and [web integration](references/web-implementation.md) | [Official elements in a working form](assets/recipes/material-web.html) |
 
-For a new static page, run the [initializer](scripts/init-web.mjs) from the output directory, substituting the selected starter. Use `editorial` for the selection recipe.
+**Set the visual hierarchy before writing the page.** Name the subject that deserves focal space, the action someone will take, and the few facts that distinguish peer items. On a dashboard, put the screen title and appearance action in one row, then place related content in a rounded pane beneath it. Choose card or row anatomy from the first guide before laying items into a grid. Never add subtitles, eyebrows, promotional taglines, decorative badges, redundant labels or a second masthead.
+
+| Design decision | Open before implementing it |
+| --- | --- |
+| Which colors carry the focal subject, secondary controls and complementary active state? | [Generated color roles and paired inks](references/color-and-surfaces.md). Start with the expressive scheme. Test another when the product or supplied theme calls for it. Inspect the three accent families **on the actual screen** in both themes. |
+| Which text should someone read first, and which surfaces belong together? | [Type scale, shapes and springs](references/type-shape-and-motion.md). Use Google Sans Flex for prominent readings and titles, Roboto Flex for labels and real values. Grouped items can share edges; give a standalone subject its own silhouette. |
+| Is this a one-shot action, a retained choice, a filter, or a destination? | [Commands and choices](references/commands-and-choices.md), [working command groups](assets/recipes/commands.html) and the [component catalog](references/components.md). A persistent selection must agree with the model after subsequent edits. |
+| Does the interaction reveal a sheet or dialog, set a bounded value, or toggle a device? | Open the applicable [overlay](references/sheets-and-dialogs.md), [slider](references/sliders.md) or [switch](references/switches.md) guide and the [settings handlers](assets/recipes/settings.js). Preserve handle gaps, end stops, switch travel and scrim-only dismissal. |
+
+## Build with the installed assets
+
+From the output folder run the [initializer](scripts/init-web.mjs) with the selected starter (`settings`, `panel`, `inline-actions`, `commands`, `selection` or `material-web`). Use `editorial` for the selection recipe. Supply a meaningful source color through `--seed` when available. The [generator](scripts/generate-theme.mjs) produces both schemes.
 
 ```sh
 node "<skill-dir>/scripts/init-web.mjs" --profile app --starter <starter> --out-dir .
 ```
 
-Use `--material-web` when combining the official elements with an Expressive starter. Open the relevant selectors in the [component CSS](assets/m3e-components.css) and [shared UI behavior](assets/m3e-ui.js) before replacing markup. The initializer copies the [foundation](assets/m3e-tokens.css), generated theme, [local fonts](assets/fonts/type.css) and [Material Symbols Rounded](assets/icons/symbols.css). Keep those relative paths with the delivered site. For an existing app or embed, adapt those parts inside its own layout and state model.
+Read the chosen recipe’s HTML, adjacent JS and CSS together. Use the [component CSS](assets/m3e-components.css) and [shared UI behavior](assets/m3e-ui.js) for Expressive controls. Bind their values and labels to one model. Keep animated nodes mounted when their state changes. Preserve the [foundation tokens](assets/m3e-tokens.css), [fonts](assets/fonts/type.css) and [Material Symbols Rounded](assets/icons/symbols.css) in the delivered site. Use an empty `<span class="m3e-symbol" data-icon="settings"></span>` for a symbol. Omit decorative icons, pictograms and hand-drawn substitutes.
 
-## Compose from the subject
+Consult the [Material Web introduction](vendor/material-web/docs/intro.md) and open the specific upstream component page linked in the [Material Web guide](references/material-web.md) for the control you are adapting. The [element registry](vendor/material-web/source/all.js) leads to each implementation. For standard Material elements, the initializer’s `--material-web` flag installs and loads the [offline library](vendor/material-web/material-web.js).
 
-Keep the screen title and working appearance button on one row. On an app dashboard, set the body below that row into a generous rounded pane or grouped section panes. Use a surface canvas, a distinct surface-container-low or surface-container body, and a higher surface for ordinary nested controls. Give the shell 28–32px corners and enough inset to see its edge. Keep outer and inner curves concentric where they meet. On desktop, give content a useful reading width or lay related sections side by side.
+## Inspect and refine before delivery
 
-Choose a source from the product, artwork or existing brand. Use the [theme generator](scripts/generate-theme.mjs) or the initializer’s `--seed` and `--scheme` options. Compare expressive, vibrant and tonal-spot at actual component scale. Use generated pairs throughout both themes. **Assign color by purpose before styling individual cards.** For example:
-
-| Content | Fill and ink |
-| --- | --- |
-| Focal reading, featured item or main command | primary-container / on-primary-container, or primary / on-primary |
-| Supporting controls or retained selection | secondary-container / on-secondary-container, with secondary / on-secondary for stronger selection |
-| A distinct active state or complementary feature | tertiary-container / on-tertiary-container |
-| Ordinary rows, inactive controls and grouping | stepped surface-container roles / on-surface |
-
-Give primary, secondary and tertiary meaningful, visible areas on a rich screen. Place the biggest type on the subject itself. Use Google Sans Flex for the focal reading or title and Roboto Flex for precise labels and state. Start ordinary card titles at 16/24, compact tile labels at 14/20 medium and their states at 14/20 regular. Choose different radii for the pane, hero, grouped tiles and controls. Preserve the finite corner radii and springs in the recipes during press, selection and release.
-
-Use a connected group for a retained mode, standard buttons or tonal action tiles for presets that execute, and chips for filtering. If labels cannot fit comfortably, use a grid of actions or a list of choices. Give navigation only to real peer destinations. Keep the official slider handle, track gaps and endpoint, the moving switch thumb and the sheet’s pointer-down/bounds dismissal. Bind every action to the same model as its displayed state. Keep animated nodes mounted.
-
-Never add subtitles, eyebrows, promotional taglines, decorative badges, redundant labels or a second masthead. Show actual content and named actions. Use official bundled symbols for icons. Leave `<span class="m3e-symbol" data-icon="settings"></span>` empty. Omit ornamental button shapes, Unicode pictograms, asterisks and hand-drawn substitutes.
-
-## Inspect, refine and inspect again
-
-1. Open the runnable first draft. Wait for local fonts to load. Capture and **view** the actual pixels at the target phone width (390×844 by default) and desktop (e.g. 1440×900), in both light and dark. Inspect open sheets, dialogs and selected states in context. Keep first-draft captures outside the shipping assets.
-2. At normal size, identify the focal subject, where the page body starts, which colors carry meaning, and whether labels, readings and corners communicate different levels. Look for flat tint, loose rectangles, cramped controls, unnecessary words and icons that suggest nonexistent actions. Compare the weakest component to the matching Material or Material Web example.
-3. **Make at least one visible refinement** to the actual page based on that critique. Name the observed problem and the change. Recapture the same views and states, inspect the images side by side and repeat if the issue persists.
-4. Exercise each visible control. Drag sliders near both ends, reopen edits, switch themes, press and release a choice, and watch overlays enter and exit. A pointer starting inside a sheet must not dismiss it on release outside. Inspect an intermediate motion frame. The [motion sampler](scripts/check-motion.py) can measure actual shapes, colors and positions with the page’s selectors. Confirm the delivered artifact opens with its assets and report the verified path, before/after screenshots and the refinement that improved it.
+Follow the [visual review](references/visual-review.md) on the actual first draft. View phone and desktop in both themes, including open overlays. Make **at least one visible improvement** to the composition, typography, color or controls in response to what you saw. Recapture and inspect the same views. Exercise the main task, including manual edits after a preset, and report the before/after evidence.

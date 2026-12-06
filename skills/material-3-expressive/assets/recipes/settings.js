@@ -4,9 +4,11 @@ const enabled = document.querySelector("#enabled");
 const level = document.querySelector("#level");
 const valueLabel = document.querySelector("#level-value");
 const statusLabel = document.querySelector("#status");
-const presets = document.querySelectorAll('input[name="preset"]');
+const presets = document.querySelectorAll("button[data-level]");
 const currentIntensity = document.querySelector("#current-intensity");
-const preview = { enabled: false, level: level.valueAsNumber };
+const defaults = { enabled: false, level: level.valueAsNumber };
+const preview = { ...defaults };
+const reset = document.querySelector("#reset-preview");
 
 function render() {
   enabled.checked = preview.enabled;
@@ -16,17 +18,22 @@ function render() {
   level.closest(".m3e-slider").style.setProperty("--m3e-position", fraction * 100 + "%");
   valueLabel.value = preview.level + "%";
   currentIntensity.textContent = valueLabel.value;
-  for (const preset of presets) preset.checked = Number(preset.value) === preview.level;
+  reset.disabled = preview.enabled === defaults.enabled && preview.level === defaults.level;
   tile.dataset.active = String(preview.enabled);
   statusLabel.textContent = preview.enabled ? "On · " + valueLabel.value : "Off";
 }
 
 for (const preset of presets) {
-  preset.addEventListener("change", () => {
-    preview.level = Number(preset.value);
+  preset.addEventListener("click", () => {
+    preview.level = Number(preset.dataset.level);
     render();
   });
 }
+
+reset.addEventListener("click", () => {
+  Object.assign(preview, defaults);
+  render();
+});
 
 tile.addEventListener("click", () => sheet.showModal());
 sheet.querySelector(".m3e-sheet-grip").addEventListener("click", () => sheet.close());

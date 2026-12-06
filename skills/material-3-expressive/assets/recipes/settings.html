@@ -20,21 +20,27 @@
     <div class="m3e-pane preview-pane">
       <div class="m3e-role-surface preview-intensity">
         <span>Intensity</span>
-        <strong id="current-intensity">35%</strong>
+        <strong class="m3e-focal-value" id="current-intensity">35%</strong>
       </div>
-      <fieldset class="preview-presets">
-        <legend>Set intensity</legend>
-        <div class="m3e-connected-group">
-          <label class="m3e-choice"><input type="radio" name="preset" value="35" checked>Low</label>
-          <label class="m3e-choice"><input type="radio" name="preset" value="65">Medium</label>
-          <label class="m3e-choice"><input type="radio" name="preset" value="100">High</label>
+      <div class="preview-presets" role="group" aria-labelledby="preset-title">
+        <h2 id="preset-title">Set intensity</h2>
+        <div class="m3e-standard-group">
+          <button class="m3e-button" type="button" data-level="35">Low</button>
+          <button class="m3e-button" type="button" data-level="65">Medium</button>
+          <button class="m3e-button" type="button" data-level="100">High</button>
         </div>
-      </fieldset>
-      <button type="button" class="m3e-card" id="tile" data-variant="elevated" aria-haspopup="dialog" aria-controls="settings">
-        <span class="m3e-card-title">Preview</span>
-        <span id="status" class="m3e-card-supporting">Off</span>
-        <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
-      </button>
+      </div>
+      <div class="m3e-row-group">
+        <button type="button" class="m3e-card m3e-action-row" id="tile" data-variant="elevated" aria-haspopup="dialog" aria-controls="settings">
+          <span class="m3e-card-title">Preview</span>
+          <span id="status" class="m3e-card-supporting">Off</span>
+          <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="m3e-card m3e-action-row" id="reset-preview">
+          <span class="m3e-card-title">Restore defaults</span>
+          <span class="m3e-symbol" data-icon="restart_alt" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </main>
   <dialog class="m3e-sheet" id="settings" aria-labelledby="sheet-title">

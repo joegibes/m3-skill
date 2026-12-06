@@ -1,29 +1,18 @@
 # Type, shape and motion
 
-Use this guide to load Google's variable fonts and rounded symbols online-first, write clear UI copy, map Material's 30-style type scale, avoid Web capsule and `9999px` overshoot-flicker traps, apply all six interaction states cleanly, use the 35-shape library on media, and implement Google Web spring choreography.
+## Assign type to the content
 
-## Online-first typography, variable axes, and content writing
+The initializer ships [Google Sans Flex and Roboto Flex](../assets/fonts/type.css). The component stylesheet loads both. Use Google Sans Flex for a prominent subject or reading, Roboto Flex for compact labels and values. Use the [bundled rounded symbols](../assets/icons/symbols.css) for icons.
 
-The component stylesheet loads Latin variable subsets of Google Sans Flex and Roboto Flex locally. Use the brand role for the subject and the plain role for controls. It also includes the [offline Material Symbols Rounded masks](../assets/icons/symbols.css). Use the following optional Google Fonts setup for other scripts, axes or symbols required by the product. Keep system fallbacks for uncovered glyphs. [Typography overview](https://m3.material.io/styles/typography/overview) · [Icons overview](https://m3.material.io/styles/icons)
+| On the page | Starting role | Example |
+| --- | --- | --- |
+| The value someone came to see | Display small, medium or large, with a nearby unit | A departure time above the following services |
+| A section that identifies several items | Title medium or large | A collection name that applies to every row below |
+| A subject or setting | Title medium, 16px/24px, medium weight | The room, track or device name |
+| A distinct state or value | Body medium, 14px/20px, regular weight | A device’s actual charge or setpoint |
+| A compact action | Label large, 14px/20px, medium weight | Play, save, or apply a preset |
 
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:GRAD,opsz,wdth,wght@-200..150,8..144,25..151,100..1000&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=swap">
-```
-
-- **Variable-font axis rules and traps**:
-  - Google describes six design axes for the Google Sans Flex family, including grade. The published Google Fonts file lists ROND, opsz, slnt, wdth and wght. The request above exposes only its requested axes. Use ROND on display type when loaded; apply GRAD only with a font file and request that support it. [Family design](https://design.google/library/google-sans-flex-font) · [Distributed font metadata](https://github.com/google/fonts/blob/main/ofl/googlesansflex/METADATA.pb)
-  - **`Roboto Flex`** exposes `GRAD, opsz, wdth, wght, slnt` (supporting `GRAD -200..150` for subtle dark-mode optical grade tuning).
-  - **Google Fonts CSS2 strips omitted axes** from the delivered `.woff2` binary—always keep every axis you animate or set inside the `<link>` query.
-- **Voice, script sizing, and UI writing** ([Content design](https://m3.material.io/foundations/content-design/overview)):
-  - Drive clear hierarchy with emphasized display weights (`600–800`), tight display tracking (`-0.02em` to `-0.04em`), `font-variant-numeric: tabular-nums` on timers, prices, and metrics, a `40–60ch` prose measure, and script-friendly `line-height` tokens (`1.25–1.5`) so tall accents or non-Latin scripts never clip. Do **not** default M3E pages to Georgia or Times serif unless explicitly requested.
-  - Write concise, specific-verb button labels (*Reserve tasting flight*, *Save draft*) and echo the same verb in confirmations and snackbars; pair error borders with brief corrective inline text; write descriptive `alt` text for meaningful imagery and `aria-hidden="true"` on decorative SVGs.
-- **Single rounded icon family**: The bundled SVG paths give the same glyph at first render without a font download. For a larger vocabulary or variable fill, Use **Material Symbols Rounded** consistently across the interface, toggling `font-variation-settings: "FILL" 0` → `"FILL" 1` on active icons ([Material Symbols guide](https://developers.google.com/fonts/docs/material_symbols)). **Note on animating `FILL`**: CSS smoothly interpolates `font-variation-settings: "FILL"` **only when keeping the same icon glyph** (or cross-fading two stacked `<span>` icons); swapping `textContent` between two different ligature names snaps glyphs instantly even with a transition declared.
-
-Give the subject or principal reading one display or headline role. Set section names in title type, values in body type and controls in label type. Keep a unit close to its number and line up labels for comparison. Show shape hierarchy through a generous group perimeter, tighter interior corners and a distinct selected silhouette. Use these differences on useful content and controls. Omit subtitles and ornamental glyphs.
+Spend the largest size only once in each focal area. Keep timer and meter readings aligned with tabular numerals. Give text enough space when a value gains a digit or a label wraps. In a compact setting tile, name and state can both use 14px/20px: the name is medium, the state regular. Use the [card and row guide](cards-and-tiles.md) to decide which text earns space. Omit subtitles.
 
 ## The 30-style M3E type scale
 

@@ -1,20 +1,12 @@
 # Color and surfaces
 
-Use this guide to pick a palette source and scheme, generate paired light and dark tokens offline, pair foreground, fixed, add-on surface, and status color roles safely, step tonal surfaces in both modes, and prevent same-tier contrast collisions inside dialogs and elevated panels.
+Start with the project's Material roles. For a new theme, use a supplied brand seed, sample a meaningful color in its artwork, or choose a hue associated with the subject. A trail map might take its source from sandstone. Generate both themes from the same seed and scheme with the [offline generator](../scripts/generate-theme.mjs). [Material Web color guide](../vendor/material-web/docs/theming/color.md)
 
-## Palette priority order
+## Give color a visible job
 
-1. **Existing project Material theme**: If the codebase already defines Material color roles or theme tokens, reuse those named roles rather than overwriting them.
-2. **Supplied brand color (*seed*)**: A **seed** is a single six-digit sRGB hex color (for example `#165B3D`) from which Material Color Utilities derives coordinated primary, secondary, tertiary, neutral, and container palettes. Generate **both** light and dark themes from the exact same seed, scheme, and spec version using [generate-theme.mjs](../scripts/generate-theme.mjs) so hues remain consistent across theme switches. Preserve exact brand colors inside supplied artwork or logos when required.
-3. **New project without a seed**. Choose a seed from the subject even when the brief supplies no artwork. A trail map might take its cue from pine needles or sandstone. Pick one source and develop its related colors. The starter blue is a preview.
+Compose with the generated palettes at the size people will actually see. Give the canvas a quiet surface, distinguish the main content region with another tier, and assign accents to actions, selection or a meaningful focal subject. On a route planner, primary could mark the chosen trail, a secondary container could group route controls and a tertiary accent could identify elevation on the chart. Repeat these meanings throughout the screen. Use the matching on-role for every fill.
 
-## Generate a scheme for this project
-
-The [official Material Web color guide](../vendor/material-web/docs/theming/color.md) describes Material Theme Builder and Material Color Utilities as ways to generate role values. The bundled generator uses Google's utilities. A seed is an input. The generator computes the tones and paired ink for both themes. If the user supplies an existing role set, preserve it. When delegating a fresh build, pass the product brief and any actual brand or artwork the user supplied. Let the builder use the skill to generate the scheme; keep reference screenshots out of blind runs.
-
-1. Choose a source color from the supplied identity or meaningful artwork. If an application already uses the Material Color Utilities JS package, its `sourceColorFromImage(imageElement)` scores the colors from a loaded same-origin image; convert the ARGB result with `hexFromArgb` before passing it as `--seed`. With neither identity nor art, choose a color you can relate to the product and pass it explicitly as `--seed`.
-2. Generate candidate schemes from the same source. Use the scheme table below to compare intents. Keep schemes in separate temporary files. Inspect canvas, selected card, button, sheet and text beside one another at their actual areas, in light and dark. An accent on a 40px button can feel very different across a full viewport.
-3. Keep one chosen light/dark token set. Map the palette to the actual content. For a trail planner, primary could mark the chosen route, a secondary container could group route controls, and a tertiary container could highlight the elevation profile. Give each visible accent a distinct job and reuse it for that job. Keep the canvas quieter so the two regions read as a group and a focal point in both themes. Pair every colored container with its matching on-role. Keep artwork colors inside the artwork. When a screen feels too tinted, compare neutral surfaces and scheme variants before changing an individual hex. Check text contrast and whether selected and inactive controls remain distinguishable after focus moves.
+Inspect the whole dark screen with several items active. If a full-width accent reads as a luminous panel and its value recedes, move the accent onto the number, indicator or a smaller region. Give the surrounding panel a tonal surface and its on-surface ink. Keep secondary and tertiary accents where they distinguish useful content. If the screen feels washed out, compare generated schemes with the same seed. If two unrelated statuses look selected, fix their role assignments first.
 
 ## Choosing a scheme
 
@@ -24,7 +16,7 @@ Select the HCT color scheme that matches both the product's character and the se
 | --- | --- | --- |
 | **`tonal-spot`** *(balanced M3 default)* | Derives harmonious secondary and tertiary hues close to the seed's temperature with subtly tinted neutrals (`surface`, `surface-container-*`). | Use when quiet neutral surfaces and a restrained accent suit the content. Inspect the actual output for the chosen source. |
 | **`expressive`** *(generator CLI default)* | Deliberately rotates secondary/tertiary hues away from the seed **and** increases neutral `chromaMultiplier` (`1.45×–1.75×` under `@material/material-color-utilities@0.4.0` `2025`), heavily tinting `surface` and `surface-container-high`. | Playful consumer campaigns and bold creative apps—works strongly on blue, violet, and warm seeds. **Inspect light-mode `surface`, `primary-container`, and `surface-container-high` dialogs on green/teal/cyan seeds**: if surfaces turn overly bright mint/aqua, switch to `tonal-spot` or `fidelity`, or keep large light stages on `surface-container-low` / `secondary-container`. |
-| **`vibrant`** | Maximizes accent chroma across primary, secondary, and tertiary palettes while tinting neutral surfaces (`97/90/88` tones in light mode). | Bold product launches, media players, and high-energy dashboards needing saturated accents everywhere. |
+| **`vibrant`** | Maximizes accent chroma across primary, secondary, and tertiary palettes while tinting neutral surfaces (`97/90/88` tones in light mode). | Bold product launches, media players, and high-energy dashboards with saturated focal accents. |
 | **`fidelity`** | Keeps primary containers close to the exact brand hex (`primary-container` stays near the seed itself). Note: resolves under **`2021` spec rules**—verify button contrast in both light and dark modes. | Brand-strict identities where `#165B3D` itself should anchor a deep hero stage or primary container. |
 | **`content`** / **`neutral`** | Extracts media-faithful palettes (`content`) or near-achromatic neutrals (`neutral`). | Album-art/photo-driven UIs or quiet utilitarian tools. |
 
@@ -62,7 +54,7 @@ node "<skill-dir>/scripts/generate-theme.mjs" --seed "#165B3D" --root ".m3e" --o
 
 ## Pairing foreground, fixed, add-on surface, and status roles
 
-Material color roles work in strict foreground/background pairs ([Color roles](https://m3.material.io/styles/color/roles)). Never mix an `on-*` role with a mismatched container—especially under `medium`/`high` contrast or in dark mode. Spend `primary-container`, `secondary-container`, and `tertiary-container` purposefully on focal hero blocks, vibrant toolbars, and key accents rather than settling for monochrome tints:
+Material color roles work in strict foreground/background pairs ([Color roles](https://m3.material.io/styles/color/roles)). Never mix an `on-*` role with a mismatched container—especially under `medium`/`high` contrast or in dark mode. Choose the fill and its paired foreground by purpose and by the area they occupy.
 
 | Background token (`--md-sys-color-*` / `--md-custom-color-*`) | Foreground token (`text` & `icons`) | Typical use |
 | --- | --- | --- |
@@ -95,8 +87,7 @@ Material color roles work in strict foreground/background pairs ([Color roles](h
 | **Filled cards, filled text fields, off switch track** | `surface-container-highest` | **`surface-container-highest`** (brightest neutral container) |
 | **Recessed wells inside cards** | `surface-container-low` or `surface-container` | **`surface` / `surface-dim`** inside `surface-container-low`, or step upward to `surface-container-high` |
 
-- **Dark-mode elevation direction rule**: Elevated cards, panes, and dialogs **must step lighter** than the canvas behind them. **Never place darker `surface` panes inside a lighter `surface-container` outer shell**, which visually inverts depth into recessed holes.
-- **2025 `surface-container-lowest` (`#000000`) trap**: Under `2025` dark mode, `--md-sys-color-surface-container-lowest` drops to pure Tone 0 (`#000000`). **Never use `surface-container-lowest` for inner chart wells or recessed sub-panels inside dark cards**, as it creates harsh black cutouts.
+For raised regions in dark mode, choose a lighter container tier than the surrounding canvas. A recessed data well can sit lower, but inspect the actual generated color: a pure black inset in an otherwise tinted card can look like a hole. Keep one continuous surface when alignment already groups the data.
 
 ## Preventing same-tier collisions inside dialogs and panels
 

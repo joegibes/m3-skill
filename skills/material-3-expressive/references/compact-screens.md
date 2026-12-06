@@ -1,17 +1,13 @@
 # Compact screens, type and icons
 
-At phone width, build the first row around the object people came to use. Give a utility one screen title and put its theme action in the same row. A brand masthead earns its space on an editorial site or a multi-destination product with its own identity. The Material Web catalog uses a compact product bar because it connects many documentation pages. Its large article title introduces the subject once.
+Give the phone screen one title and place its appearance action on the same line. Start the task directly below, on a surface whose edges or tone distinguish it from the page. Keep related content together as columns collapse. Choose a card, rows or buttons according to what each group does. [Cards, rows and commands](cards-and-tiles.md)
 
-## Compose from content
+## Write the content in reading order
 
-- Lead with the subject, a meaningful image or value, and the next action. For an earbud companion, a device name, L/R/case battery readings, and a noise-mode selector can carry the entire screen. For a coffee tasting, the roaster, the flights and the reservation action carry it. A generic greeting or promise adds no operating information.
-- Group the content under the screen title onto surfaces with a visible change in tone. Keep a group label, its current value and its controls together when columns collapse.
-- On each card, use 16px/24px title-medium for the setting and 14px/20px body-medium for a distinct value. Set 16px padding and align text starts. Use actual numbers with tabular numerals. Spend headline or display type on the main value. These are starting roles for this layout.
-- Small buttons use label-large (14px/20px, weight 500). Center the line box and optional icon together. Try the longest label, including any selected check, at 360px. Use shorter accurate labels, drop redundant icons, or use a radio list if the row cannot fit. Avoid forced line breaks inside commands and tiny all-caps overlines.
-- Before adding a line of copy, identify what would be lost if it disappeared. Keep a consequence, value, distinction, necessary instruction or requested editorial content. Omit all subtitles, repeated headings, slogans, speculative timestamps, and “ready” captions. On a departures list the times already supply the information; omit “Scheduled time” beside the heading. Reserve chips for an actual chip interaction.
-- Use a bottom navigation bar only for three to five implemented peer destinations. Each switches content and retains a clearly visible selection. A single view and its settings overlay need no destination bar. Put secondary actions by the content they change. Keep a label and destination identity distinct from a command.
-- A trailing icon is an action when it has its own hit target. For one actionable row, put a plain chevron inside that row if the destination needs a cue. Keep informative icons uncontained and next to the value they identify. Omit decorative waves, stars, asterisks, and starbursts around labels. A shape that reads like an icon button must perform an independent action.
-- For selectable records with details, keep the selected item and its details near one another at phone width. Use one concise subject or route as a focal point. A scheduled event, a revised time and a reported delay should agree. If a status changes, update its icon, text, paired color and detail content from the same record.
+1. Identify the subject or value people came to see. Give that item the strongest type. Place its unit beside the number. Use aligned body text for readings people compare, and title or label type for the names they scan.
+2. Read the heading and first item aloud together. Under “Departures”, “08:42 · York” already identifies a departure. “Departure details”, “Scheduled departure” and “View journey information” add three lines before the reader learns anything new. Keep “Platform 3” if the traveler needs it. Retain requested editorial content and real consequences, errors and instructions.
+3. Use a single label for each action. An icon beside text should clarify the action or identify the object. Only give the icon its own button shape when it performs a separate action. Omit subtitles, decorative symbols and invented metadata.
+4. Inspect the longest label and largest expected value at phone width in the actual font. Small buttons use label-large at 14px/20px. Let command buttons wrap as whole controls. When a connected choice and its check cannot fit, use radio rows. Keep the chosen item's details close to it. Reserve bottom navigation for three to five working peer destinations.
 
 ## Use the provided Material Symbols Rounded
 
