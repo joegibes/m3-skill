@@ -36,6 +36,11 @@ function printStarterReferences(starter) {
     const example = markdown.match(/^`{3}html\n([\s\S]*?)\n`{3}/m)?.[1];
     if (example && example.length <= 480) console.error(example);
     console.error(`  Implementation: ${fileURLToPath(source)}`);
+    // Show the installed component's actual input semantics when the starter
+    // binds a slider, switch, field or checkbox. Preserve stdout for HTML.
+    const implementation = fs.readFileSync(source, "utf8").replaceAll("\r\n", "\n");
+    const inputHandler = implementation.match(/^    handleInput\(event\) \{\n[\s\S]*?^    \}/m);
+    if (inputHandler) console.error(inputHandler[0]);
   }
 }
 

@@ -5,6 +5,7 @@
 """Capture matching phone and desktop views of a static Material app in both themes."""
 import argparse
 import base64
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -12,6 +13,11 @@ from playwright.sync_api import sync_playwright
 
 DEVICES = (("phone", 390, 844), ("desktop", 1440, 900))
 THEMES = ("light", "dark")
+
+
+def print_screen_text(label, element):
+    text = " | ".join(line.strip() for line in element.inner_text().splitlines() if line.strip())
+    print(f"{label}: {text[:1200]}{'…' if len(text) > 1200 else ''}")
 
 
 def contact_sheet(browser, device, states, output, before):
@@ -53,11 +59,15 @@ def capture(browser, args, device, viewport, theme):
         stem = f"{device}-{theme}"
         page.mouse.move(0, 0)
         page.screenshot(path=args.out / f"{stem}.png", animations="disabled")
+        if device == "phone" and theme == "light":
+            print_screen_text("Phone screen text", page.locator("body"))
         if args.open:
             page.locator(args.open).click()
             page.locator(args.overlay).wait_for(state="visible")
             page.mouse.move(0, 0)
             page.screenshot(path=args.out / f"{stem}-open.png", animations="disabled")
+            if device == "phone" and theme == "light":
+                print_screen_text("Open overlay text", page.locator(args.overlay))
     finally:
         context.close()
 
@@ -99,4 +109,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     main()
