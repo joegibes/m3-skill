@@ -16,6 +16,7 @@ Start from a working screen. Give the main subject a distinct silhouette and typ
 | One setting with a detail sheet, or one live reading | [settings](assets/recipes/settings.html) or [panel](assets/recipes/panel.html) | [Sheets and dialogs](references/sheets-and-dialogs.md) |
 | A control panel or notifications | [inline-actions](assets/recipes/inline-actions.html) | [System controls](references/system-controls.md) |
 | A collection with actions, filters or sort order | [commands](assets/recipes/commands.html) | [Commands and choices](references/commands-and-choices.md) |
+| A schedule, countdown or live board | [commands](assets/recipes/commands.html) for a list, [panel](assets/recipes/panel.html) for one reading | [Time and changing records](references/web-implementation.md#time-and-changing-records) |
 | An editorial selection, offer or booking | [selection](assets/recipes/selection.html) | [Layout and composition](references/layout-and-composition.md) |
 | Forms, menus or tabs in an app | [material-web](assets/recipes/material-web.html) | [Material Web components](references/material-web.md) · [Web integration](references/web-implementation.md) |
 
@@ -26,6 +27,8 @@ node "<skill-dir>/scripts/init-web.mjs" --profile app --starter <starter> --sche
 ```
 
 Open the installed `index.html`, `styles.css` and `app.js` together. Adapt a dashboard from the inside out. Replace the records and actions in the model, bind the editor, then adjust the groups and their layout. The title row contains the screen name and appearance action. Keep the pane's rounded corners, tonal fill and inset padding visible beneath it. Arrange the groups side by side when their content fits. In an existing app, bring the relevant structures into its framework.
+
+Keep a starter element when it answers a question about the new product. A meter needs a quantity with meaningful endpoints. A focal card that repeats the first row earns its space only if it adds a decision or useful detail. For a list people scan, make the first few records visible together.
 
 ## 2. Bind the controls and write the actual screen text
 
