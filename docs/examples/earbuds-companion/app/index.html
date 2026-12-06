@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Buds Pro</title>
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="companion">
+    <header class="m3e-title-row">
+      <h1>Studio Buds Pro</h1>
+      <button class="m3e-icon-button" type="button" id="appearance" aria-label="Switch to dark theme">
+        <span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="m3e-pane companion-pane">
+      <div class="companion-primary">
+        <section class="battery-card m3e-role-surface" aria-labelledby="battery-heading">
+          <div class="battery-header">
+            <h2 id="battery-heading">Battery</h2>
+            <span class="connection-state" id="connection-state">Connected · LDAC</span>
+          </div>
+          <div class="battery-grid">
+            <div class="battery-unit">
+              <div class="battery-unit-label">
+                <span class="m3e-symbol" data-icon="earbuds" aria-hidden="true"></span>
+                <span>Left</span>
+              </div>
+              <p class="m3e-focal-value battery-value" id="battery-left-value">84%</p>
+              <meter id="battery-left" min="0" max="100" low="20" value="84" aria-label="Left earbud battery 84 percent"></meter>
+            </div>
+            <div class="battery-unit">
+              <div class="battery-unit-label">
+                <span class="m3e-symbol" data-icon="earbuds" aria-hidden="true"></span>
+                <span>Right</span>
+              </div>
+              <p class="m3e-focal-value battery-value" id="battery-right-value">80%</p>
+              <meter id="battery-right" min="0" max="100" low="20" value="80" aria-label="Right earbud battery 80 percent"></meter>
+            </div>
+            <div class="battery-unit">
+              <div class="battery-unit-label">
+                <span class="m3e-symbol" data-icon="battery_charging_full" aria-hidden="true"></span>
+                <span>Case</span>
+              </div>
+              <p class="m3e-focal-value battery-value" id="battery-case-value">62%</p>
+              <meter id="battery-case" min="0" max="100" low="20" value="62" aria-label="Charging case battery 62 percent"></meter>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="anc-heading">
+          <div class="section-header">
+            <h2 id="anc-heading">Noise control</h2>
+            <span class="section-state" id="anc-state">Noise canceling</span>
+          </div>
+          <div id="anc-modes" class="m3e-connected-group" role="radiogroup" aria-labelledby="anc-heading">
+            <label class="m3e-choice">
+              <input type="radio" name="anc-mode" value="off">
+              <span>Off</span>
+            </label>
+            <label class="m3e-choice">
+              <input type="radio" name="anc-mode" value="transparency">
+              <span>Transparency</span>
+            </label>
+            <label class="m3e-choice">
+              <input type="radio" name="anc-mode" value="anc" checked>
+              <span>ANC</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <div class="companion-secondary">
+        <section aria-labelledby="sound-heading">
+          <h2 id="sound-heading">Sound &amp; controls</h2>
+          <div class="m3e-row-group">
+            <button type="button" id="sound-card" class="m3e-card m3e-action-row sound-card" aria-haspopup="dialog" aria-controls="sound-sheet">
+              <span class="control-icon" data-role="active" aria-hidden="true">
+                <span class="m3e-symbol" data-icon="equalizer"></span>
+              </span>
+              <span class="m3e-card-title">Equalizer</span>
+              <span class="m3e-card-supporting" id="sound-summary">Balanced · Spatial on</span>
+              <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+            </button>
+
+            <label class="m3e-card m3e-action-row control-toggle" for="main-spatial">
+              <span class="control-icon" id="spatial-icon" aria-hidden="true">
+                <span class="m3e-symbol" data-icon="spatial_audio_off"></span>
+              </span>
+              <span class="m3e-card-title">Spatial audio</span>
+              <span class="m3e-switch">
+                <input type="checkbox" id="main-spatial" role="switch" checked>
+                <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+              </span>
+            </label>
+
+            <label class="m3e-card m3e-action-row control-toggle" for="ear-detect">
+              <span class="control-icon" id="ear-detect-icon" aria-hidden="true">
+                <span class="m3e-symbol" data-icon="sensors"></span>
+              </span>
+              <span class="m3e-card-title">In-ear detection</span>
+              <span class="m3e-switch">
+                <input type="checkbox" id="ear-detect" role="switch" checked>
+                <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+              </span>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="sound-sheet" class="m3e-sheet" data-scrim-dismiss aria-labelledby="sound-sheet-title">
+      <form method="dialog">
+        <button type="submit" class="m3e-sheet-grip" aria-label="Close sound controls"></button>
+      </form>
+      <h2 id="sound-sheet-title">Sound &amp; EQ</h2>
+
+      <div class="sheet-section">
+        <span class="sheet-label" id="eq-preset-label">EQ preset</span>
+        <div id="eq-presets" class="m3e-connected-group eq-presets" role="radiogroup" aria-labelledby="eq-preset-label">
+          <label class="m3e-choice">
+            <input type="radio" name="eq-preset" value="balanced" checked>
+            <span>Balanced</span>
+          </label>
+          <label class="m3e-choice">
+            <input type="radio" name="eq-preset" value="bass">
+            <span>Bass</span>
+          </label>
+          <label class="m3e-choice">
+            <input type="radio" name="eq-preset" value="vocal">
+            <span>Vocal</span>
+          </label>
+          <label class="m3e-choice">
+            <input type="radio" name="eq-preset" value="custom">
+            <span>Custom</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sheet-slider-group">
+        <div class="sheet-row">
+          <label for="bass-slider">Bass</label>
+          <output id="bass-value" for="bass-slider">0 dB</output>
+        </div>
+        <input type="range" id="bass-slider" min="-6" max="6" step="1" value="0" data-size="s">
+      </div>
+
+      <div class="sheet-slider-group">
+        <div class="sheet-row">
+          <label for="treble-slider">Treble</label>
+          <output id="treble-value" for="treble-slider">0 dB</output>
+        </div>
+        <input type="range" id="treble-slider" min="-6" max="6" step="1" value="0" data-size="s">
+      </div>
+
+      <div class="sheet-slider-group">
+        <div class="sheet-row">
+          <label for="transparency-slider">Transparency level</label>
+          <output id="transparency-value" for="transparency-slider">70%</output>
+        </div>
+        <input type="range" id="transparency-slider" min="0" max="100" step="5" value="70" data-size="s">
+      </div>
+
+      <label class="sheet-row sheet-switch-row" for="sheet-spatial">
+        <span>Spatial audio</span>
+        <span class="m3e-switch">
+          <input type="checkbox" id="sheet-spatial" role="switch" checked>
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+    </dialog>
+  </main>
+</body>
+</html>

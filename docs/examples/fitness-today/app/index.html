@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today</title>
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="tracker">
+    <header class="m3e-title-row">
+      <h1>Today</h1>
+      <button class="m3e-icon-button" type="button" id="appearance" aria-label="Switch to dark theme">
+        <span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span>
+      </button>
+    </header>
+    <div class="m3e-pane tracker-pane">
+      <div class="tracker-primary">
+        <button type="button" id="steps-goal-card" class="m3e-card m3e-role-surface steps-card" aria-haspopup="dialog" aria-controls="goal-sheet">
+          <span class="steps-card-header">
+            <span class="m3e-card-title">Daily steps</span>
+            <span class="m3e-symbol" data-icon="tune" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-focal-value"><span id="steps-count">6,840</span> <small id="steps-target-label">/ 8,000</small></span>
+          <meter id="steps-meter" aria-label="Daily steps toward target" min="0" max="8000" value="6840"></meter>
+          <span id="steps-status" class="steps-status"></span>
+        </button>
+        <section aria-labelledby="preset-heading">
+          <h2 id="preset-heading">Goal preset</h2>
+          <div id="goal-presets" class="m3e-connected-group" role="group" aria-labelledby="preset-heading"></div>
+        </section>
+      </div>
+      <section aria-labelledby="metrics-heading">
+        <h2 id="metrics-heading">Activity &amp; vitals</h2>
+        <div id="metrics-list" class="m3e-row-group">
+          <button type="button" id="active-minutes-row" class="m3e-card m3e-action-row metric-row" data-active-role="secondary" aria-haspopup="dialog" aria-controls="goal-sheet">
+            <span class="metric-icon" aria-hidden="true"><span class="m3e-symbol" data-icon="bolt"></span></span>
+            <span class="m3e-card-title">Active minutes</span>
+            <span id="active-minutes-value" class="m3e-card-supporting"></span>
+            <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+          </button>
+          <div id="sleep-row" class="m3e-card m3e-action-row metric-row">
+            <span class="metric-icon" aria-hidden="true"><span class="m3e-symbol" data-icon="bedtime"></span></span>
+            <span class="m3e-card-title">Sleep</span>
+            <span id="sleep-value" class="m3e-card-supporting">7h 24m</span>
+          </div>
+          <div id="heart-rate-row" class="m3e-card m3e-action-row metric-row">
+            <span class="metric-icon" aria-hidden="true"><span class="m3e-symbol" data-icon="favorite"></span></span>
+            <span class="m3e-card-title">Heart rate</span>
+            <span id="heart-rate-value" class="m3e-card-supporting">64 bpm resting</span>
+          </div>
+          <button type="button" id="activity-focus-row" class="m3e-card m3e-action-row metric-row" data-active-role="tertiary" aria-haspopup="dialog" aria-controls="goal-sheet">
+            <span class="metric-icon" aria-hidden="true"><span id="focus-row-icon" class="m3e-symbol" data-icon="directions_walk"></span></span>
+            <span class="m3e-card-title">Focus</span>
+            <span id="focus-value" class="m3e-card-supporting"></span>
+            <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <dialog id="goal-sheet" class="m3e-sheet" data-scrim-dismiss aria-labelledby="goal-sheet-title">
+      <form method="dialog"><button type="submit" class="m3e-sheet-grip" aria-label="Close goal controls"></button></form>
+      <h2 id="goal-sheet-title">Daily goals</h2>
+      <div class="sheet-row">
+        <label for="step-target">Daily step target</label>
+        <output id="step-target-value" for="step-target"></output>
+      </div>
+      <input type="range" id="step-target" min="3000" max="15000" step="500" data-size="s">
+      <div class="sheet-row">
+        <label for="active-target">Active minutes goal</label>
+        <output id="active-target-value" for="active-target"></output>
+      </div>
+      <input type="range" id="active-target" min="15" max="90" step="5" data-size="s">
+      <div class="sheet-section">
+        <span class="sheet-label" id="focus-group-label">Activity focus</span>
+        <div id="focus-choices" class="m3e-connected-group" role="radiogroup" aria-labelledby="focus-group-label"></div>
+      </div>
+      <label class="sheet-row">Move reminders
+        <span class="m3e-switch"><input type="checkbox" id="reminder-switch" role="switch"><span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span></span>
+      </label>
+    </dialog>
+  </main>
+</body>
+</html>
