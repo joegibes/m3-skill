@@ -56,7 +56,7 @@ Pairs a leading command button with a trailing menu trigger separated by a `2px`
 Groups `2–5` related action or toggle buttons with gaps protecting `48px` targets: **`18px`** (XS), **`12px`** (S), and **`8px`** (M–XL) ([Guidelines](https://m3.material.io/components/button-groups/guidelines) · [Specs](https://m3.material.io/components/button-groups/specs)). Avoid `text` buttons or `standard` icon buttons here.
 
 - **Required `+15%` neighbor-push animation**: Pressing a button (via pointer or keyboard) expands its width **`+15%`** while immediate neighbors absorb the delta (`-7.5%` each when centered between two neighbors, or `-15%` from the single adjacent neighbor, floored at `>= 40px` / min label width) using `--md-sys-motion-spatial-fast`, then springs back on release. When toggled, individual buttons morph Round ↔ Square (`20px ↔ 12px` on S, `8px` pressed—finite radii only!). Disable width expansion under `prefers-reduced-motion: reduce`.
-- **Great for compact form/modal pickers**: Standard button groups shine on time slots, guest counts, and related toggles where playful neighbor physics elevate interaction without duplicating card grids.
+- Use ordinary command buttons for presets that apply values once. Use a connected group or radio list for a time slot or other value that stays selected. [Commands and choices](commands-and-choices.md)
 
 ## Connected button groups
 
@@ -75,7 +75,7 @@ For track/handle size pairs, gaps, endpoint contrast, roles and the working nati
 
 Provides query navigation and filtering via a `56px` capsule **Search bar** expanding into a docked or full-screen **Search view** ([Guidelines](https://m3.material.io/components/search/guidelines) · [Specs](https://m3.material.io/components/search/specs)):
 
-- **Surface & size rule**: Responsive `360–720px` width, `56px` height, `28px` finite capsule corners (`calc(var(--_h) / 2)`), `surface-container-high` fill with leading search icon and `on-surface-variant` placeholder. **Accessibility placement warning**: never place a `surface-container-high` search bar directly on `surface-container`—keep `surface` or `surface-container-lowest` behind it for clear separation.
+- **Surface & size rule**: Responsive `360–720px` width, `56px` height, `28px` finite capsule corners (`calc(var(--_h) / 2)`), `surface-container-high` fill with leading search icon and `on-surface-variant` placeholder. For tonal separation, avoid placing a `surface-container-high` search bar directly on `surface-container`. Keep `surface` or `surface-container-lowest` behind it for clear separation.
 
 ## App bars
 

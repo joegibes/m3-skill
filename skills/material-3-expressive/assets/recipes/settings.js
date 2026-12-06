@@ -4,6 +4,8 @@ const enabled = document.querySelector("#enabled");
 const level = document.querySelector("#level");
 const valueLabel = document.querySelector("#level-value");
 const statusLabel = document.querySelector("#status");
+const presets = document.querySelectorAll('input[name="preset"]');
+const currentIntensity = document.querySelector("#current-intensity");
 const preview = { enabled: false, level: level.valueAsNumber };
 
 function render() {
@@ -13,8 +15,17 @@ function render() {
   const fraction = (level.valueAsNumber - Number(level.min)) / (Number(level.max) - Number(level.min));
   level.closest(".m3e-slider").style.setProperty("--m3e-position", fraction * 100 + "%");
   valueLabel.value = preview.level + "%";
+  currentIntensity.textContent = valueLabel.value;
+  for (const preset of presets) preset.checked = Number(preset.value) === preview.level;
   tile.dataset.active = String(preview.enabled);
   statusLabel.textContent = preview.enabled ? "On · " + valueLabel.value : "Off";
+}
+
+for (const preset of presets) {
+  preset.addEventListener("change", () => {
+    preview.level = Number(preset.value);
+    render();
+  });
 }
 
 tile.addEventListener("click", () => sheet.showModal());

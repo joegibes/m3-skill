@@ -1,0 +1,8 @@
+.updates-pane #alerts { display: flex; justify-content: space-between; align-items: center; margin-block-end: 16px; }
+.updates-pane #alerts[aria-pressed="true"] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.message { padding: 20px; border-radius: 8px 20px 20px 20px; }
+.message h2 { margin: 0; font: 550 1.5rem/1.2 var(--md-ref-typeface-brand); }
+.message p { margin: 8px 0; }
+.message .m3e-notification-actions .m3e-button { color: inherit; }
+.message form:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.message input { max-inline-size: 100%; box-sizing: border-box; }

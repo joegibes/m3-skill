@@ -27,6 +27,8 @@ Supply the visible label on a field. Set `name` and read `new FormData(form)` af
 
 At phone width the docs give navigation, product identity and real utilities one row. The article heading carries its own hierarchy inside the surface below. In the component pages, examples pair a named control with its actual interaction. Borrow that economy. In a one-screen tool, put the actual screen title and theme control in one row. Use a prominent data value or subject image for expression. In a multi-destination app, give each destination distinct content and keep selection visible when focus moves.
 
+During visual refinement, open the relevant offline guide below and inspect its component illustration beside the rendered control. Compare its silhouette, label size, internal spacing, icon alignment and separation from its surface. Keep Expressive changes tied to the corresponding Expressive recipe, including its pressed and selected states.
+
 Reference values hold concrete fonts and sizes. System roles describe purpose (for example primary/on-primary). A component token can override a particular part of one component. Start with a generated scheme on the page or host, then apply a component token only where an actual product requirement calls for it. Shape directs emphasis; keep small control labels at their typescale size even when the adjacent headline is large. A symbol inside a button identifies an action. A glyph in a status row inherits the text color and needs no button-shaped background.
 
 ## Official guides and examples, available offline

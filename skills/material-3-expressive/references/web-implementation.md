@@ -1,6 +1,6 @@
 # Web implementation and verification
 
-Use this guide to integrate Material 3 Expressive tokens cleanly across Web frameworks, enforce native semantics and WAI-ARIA keyboard contracts, and audit both visual craft and live interactivity before finishing.
+Use this guide to integrate the tokens, preserve working controls and refine the rendered screen.
 
 ## Multi-stack integration
 
@@ -26,32 +26,15 @@ Start with native HTML elements (`<button type="button">` for commands, `<a href
   - Give the leading command button and trailing menu trigger separate accessible names (for example `"Send"` and `"More send options"`), with `aria-haspopup="menu"` and `aria-expanded="false"|"true"` on the trigger ([WAI Menu Button APG](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)).
   - Put `role="menu"` on the popup menu and `role="menuitem"` on each enabled option: `Enter`, `Space`, or `ArrowDown` on the trigger opens the menu and moves focus to the first enabled item; `ArrowUp` opens to the last item; `ArrowDown`/`ArrowUp`/`Home`/`End` navigate items; `Escape` or activating an item closes the menu and **restores keyboard focus directly to the trigger**; `Tab` closes the menu without trapping focus.
 - **Connected button groups**:
-  - Mutually exclusive single-select groups use `role="radiogroup"`, `aria-checked="true"|"false"` on each button, and roving `tabindex="0"|"-1"`, where `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End` move focus and selection together.
+  - Use a labeled group of same-name native radios for an exclusive choice. Their checked state and arrow-key behavior already track the value.
   - Multi-select toggle groups use `aria-pressed="true"|"false"` on each button, where arrow keys move focus across options until `Space` or `Enter` toggles the focused button ([Material button-group accessibility](https://m3.material.io/components/button-groups/accessibility)).
 
-## Touch targets, focus visibility, contrast, zoom, motion, and RTL
+## Control layout
 
-- **Touch targets (`48×48px` Material default versus WCAG `24×24px` floor)**: Aim for at least **`48×48` CSS pixels** on interactive controls (`::after` centered hit boxes on XS and S buttons, icon buttons, split-button segments, and chips, plus `48px` switch wrappers), matching Material's `48dp` target guidance ([Material designing foundations](https://m3.material.io/foundations/designing)). WCAG 2.2 AA (`2.5.8 Target Size (Minimum)`) sets a `24×24` CSS pixel minimum with spacing and inline exceptions—never drop below that floor, and keep `>= 18px` (XS) or `>= 12px` (S) gaps in standard button groups so adjacent `48px` targets never overlap ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Target Size Minimum understanding](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
-- **Focus visibility and clipping**:
-  - Draw `:focus-visible` (`--md-sys-focus-thickness: 3px` solid `--md-sys-focus-color`, `2px` outer offset or `-3px` inset on full-bleed list and menu rows) on the outer interactive element.
-  - Never put `overflow: hidden` on outer interactive controls, and add `scroll-margin-top` and `scroll-margin-bottom` on sections when sticky headers or bottom bars are present so focused items never scroll behind bars.
-- **Measured contrast and `200%` text zoom**:
-  - Measure rendered pixel colors against actual backgrounds in **both** light and dark modes (`>= 4.5:1` for normal body and label text; `>= 3.0:1` for large text `>= 24px` or `>= 18.67px` bold and non-text UI boundaries, icons, focus rings, and state indicators; [Color contrast](https://m3.material.io/foundations/designing/color-contrast)).
-  - Test `200%` text enlargement and long labels: use `min-height` rather than fixed `height` on text buttons, `overflow-wrap: anywhere`, and `overflow-x: auto` wrappers around wide data tables so the page itself has zero horizontal overflow.
-- **Reduced motion and right-to-left (`dir="rtl"`)**:
-  - Under `prefers-reduced-motion: reduce`, freeze ambient loading rotations and disable standard button-group neighbor width expansion while ensuring final shapes, selected fills, expanded menus, and numeric status labels update immediately.
-  - Author spacing and offsets with CSS logical properties (`padding-inline`, `margin-inline`, `inset-inline-start` / `inset-inline-end`), verify directional icons (back/forward arrows, chevrons) and linear progress direction mirror cleanly in RTL, and keep media transport controls (`play`/`pause`/scrubbers) and clock icons left-to-right ([Bidirectionality & RTL](https://m3.material.io/foundations/layout/bidirectionality-rtl)).
+Give compact controls room for a 48px touch target. Keep focus rings outside clipped state layers. Let labels take their natural height and change the row layout when the longest selected label and icon no longer fit. Use logical spacing properties and retain reduced-motion behavior from the component recipes.
 
-## Pre-delivery visual and functional verification checklist
+## Refine the rendered screen
 
-Inspect both visual craft and live behavior before finishing, fixing every discrepancy and re-inspecting:
-
-- [ ] **Rendered typography and icons**: Confirm `Google Sans Flex`, `Roboto Flex`, and `Material Symbols Rounded` loaded cleanly (no default Georgia or Times serif fallback, single rounded icon family, `"FILL" 0 → 1` active states, `font-variant-numeric: tabular-nums` on timers and metrics).
-- [ ] **Light and dark tonal surface stepping**: Confirm dark-mode cards, panes, and dialogs step **lighter** than the `surface` outer shell (never darker `surface` panes inside a lighter `surface-container` shell, and never `#000000` `surface-container-lowest` inner chart wells), and verify `>= 4.5:1` / `>= 3.0:1` rendered contrast in both themes.
-- [ ] **Zero UI slop**: Confirm zero eyebrow kickers, zero stacked non-interactive metadata pills, zero agent narration or meta helper placeholders, zero `50/50` split-hero template reflex, zero nested card-in-card cages, and zero double-framed artwork or posters.
-- [ ] **Controls, proportions, and zero redundancy**: Confirm at most one primary call-to-action button per focal section, **one unambiguous control per user decision** (no redundant button strips above selectable cards; no conflicting toggle buttons fighting clickable card surfaces), quiet low-emphasis header theme toggles (never bright white fills in dark mode), intrinsic standalone buttons and connected groups spanning their capped row, and `16px` horizontal padding on default S buttons.
-- [ ] **Live interactive spring motion & zero corner flicker**: Actively press, click, and toggle buttons, standard button groups, connected button groups, switches, and cards in the live browser to confirm **finite `calc(var(--_h) / 2)` radii** (never animating to/from `9999px`) with zero `0px` square-corner flashes, smooth animated checkmark reveals (no `display: none` snaps), and `+15%` neighbor-width push on standard button groups.
-- [ ] **Overlays, dialogs, and autofill inputs**: Open every `<dialog>`, menu, sheet, and snackbar to verify smooth `@starting-style` + `allow-discrete` enter/exit transitions, **unmistakable tonal contrast on unselected buttons inside `surface-container-high` dialogs** (never same-tier `surface-container-high` on `surface-container-high`), and clean `:-webkit-autofill` styling on filled inputs.
-- [ ] **Viewports, embedded slots, and list–detail**: Open full pages at `360px` and `1280px` CSS width (and embedded widgets inside `280px` and `400px` host containers) with zero unwanted horizontal page overflow; verify `360px` hero artwork framing keeps the subject recognizable; run the `360px ↔ 1280px` single-click Back test on list–detail layouts.
-- [ ] **Pointer, keyboard, and reduced motion**: Tap near edges of `32px`/`40px` controls to verify `48×48px` targets; verify confirmation copy reuses the action verb; tab away from toggles and radios to confirm persistent state; keyboard-test split buttons (`Escape` restores trigger focus, chevron indicates expanded state); verify `prefers-reduced-motion: reduce` disables width-pushes/rotations cleanly and untouched host buttons beside widgets.
-- [ ] **Fallback when no browser is available**: Run all available static, build, CSS/link, and unit checks in the project and explicitly state which rendered visual, overlay, animation, resize, and interactive browser checks remain unverified.
+1. Capture the actual interface at 390×844 and at desktop width (for example 1440×900), in light and dark. Open the principal overlay or selected detail and capture that state too. For a widget, also inspect its narrowest supported host slot.
+2. Look at the captures side by side. Identify the subject, the main value or action, and the related content that sits together on a surface below the title. Compare the controls with the [Material Web catalog](material-web.md) for label alignment, proportions, shape and spacing. Inspect the longest choice in its selected state, where the checkmark takes space. Remove subtitles and decorative marks.
+3. Make at least one concrete visual improvement based on what the captures show. For example, strengthen the tonal difference between a sheet and its control group, or reflow a clipped preset row. Capture the same sizes, themes and interaction states again. Compare the result with the first captures and continue if the issue remains.

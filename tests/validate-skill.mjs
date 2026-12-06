@@ -625,7 +625,7 @@ record("5. Standalone install & scripts/generate-theme.mjs", () => {
       }
     }
     const setup = path.join(installedSkillDir, "scripts", "init-web.mjs");
-    for (const [profile, scheme] of [["app", "tonal-spot"], ["editorial", "expressive"]]) {
+    for (const profile of ["app", "editorial"]) {
       const dest = profile + " styles";
       const args = ["--profile", profile, "--out-dir", dest, "--seed", "#00736B"];
       const run = runGenerator(setup, args, projectTmp);
@@ -637,7 +637,7 @@ record("5. Standalone install & scripts/generate-theme.mjs", () => {
         assert(fs.readFileSync(path.join(projectTmp, dest, name)).equals(fs.readFileSync(path.join(installedSkillDir, "assets", name))), "Incorrect copied asset");
       }
       const theme = fs.readFileSync(path.join(projectTmp, dest, "theme.css"), "utf8");
-      const expected = runGenerator(installedGenerator, ["--seed", "#00736B", "--scheme", scheme], projectTmp);
+      const expected = runGenerator(installedGenerator, ["--seed", "#00736B", "--scheme", "expressive"], projectTmp);
       assert(expected.status === 0 && expected.stdout === theme, "Incorrect profile theme for " + profile);
       assert(runGenerator(setup, args, projectTmp).status === 0, "Identical setup retry failed");
       const conflict = runGenerator(setup, [...args.slice(0, -1), "#ffffff"], projectTmp);

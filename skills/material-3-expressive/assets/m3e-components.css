@@ -364,7 +364,10 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
   color: var(--md-sys-color-on-secondary);
 }
 .m3e-choice::before {
-  content: "✓";
+  content: "check" / "";
+  font: normal 400 16px/1 "M3E Symbols Rounded";
+  font-feature-settings: "liga";
+  letter-spacing: normal;
   overflow: hidden;
   width: 0;
   margin-inline-end: -8px;
@@ -407,3 +410,25 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
 }
 .m3e-title-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .m3e-title-row h1 { margin-block: 12px; font: 500 1.75rem/2.25rem var(--md-ref-typeface-brand); }
+
+/* Related controls share a surface beneath the page title. */
+.m3e-pane {
+  display: grid;
+  gap: 20px;
+  padding: clamp(12px, 3vw, 24px);
+  border-radius: 28px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+.m3e-role-surface {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.m3e-role-surface[data-role="secondary"] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.m3e-role-surface[data-role="tertiary"] {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}

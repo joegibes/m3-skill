@@ -10,7 +10,7 @@ Copies the foundation and component CSS, generates theme.css offline, and prints
 links relative to the current directory (run beside the target HTML). Existing identical
 files can be reused. --starter writes a working index.html, app.js and styles.css beside
 the three stylesheets inside --out-dir. Choose an empty directory for a new page.
-Defaults: app uses tonal-spot; editorial uses expressive. Node 20+.`;
+Both profiles use expressive by default. Node 20+.`;
 
 function main() {
   const { values } = parseArgs({ options: {
@@ -28,7 +28,7 @@ function main() {
   const outDir = path.resolve(values["out-dir"]);
   const relativeDir = path.relative(process.cwd(), outDir);
   if (path.isAbsolute(relativeDir)) throw new Error("Run from the target HTML directory on the same volume as --out-dir.");
-  const scheme = values.scheme ?? (values.profile === "app" ? "tonal-spot" : "expressive");
+  const scheme = values.scheme ?? "expressive";
   const generator = fileURLToPath(new URL("./generate-theme.mjs", import.meta.url));
   const run = spawnSync(process.execPath, [generator, "--scheme", scheme, "--seed", values.seed], { windowsHide: true });
   if (run.error) throw run.error;
@@ -60,8 +60,10 @@ function main() {
       .replace('href="recipe.css"', 'href="./styles.css"')
       .replace('src="../m3e-ui.js"', 'src="./m3e-ui.js"')
       .replace(`  <link rel="stylesheet" href="${values.starter}.css">\n`, "")
+      .replace(`src="${values.starter}.js"`, 'src="./app.js"')
       .replace('src="../../vendor/material-web/material-web.js"', 'src="./material-web.js"')
-      .replace(`src="${values.starter}.js"`, 'src="./app.js"');
+      .replace("</head>", materialWeb && values.starter !== "material-web"
+        ? '  <script src="./material-web.js"></script>\n</head>' : "</head>");
     files.set("index.html", Buffer.from(html));
     files.set("app.js", fs.readFileSync(new URL(values.starter + ".js", recipes)));
     const layout = fs.readFileSync(new URL("recipe.css", recipes), "utf8");

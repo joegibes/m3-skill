@@ -7,19 +7,35 @@
   <link rel="stylesheet" href="../m3e-tokens.css">
   <link rel="stylesheet" href="../m3e-components.css">
   <link rel="stylesheet" href="recipe.css">
+  <link rel="stylesheet" href="settings.css">
   <script defer src="../m3e-ui.js"></script>
   <script src="settings.js" defer></script>
 </head>
 <body>
   <main>
     <header class="m3e-title-row">
-      <h1>Settings</h1>
+      <h1>Preview settings</h1>
       <button type="button" class="m3e-icon-button" id="appearance" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button>
     </header>
-    <button type="button" class="m3e-card" id="tile" data-variant="elevated" aria-haspopup="dialog" aria-controls="settings">
-      <span class="m3e-card-title">Preview</span>
-      <span id="status" class="m3e-card-supporting">Off</span>
-    </button>
+    <div class="m3e-pane preview-pane">
+      <div class="m3e-role-surface preview-intensity">
+        <span>Intensity</span>
+        <strong id="current-intensity">35%</strong>
+      </div>
+      <fieldset class="preview-presets">
+        <legend>Set intensity</legend>
+        <div class="m3e-connected-group">
+          <label class="m3e-choice"><input type="radio" name="preset" value="35" checked>Low</label>
+          <label class="m3e-choice"><input type="radio" name="preset" value="65">Medium</label>
+          <label class="m3e-choice"><input type="radio" name="preset" value="100">High</label>
+        </div>
+      </fieldset>
+      <button type="button" class="m3e-card" id="tile" data-variant="elevated" aria-haspopup="dialog" aria-controls="settings">
+        <span class="m3e-card-title">Preview</span>
+        <span id="status" class="m3e-card-supporting">Off</span>
+        <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+      </button>
+    </div>
   </main>
   <dialog class="m3e-sheet" id="settings" aria-labelledby="sheet-title">
     <button type="button" class="m3e-sheet-grip" aria-label="Close settings"></button>

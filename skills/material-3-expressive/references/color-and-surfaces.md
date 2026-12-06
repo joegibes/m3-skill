@@ -6,15 +6,15 @@ Use this guide to pick a palette source and scheme, generate paired light and da
 
 1. **Existing project Material theme**: If the codebase already defines Material color roles or theme tokens, reuse those named roles rather than overwriting them.
 2. **Supplied brand color (*seed*)**: A **seed** is a single six-digit sRGB hex color (for example `#165B3D`) from which Material Color Utilities derives coordinated primary, secondary, tertiary, neutral, and container palettes. Generate **both** light and dark themes from the exact same seed, scheme, and spec version using [generate-theme.mjs](../scripts/generate-theme.mjs) so hues remain consistent across theme switches. Preserve exact brand colors inside supplied artwork or logos when required.
-3. **New project without a seed**. The app setup uses #3B5BA9 with tonal-spot for quieter surfaces. Editorial setup uses the same seed with expressive. The standalone token stylesheet contains the expressive palette.
+3. **New project without a seed**. Choose a seed from the subject even when the brief supplies no artwork. A trail map might take its cue from pine needles or sandstone. Pick one source and develop its related colors. The starter blue is a preview.
 
 ## Generate a scheme for this project
 
 The [official Material Web color guide](../vendor/material-web/docs/theming/color.md) describes Material Theme Builder and Material Color Utilities as ways to generate role values. The bundled generator uses Google's utilities. A seed is an input. The generator computes the tones and paired ink for both themes. If the user supplies an existing role set, preserve it. When delegating a fresh build, pass the product brief and any actual brand or artwork the user supplied. Let the builder use the skill to generate the scheme; keep reference screenshots out of blind runs.
 
-1. Choose a source color from the supplied identity or meaningful artwork. If an application already uses the Material Color Utilities JS package, its `sourceColorFromImage(imageElement)` scores the colors from a loaded same-origin image; convert the ARGB result with `hexFromArgb` before passing it as `--seed`. When neither identity nor art provides a source, the starter has a documented default.
+1. Choose a source color from the supplied identity or meaningful artwork. If an application already uses the Material Color Utilities JS package, its `sourceColorFromImage(imageElement)` scores the colors from a loaded same-origin image; convert the ARGB result with `hexFromArgb` before passing it as `--seed`. With neither identity nor art, choose a color you can relate to the product and pass it explicitly as `--seed`.
 2. Generate candidate schemes from the same source. Use the scheme table below to compare intents. Keep schemes in separate temporary files. Inspect canvas, selected card, button, sheet and text beside one another at their actual areas, in light and dark. An accent on a 40px button can feel very different across a full viewport.
-3. Keep one chosen light/dark token set. Reserve primary for priority actions. Use surface and its container tiers to group ordinary content. Pair every colored container with its matching on-role. Keep artwork colors inside the artwork. When a screen feels too tinted, compare neutral surfaces and scheme variants before changing an individual hex. Check text contrast and whether selected and inactive controls remain distinguishable after focus moves.
+3. Keep one chosen light/dark token set. Map the palette to the actual content. For a trail planner, primary could mark the chosen route, a secondary container could group route controls, and a tertiary container could highlight the elevation profile. Give each visible accent a distinct job and reuse it for that job. Keep the canvas quieter so the two regions read as a group and a focal point in both themes. Pair every colored container with its matching on-role. Keep artwork colors inside the artwork. When a screen feels too tinted, compare neutral surfaces and scheme variants before changing an individual hex. Check text contrast and whether selected and inactive controls remain distinguishable after focus moves.
 
 ## Choosing a scheme
 
@@ -108,9 +108,8 @@ Material specifies `surface-container-high` as the background for basic dialogs 
   - **Outlined group**: Transparent/low fill with `1px solid var(--md-sys-color-outline-variant)` border on unselected items, shifting to `secondary` or `secondary-container` borderless fill on selection.
 - **Search bar placement rule**: Never place a `surface-container-high` search bar directly on top of a `surface-container` panel—keep at least two surface steps (`surface` or `surface-container-lowest` behind a `surface-container-high` bar) so the input target stays unmistakable.
 
-## Outlines, scrims, and contrast checks
+## Outlines and scrims
 
 - Use level 1 shadow on elevated cards and outline-variant on outlined cards. Keep the same variant roles across modes.
 - **`--md-sys-color-outline`**: Reserved for boundaries defining interactive targets needing `3:1` contrast (outlined text fields, unchecked switch tracks, radios, checkboxes).
 - **`--md-sys-color-scrim`**: Apply at `32%` opacity (`rgb(0 0 0 / 0.32)`) behind modal dialogs, modal sheets, and modal expanded navigation rails.
-- **Verify rendered contrast in both modes**: Measure actual rendered pixel colors in light and dark themes (`>= 4.5:1` for normal text; `>= 3.0:1` for large text and essential UI boundaries or states) ([Designing foundations](https://m3.material.io/foundations/designing) · [Color contrast](https://m3.material.io/foundations/designing/color-contrast) · [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)).
