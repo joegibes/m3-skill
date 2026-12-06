@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Today's Fitness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-stage">
+    <main class="phone-shell" aria-label="Today fitness overview">
+      <!-- Top App Bar -->
+      <header class="top-bar">
+        <div class="top-bar__title-group">
+          <span class="top-bar__eyebrow" id="today-date">Sunday, Dec 6</span>
+          <h1 class="top-bar__title">Today</h1>
+        </div>
+        <div class="top-bar__actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn icon-btn--tonal"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Toggle light and dark mode"
+          >
+            <span class="material-symbols-rounded theme-icon" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Content -->
+      <div class="screen-content">
+        <!-- Hero Steps & Daily Goal Card (Interactive trigger for Edit Sheet) -->
+        <section aria-label="Daily steps and goal">
+          <button
+            type="button"
+            id="steps-goal-card"
+            class="hero-card"
+            aria-haspopup="dialog"
+            aria-controls="goal-edit-sheet"
+            aria-expanded="false"
+          >
+            <div class="hero-card__header">
+              <div class="hero-card__badge">
+                <span class="material-symbols-rounded" aria-hidden="true">directions_walk</span>
+                <span id="focus-badge-label">Walking Focus</span>
+              </div>
+              <span class="hero-card__edit-pill">
+                <span class="material-symbols-rounded" aria-hidden="true">tune</span>
+                <span>Edit Goal</span>
+              </span>
+            </div>
+
+            <div class="hero-card__body">
+              <div class="hero-card__metrics">
+                <div class="hero-card__count-row">
+                  <span class="hero-card__value" id="steps-current">7,420</span>
+                  <span class="hero-card__unit">steps</span>
+                </div>
+                <p class="hero-card__subtext">
+                  Goal: <strong id="steps-target-display">10,000</strong>
+                  <span class="dot-sep" aria-hidden="true">&bull;</span>
+                  <span id="steps-remaining-display">2,580 left</span>
+                </p>
+
+                <!-- Expressive Segmented Progress Bar -->
+                <div class="expressive-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74" id="steps-progressbar">
+                  <div class="expressive-bar__track">
+                    <div class="expressive-bar__fill" id="steps-bar-fill" style="width: 74.2%;"></div>
+                  </div>
+                  <span class="expressive-bar__pct" id="steps-pct-display">74%</span>
+                </div>
+              </div>
+
+              <!-- Expressive Circular Gauge -->
+              <div class="ring-gauge" aria-hidden="true">
+                <svg class="ring-gauge__svg" viewBox="0 0 120 120">
+                  <circle class="ring-gauge__bg" cx="60" cy="60" r="48" />
+                  <circle
+                    class="ring-gauge__arc"
+                    id="steps-ring-arc"
+                    cx="60"
+                    cy="60"
+                    r="48"
+                    stroke-dasharray="301.59"
+                    stroke-dashoffset="77.81"
+                  />
+                </svg>
+                <div class="ring-gauge__center">
+                  <span class="material-symbols-rounded ring-gauge__icon">footprint</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-card__footer">
+              <div class="mini-stat">
+                <span class="mini-stat__label">Distance</span>
+                <span class="mini-stat__val" id="distance-display">5.6 km</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat__label">Burned</span>
+                <span class="mini-stat__val" id="calories-display">348 kcal</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat__label">Reminder</span>
+                <span class="mini-stat__val" id="reminder-status-chip">
+                  <span class="status-dot is-on" id="reminder-dot"></span>
+                  <span id="reminder-text">7:30 PM</span>
+                </span>
+              </div>
+            </div>
+          </button>
+        </section>
+
+        <!-- Secondary Metrics Grid -->
+        <section class="metrics-grid" aria-label="Today's activity metrics">
+          <!-- Active Minutes Card -->
+          <article class="metric-card metric-card--tertiary" id="active-minutes-card">
+            <div class="metric-card__top">
+              <div class="metric-icon metric-icon--tertiary">
+                <span class="material-symbols-rounded" aria-hidden="true">bolt</span>
+              </div>
+              <span class="metric-card__tag" id="active-goal-tag">42 / 45m</span>
+            </div>
+            <div class="metric-card__main">
+              <div class="metric-card__number">
+                <span id="active-minutes-value">42</span>
+                <span class="metric-card__unit">min</span>
+              </div>
+              <h2 class="metric-card__label">Active Minutes</h2>
+            </div>
+            <div class="pill-meter" aria-hidden="true">
+              <div class="pill-meter__fill" id="active-meter-fill" style="width: 93%;"></div>
+            </div>
+            <p class="metric-card__hint" id="active-hint">3 min to daily target</p>
+          </article>
+
+          <!-- Heart Rate Card -->
+          <article class="metric-card metric-card--error" id="heart-rate-card">
+            <div class="metric-card__top">
+              <div class="metric-icon metric-icon--error">
+                <span class="material-symbols-rounded" aria-hidden="true">favorite</span>
+              </div>
+              <span class="metric-card__tag">Resting 58</span>
+            </div>
+            <div class="metric-card__main">
+              <div class="metric-card__number">
+                <span>68</span>
+                <span class="metric-card__unit">bpm</span>
+              </div>
+              <h2 class="metric-card__label">Heart Rate</h2>
+            </div>
+            <!-- Expressive Sparkline -->
+            <svg class="sparkline" viewBox="0 0 120 32" aria-hidden="true" preserveAspectRatio="none">
+              <path
+                class="sparkline__path"
+                d="M2,22 C14,22 18,12 28,15 C38,18 44,8 54,11 C64,14 70,24 80,19 C90,14 96,6 106,12 C112,15 116,13 118,11"
+              />
+            </svg>
+            <p class="metric-card__hint">Normal sinus &bull; 4m ago</p>
+          </article>
+        </section>
+
+        <!-- Sleep Summary Card (Full Width Expressive Container) -->
+        <section aria-label="Last night sleep summary">
+          <article class="sleep-card" id="sleep-card">
+            <div class="sleep-card__header">
+              <div class="sleep-card__title-wrap">
+                <div class="metric-icon metric-icon--secondary">
+                  <span class="material-symbols-rounded" aria-hidden="true">bedtime</span>
+                </div>
+                <div>
+                  <h2 class="sleep-card__title">Sleep</h2>
+                  <p class="sleep-card__subtitle">11:18 PM &ndash; 6:40 AM</p>
+                </div>
+              </div>
+              <div class="sleep-card__score">
+                <span class="sleep-card__duration">7h 22m</span>
+                <span class="sleep-card__quality">88% Restful</span>
+              </div>
+            </div>
+
+            <!-- Expressive Sleep Stage Timeline -->
+            <div class="sleep-stages" aria-label="Sleep stages breakdown">
+              <div class="sleep-stage sleep-stage--deep" style="width: 24%;" title="Deep: 1h 46m"></div>
+              <div class="sleep-stage sleep-stage--light" style="width: 48%;" title="Light: 3h 32m"></div>
+              <div class="sleep-stage sleep-stage--rem" style="width: 21%;" title="REM: 1h 33m"></div>
+              <div class="sleep-stage sleep-stage--awake" style="width: 7%;" title="Awake: 31m"></div>
+            </div>
+
+            <div class="sleep-legend">
+              <span class="sleep-legend__item"><i class="swatch swatch--deep"></i>Deep 1h 46m</span>
+              <span class="sleep-legend__item"><i class="swatch swatch--light"></i>Light 3h 32m</span>
+              <span class="sleep-legend__item"><i class="swatch swatch--rem"></i>REM 1h 33m</span>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Modal Backdrop -->
+      <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
+
+      <!-- Material 3 Expressive Goal & Activity Edit Bottom Sheet -->
+      <section
+        id="goal-edit-sheet"
+        class="bottom-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheet-title"
+        aria-hidden="true"
+      >
+        <div class="bottom-sheet__handle-wrap">
+          <div class="bottom-sheet__handle" aria-hidden="true"></div>
+        </div>
+
+        <header class="bottom-sheet__header">
+          <div>
+            <h2 class="bottom-sheet__title" id="sheet-title">Daily Goal &amp; Focus</h2>
+            <p class="bottom-sheet__subtitle">Customize today's movement targets</p>
+          </div>
+          <button
+            type="button"
+            id="sheet-close-btn"
+            class="icon-btn icon-btn--surface"
+            aria-label="Close goal editor"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="bottom-sheet__body">
+          <!-- Step Target Slider -->
+          <div class="control-block">
+            <div class="control-block__row">
+              <label for="step-target-slider" class="control-block__label">
+                <span class="material-symbols-rounded" aria-hidden="true">footprint</span>
+                Daily Step Target
+              </label>
+              <output for="step-target-slider" id="slider-value-badge" class="value-badge">
+                10,000
+              </output>
+            </div>
+            <input
+              type="range"
+              id="step-target-slider"
+              class="m3-slider"
+              min="3000"
+              max="20000"
+              step="500"
+              value="10000"
+            />
+            <div class="slider-ticks" aria-hidden="true">
+              <span>3k</span>
+              <span>10k</span>
+              <span>20k</span>
+            </div>
+          </div>
+
+          <!-- Active Minutes Goal -->
+          <div class="control-block">
+            <div class="control-block__row">
+              <span class="control-block__label">
+                <span class="material-symbols-rounded" aria-hidden="true">bolt</span>
+                Active Minutes Goal
+              </span>
+              <div class="stepper" role="group" aria-label="Active minutes goal">
+                <button type="button" id="active-minus-btn" class="stepper__btn" aria-label="Decrease active minutes">
+                  <span class="material-symbols-rounded" aria-hidden="true">remove</span>
+                </button>
+                <span class="stepper__value" id="active-goal-input-display">45 min</span>
+                <button type="button" id="active-plus-btn" class="stepper__btn" aria-label="Increase active minutes">
+                  <span class="material-symbols-rounded" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Focus Chips -->
+          <div class="control-block">
+            <span class="control-block__label">
+              <span class="material-symbols-rounded" aria-hidden="true">directions_run</span>
+              Activity Focus
+            </span>
+            <div class="chip-group" role="radiogroup" aria-label="Activity focus" id="activity-focus-group">
+              <button type="button" class="filter-chip is-selected" data-focus="Walking" aria-checked="true" role="radio">
+                <span class="material-symbols-rounded" aria-hidden="true">directions_walk</span>
+                Walking
+              </button>
+              <button type="button" class="filter-chip" data-focus="Running" aria-checked="false" role="radio">
+                <span class="material-symbols-rounded" aria-hidden="true">directions_run</span>
+                Running
+              </button>
+              <button type="button" class="filter-chip" data-focus="Cycling" aria-checked="false" role="radio">
+                <span class="material-symbols-rounded" aria-hidden="true">directions_bike</span>
+                Cycling
+              </button>
+              <button type="button" class="filter-chip" data-focus="Yoga" aria-checked="false" role="radio">
+                <span class="material-symbols-rounded" aria-hidden="true">self_improvement</span>
+                Yoga
+              </button>
+            </div>
+          </div>
+
+          <!-- Evening Reminder Switch -->
+          <div class="control-block control-block--switch">
+            <div class="switch-copy">
+              <span class="control-block__label">
+                <span class="material-symbols-rounded" aria-hidden="true">notifications_active</span>
+                Evening Nudge
+              </span>
+              <span class="switch-copy__desc">Remind me at 7:30 PM if goal is unmet</span>
+            </div>
+            <button
+              type="button"
+              id="reminder-switch"
+              class="m3-switch is-checked"
+              role="switch"
+              aria-checked="true"
+              aria-label="Toggle evening reminder"
+            >
+              <span class="m3-switch__thumb">
+                <span class="material-symbols-rounded m3-switch__icon" aria-hidden="true">check</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="bottom-sheet__footer">
+          <button type="button" id="sheet-cancel-btn" class="m3-btn m3-btn--tonal">Cancel</button>
+          <button type="button" id="sheet-save-btn" class="m3-btn m3-btn--filled">Save Goal</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

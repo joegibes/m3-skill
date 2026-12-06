@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseCast — Material 3 Expressive Podcast Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="mobile-viewport" aria-label="Podcast Player">
+      <!-- Top App Bar -->
+      <header class="top-app-bar">
+        <div class="top-bar-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="top-bar-title">Now Playing</span>
+        </div>
+
+        <button
+          id="theme-toggle"
+          class="icon-tonal-btn theme-toggle-btn"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light or dark mode"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm0 16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l.7.71a1 1 0 1 1-1.41 1.41l-.71-.7Zm13.44 13.44a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 1 1-1.42 1.42l-.7-.71ZM3 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1Zm16 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1ZM4.93 19.07a1 1 0 0 1 0-1.41l.71-.71a1 1 0 1 1 1.41 1.42l-.7.7a1 1 0 0 1-1.42 0ZM17.66 6.34a1 1 0 0 1 0-1.41l.7-.71a1 1 0 1 1 1.42 1.42l-.71.7a1 1 0 0 1-1.41 0Z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.3 3.1a1 1 0 0 1 1.15 1.32A7.5 7.5 0 0 0 20.58 14.55a1 1 0 0 1 1.32 1.15A9.5 9.5 0 1 1 12.3 3.1Z" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Scrollable Content -->
+      <div class="screen-scroll">
+        <!-- Now Playing Hero -->
+        <section class="now-playing-section" aria-label="Current episode">
+          <div class="artwork-card" id="artwork-card">
+            <div class="artwork-visual" id="artwork-visual" aria-hidden="true"></div>
+            <div class="artwork-badge" id="playing-badge">
+              <span class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span id="playing-badge-text">Paused</span>
+            </div>
+          </div>
+
+          <div class="episode-meta">
+            <p class="show-name" id="current-show">Design Systems Weekly</p>
+            <h1 class="episode-title" id="current-title">
+              Expressive Motion &amp; Tactile Interfaces in Modern Mobile Apps
+            </h1>
+            <p class="episode-subtitle" id="current-subtitle">Ep. 142 • Dec 4 • 28 min left</p>
+          </div>
+
+          <!-- Progress Scrubber -->
+          <div class="scrubber-block">
+            <div class="scrubber-track-wrap">
+              <input
+                id="progress-slider"
+                class="m3-slider scrubber-slider"
+                type="range"
+                min="0"
+                max="2640"
+                value="960"
+                aria-label="Episode playback position"
+              />
+            </div>
+            <div class="time-row">
+              <span id="elapsed-time" class="time-label">16:00</span>
+              <span id="remaining-time" class="time-label">-28:00</span>
+            </div>
+          </div>
+
+          <!-- Primary Transport Controls -->
+          <div class="transport-controls">
+            <button
+              id="replay-btn"
+              class="icon-tonal-btn skip-btn"
+              type="button"
+              aria-label="Rewind 15 seconds"
+              title="Rewind 15 seconds"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z" />
+              </svg>
+              <span class="skip-label">15</span>
+            </button>
+
+            <button
+              id="play-pause-btn"
+              class="play-fab"
+              type="button"
+              aria-label="Play episode"
+              aria-pressed="false"
+            >
+              <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7Z" />
+              </svg>
+              <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z" />
+              </svg>
+            </button>
+
+            <button
+              id="forward-btn"
+              class="icon-tonal-btn skip-btn"
+              type="button"
+              aria-label="Forward 30 seconds"
+              title="Forward 30 seconds"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8Z" />
+              </svg>
+              <span class="skip-label">30</span>
+            </button>
+          </div>
+
+          <!-- Playback Settings Trigger Card / Pill Row -->
+          <button
+            id="playback-settings-trigger"
+            class="settings-trigger-card"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="playback-settings-sheet"
+          >
+            <div class="trigger-item">
+              <span class="trigger-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3Zm1 4h-2v5.41l3.7 3.7 1.41-1.41L13 11.59V7Z" />
+                </svg>
+              </span>
+              <div class="trigger-text">
+                <span class="trigger-label">Speed</span>
+                <span class="trigger-value" id="trigger-speed-value">1.2x</span>
+              </div>
+            </div>
+
+            <span class="trigger-divider" aria-hidden="true"></span>
+
+            <div class="trigger-item">
+              <span class="trigger-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M3 10h2v4H3v-4Zm4-4h2v12H7V6Zm4 2h2v8h-2V8Zm4-5h2v18h-2V3Zm4 7h2v4h-2v-4Z" />
+                </svg>
+              </span>
+              <div class="trigger-text">
+                <span class="trigger-label">Silence</span>
+                <span class="trigger-value" id="trigger-trim-value">Trim On</span>
+              </div>
+            </div>
+
+            <span class="trigger-divider" aria-hidden="true"></span>
+
+            <div class="trigger-item">
+              <span class="trigger-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M12 3a9 9 0 1 0 8.95 10.05 1 1 0 0 0-1.46-.99A7 7 0 0 1 11.94 4.5a1 1 0 0 0-.99-1.46A9 9 0 0 0 12 3Zm5 1h4v2l-2.3 2.5H21v2h-4v-2l2.3-2.5H17V4Z" />
+                </svg>
+              </span>
+              <div class="trigger-text">
+                <span class="trigger-label">Sleep</span>
+                <span class="trigger-value" id="trigger-sleep-value">Off</span>
+              </div>
+            </div>
+          </button>
+        </section>
+
+        <!-- Upcoming Queue Section -->
+        <section class="queue-section" aria-label="Upcoming queue">
+          <div class="queue-header">
+            <h2 class="section-title">Up Next</h2>
+            <span class="queue-count-pill" id="queue-count">3 episodes</span>
+          </div>
+
+          <ul class="queue-list" id="queue-list"></ul>
+        </section>
+      </div>
+
+      <!-- Modal Bottom Sheet Scrim -->
+      <div id="sheet-scrim" class="sheet-scrim" aria-hidden="true"></div>
+
+      <!-- Playback Settings Modal Bottom Sheet -->
+      <section
+        id="playback-settings-sheet"
+        class="settings-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheet-title"
+        aria-hidden="true"
+      >
+        <div class="sheet-handle-bar" aria-hidden="true">
+          <span class="sheet-handle"></span>
+        </div>
+
+        <div class="sheet-header">
+          <div>
+            <h2 id="sheet-title" class="sheet-title">Playback Settings</h2>
+            <p class="sheet-subtitle">Tune speed, audio cleanup, and sleep timer</p>
+          </div>
+          <button
+            id="close-sheet-btn"
+            class="icon-tonal-btn"
+            type="button"
+            aria-label="Close playback settings"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <!-- Playback Speed Control -->
+          <div class="sheet-card">
+            <div class="sheet-card-row">
+              <div>
+                <h3 class="control-title">Playback Speed</h3>
+                <p class="control-desc">Adjust narration tempo smoothly</p>
+              </div>
+              <span class="speed-badge" id="sheet-speed-readout">1.2x</span>
+            </div>
+
+            <div class="speed-slider-wrap">
+              <input
+                id="speed-slider"
+                class="m3-slider"
+                type="range"
+                min="0.5"
+                max="2.5"
+                step="0.05"
+                value="1.2"
+                aria-label="Playback speed"
+              />
+              <div class="slider-ticks" aria-hidden="true">
+                <span>0.5x</span>
+                <span>1.0x</span>
+                <span>1.5x</span>
+                <span>2.0x</span>
+                <span>2.5x</span>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-label="Playback speed presets">
+              <button type="button" class="m3-chip speed-preset-chip" data-speed="0.8">0.8x</button>
+              <button type="button" class="m3-chip speed-preset-chip" data-speed="1">1.0x</button>
+              <button type="button" class="m3-chip speed-preset-chip is-selected" data-speed="1.2">1.2x</button>
+              <button type="button" class="m3-chip speed-preset-chip" data-speed="1.5">1.5x</button>
+              <button type="button" class="m3-chip speed-preset-chip" data-speed="2">2.0x</button>
+            </div>
+          </div>
+
+          <!-- Trim Silence Toggle -->
+          <div class="sheet-card sheet-switch-card">
+            <div class="switch-text">
+              <h3 class="control-title">Trim Silence</h3>
+              <p class="control-desc">Shorten long pauses between sentences</p>
+            </div>
+            <label class="m3-switch">
+              <input
+                id="trim-silence-toggle"
+                type="checkbox"
+                checked
+                aria-label="Trim silence"
+              />
+              <span class="switch-track">
+                <span class="switch-thumb"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Sleep Timer Presets -->
+          <div class="sheet-card">
+            <div class="sheet-card-row">
+              <div>
+                <h3 class="control-title">Sleep Timer</h3>
+                <p class="control-desc" id="sleep-status-desc">Automatically pause playback</p>
+              </div>
+              <span class="sleep-pill" id="sheet-sleep-readout">Off</span>
+            </div>
+
+            <div class="chip-group" role="group" aria-label="Sleep timer presets">
+              <button type="button" class="m3-chip sleep-preset-chip is-selected" data-sleep="off">Off</button>
+              <button type="button" class="m3-chip sleep-preset-chip" data-sleep="15">15 min</button>
+              <button type="button" class="m3-chip sleep-preset-chip" data-sleep="30">30 min</button>
+              <button type="button" class="m3-chip sleep-preset-chip" data-sleep="45">45 min</button>
+              <button type="button" class="m3-chip sleep-preset-chip" data-sleep="episode">End of episode</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

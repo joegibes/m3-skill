@@ -138,6 +138,93 @@ window.__M3E_SHOWCASE_MANIFEST__ = {
       ]
     },
     {
+      "id": "earbuds-companion",
+      "title": "Earbuds Companion",
+      "icon": "earbuds",
+      "viewport": "phone",
+      "group": "Compare models",
+      "models": [
+        {
+          "id": "gemini-4-hydrogen-medium",
+          "name": "Gemini 4 Hydrogen · Medium",
+          "arms": [
+            {
+              "id": "without",
+              "label": "Without Skill",
+              "path": "../hydrogen-ab-v3/earbuds-companion/without-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/earbuds-companion/gemini-4-hydrogen-medium/without/index.html"
+            },
+            {
+              "id": "with-skill-v3",
+              "label": "With Skill",
+              "path": "../hydrogen-ab-v3/earbuds-companion/with-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/earbuds-companion/gemini-4-hydrogen-medium/with-skill-v3/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "podcast-player",
+      "title": "Podcast Player",
+      "icon": "podcasts",
+      "viewport": "phone",
+      "group": "Compare models",
+      "models": [
+        {
+          "id": "gemini-4-hydrogen-medium",
+          "name": "Gemini 4 Hydrogen · Medium",
+          "arms": [
+            {
+              "id": "without",
+              "label": "Without Skill",
+              "path": "../hydrogen-ab-v3/podcast-player/without-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/podcast-player/gemini-4-hydrogen-medium/without/index.html"
+            },
+            {
+              "id": "with-skill-v3",
+              "label": "With Skill",
+              "path": "../hydrogen-ab-v3/podcast-player/with-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/podcast-player/gemini-4-hydrogen-medium/with-skill-v3/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fitness-today",
+      "title": "Fitness Today",
+      "icon": "favorite",
+      "viewport": "phone",
+      "group": "Compare models",
+      "models": [
+        {
+          "id": "gemini-4-hydrogen-medium",
+          "name": "Gemini 4 Hydrogen · Medium",
+          "arms": [
+            {
+              "id": "without",
+              "label": "Without Skill",
+              "path": "../hydrogen-ab-v3/fitness-today/without-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/fitness-today/gemini-4-hydrogen-medium/without/index.html"
+            },
+            {
+              "id": "with-skill-v3",
+              "label": "With Skill",
+              "path": "../hydrogen-ab-v3/fitness-today/with-skill/index.html",
+              "available": true,
+              "previewPath": "./previews/fitness-today/gemini-4-hydrogen-medium/with-skill-v3/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "quick-settings",
       "title": "Quick Settings",
       "icon": "tune",

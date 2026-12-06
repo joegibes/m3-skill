@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Buds Pro — Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <main class="phone-shell" aria-label="Aether Buds Pro companion screen">
+      <!-- Top App Bar -->
+      <header class="top-bar">
+        <div class="device-identity">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Connected • LDAC</span>
+          </div>
+          <h1 class="device-title">Aether Buds Pro</h1>
+        </div>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light and dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Scrollable Content -->
+      <div class="screen-content">
+        <!-- Hero Earbuds & Battery Card -->
+        <section class="hero-card" aria-label="Earbuds status and battery levels">
+          <div class="hero-visual" data-anc="anc">
+            <div class="ambient-ring ring-outer" aria-hidden="true"></div>
+            <div class="ambient-ring ring-inner" aria-hidden="true"></div>
+
+            <!-- Custom Expressive SVG: Earbuds + Case -->
+            <svg class="earbuds-svg" viewBox="0 0 280 124" role="img" aria-label="Left earbud, charging case, and right earbud">
+              <defs>
+                <linearGradient id="budGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--md-sys-color-primary)" />
+                  <stop offset="100%" stop-color="var(--md-sys-color-tertiary)" />
+                </linearGradient>
+                <linearGradient id="caseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="var(--md-sys-color-surface-container-highest)" />
+                  <stop offset="100%" stop-color="var(--md-sys-color-surface-container-high)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Left Earbud -->
+              <g class="bud-left" transform="translate(26, 20)">
+                <path d="M36 10c14 0 24 10 24 24 0 11-7 20-16 23l-4 28c-1 5-6 8-11 7-4-1-7-5-6-10l4-26C17 52 12 43 12 34c0-14 10-24 24-24Z" fill="url(#budGrad)" />
+                <ellipse cx="16" cy="34" rx="7" ry="10" fill="var(--md-sys-color-on-primary)" opacity="0.25" />
+                <circle cx="38" cy="28" r="6" fill="var(--md-sys-color-on-primary)" opacity="0.9" />
+              </g>
+
+              <!-- Charging Case -->
+              <g class="bud-case" transform="translate(102, 22)">
+                <rect x="0" y="6" width="76" height="68" rx="24" fill="url(#caseGrad)" stroke="var(--md-sys-color-outline-variant)" stroke-width="1.5" />
+                <path d="M4 30h68" stroke="var(--md-sys-color-outline-variant)" stroke-width="1.5" />
+                <rect x="30" y="25" width="16" height="4" rx="2" fill="var(--md-sys-color-primary)" opacity="0.7" />
+                <circle cx="38" cy="48" r="3.5" fill="var(--md-sys-color-tertiary)" />
+              </g>
+
+              <!-- Right Earbud -->
+              <g class="bud-right" transform="translate(194, 20)">
+                <path d="M24 10C10 10 0 20 0 34c0 11 7 20 16 23l4 28c1 5 6 8 11 7 4-1 7-5 6-10l-4-26c10-4 15-13 15-22 0-14-10-24-24-24Z" fill="url(#budGrad)" />
+                <ellipse cx="44" cy="34" rx="7" ry="10" fill="var(--md-sys-color-on-primary)" opacity="0.25" />
+                <circle cx="22" cy="28" r="6" fill="var(--md-sys-color-on-primary)" opacity="0.9" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="battery-grid">
+            <div class="battery-pill">
+              <div class="battery-header">
+                <span class="battery-badge">L</span>
+                <span class="battery-value">86%</span>
+              </div>
+              <div class="battery-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Left earbud battery 86%">
+                <div class="battery-fill" style="width: 86%"></div>
+              </div>
+              <span class="battery-sub">~5h 40m</span>
+            </div>
+
+            <div class="battery-pill">
+              <div class="battery-header">
+                <span class="battery-badge">R</span>
+                <span class="battery-value">84%</span>
+              </div>
+              <div class="battery-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Right earbud battery 84%">
+                <div class="battery-fill" style="width: 84%"></div>
+              </div>
+              <span class="battery-sub">~5h 30m</span>
+            </div>
+
+            <div class="battery-pill">
+              <div class="battery-header">
+                <span class="battery-badge case-badge">Case</span>
+                <span class="battery-value">62%</span>
+              </div>
+              <div class="battery-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Charging case battery 62%">
+                <div class="battery-fill battery-fill-case" style="width: 62%"></div>
+              </div>
+              <span class="battery-sub">18h extra</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Noise Control Section -->
+        <section class="card anc-card" aria-label="Active Noise Control">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-title">Noise Control</h2>
+              <p id="anc-subtitle" class="section-subtitle">Adaptive ANC • Blocking ambient hum</p>
+            </div>
+            <span id="anc-badge" class="mode-chip">ANC On</span>
+          </div>
+
+          <div class="anc-segmented" role="radiogroup" aria-label="Noise control mode">
+            <button
+              class="anc-option is-active"
+              type="button"
+              role="radio"
+              aria-checked="true"
+              data-anc-mode="anc"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h1v-6H5v-0a7 7 0 0 1 14 0v0h-2v6h1a3 3 0 0 0 3-3v-3a9 9 0 0 0-9-9Z" fill="currentColor" />
+                <path d="M9.5 14.5 14.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>Noise Cancel</span>
+            </button>
+
+            <button
+              class="anc-option"
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-anc-mode="transparency"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" fill="currentColor" />
+                <path d="M7.5 7.5a6.5 6.5 0 0 0 0 9M16.5 7.5a6.5 6.5 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span>Transparency</span>
+            </button>
+
+            <button
+              class="anc-option"
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-anc-mode="off"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M7 17 17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>Off</span>
+            </button>
+          </div>
+
+          <div id="anc-depth-row" class="anc-depth-row">
+            <button class="depth-chip is-active" type="button" data-depth="Adaptive">Adaptive</button>
+            <button class="depth-chip" type="button" data-depth="Deep">Deep</button>
+            <button class="depth-chip" type="button" data-depth="Mild">Mild</button>
+          </div>
+        </section>
+
+        <!-- Sound & EQ Card (Opens Control Sheet) -->
+        <button
+          id="sound-eq-card"
+          class="card sound-eq-card"
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="eq-sheet-overlay"
+        >
+          <div class="sound-eq-top">
+            <div class="sound-eq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 14v-4M8 18V6M12 15V9M16 19V5M20 13v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="sound-eq-meta">
+              <div class="sound-eq-title-row">
+                <span class="section-title">Sound &amp; EQ</span>
+                <span id="card-eq-preset" class="eq-preset-pill">Balanced</span>
+              </div>
+              <p id="card-eq-summary" class="section-subtitle">Bass 0 dB • Treble 0 dB • Spatial On</p>
+            </div>
+            <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="mini-eq-graph" aria-hidden="true">
+            <svg viewBox="0 0 260 44" preserveAspectRatio="none">
+              <path id="mini-eq-area" class="eq-area" d="" />
+              <path id="mini-eq-line" class="eq-line" d="" />
+            </svg>
+          </div>
+        </button>
+
+        <!-- Quick Controls Grid -->
+        <section class="quick-grid" aria-label="Quick audio controls">
+          <button id="quick-spatial-btn" class="quick-card is-active" type="button" aria-pressed="true">
+            <div class="quick-card-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="11" r="3" fill="currentColor" />
+                <path d="M5 17c1.8-2.4 4.3-3.5 7-3.5s5.2 1.1 7 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M3 11a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 3" />
+              </svg>
+              <span class="quick-state" id="quick-spatial-state">On</span>
+            </div>
+            <span class="quick-label">Spatial Audio</span>
+          </button>
+
+          <button id="quick-inear-btn" class="quick-card is-active" type="button" aria-pressed="true">
+            <div class="quick-card-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.5 8.5a5.5 5.5 0 0 1 11 0c0 3-2 4.5-3 6.5-.6 1.2-1 2.5-2.5 2.5s-2-1.2-2-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="12" cy="8.5" r="1.5" fill="currentColor" />
+              </svg>
+              <span class="quick-state" id="quick-inear-state">On</span>
+            </div>
+            <span class="quick-label">In-Ear Detect</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- Sound & EQ Interactive Overlay / Bottom Sheet -->
+      <div
+        id="eq-sheet-overlay"
+        class="eq-sheet-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="eq-sheet-title"
+        aria-hidden="true"
+      >
+        <div id="eq-sheet-scrim" class="eq-sheet-scrim" tabindex="-1"></div>
+        <div class="eq-sheet-surface">
+          <div class="sheet-handle" aria-hidden="true"></div>
+
+          <div class="sheet-header">
+            <div>
+              <h2 id="eq-sheet-title" class="sheet-title">Sound &amp; Equalizer</h2>
+              <p class="sheet-subtitle">Tune your frequency curve &amp; spatial field</p>
+            </div>
+            <button id="eq-sheet-close" class="sheet-close-btn" type="button" aria-label="Close Sound and EQ sheet">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="sheet-body">
+            <!-- Live EQ Curve Visualizer -->
+            <div class="sheet-visualizer">
+              <svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="42" x2="300" y2="42" class="viz-zero-line" />
+                <path id="sheet-eq-area" class="eq-area" d="" />
+                <path id="sheet-eq-line" class="eq-line" d="" />
+              </svg>
+              <div class="viz-labels">
+                <span>60 Hz</span>
+                <span>1 kHz</span>
+                <span>12 kHz</span>
+              </div>
+            </div>
+
+            <!-- Preset Chips -->
+            <div class="sheet-section">
+              <div class="sheet-section-head">
+                <span class="sheet-label">EQ Presets</span>
+                <button id="eq-reset-btn" class="text-btn" type="button">Reset</button>
+              </div>
+              <div class="preset-chips" role="radiogroup" aria-label="Equalizer presets">
+                <button class="preset-chip is-active" type="button" data-preset="Balanced">Balanced</button>
+                <button class="preset-chip" type="button" data-preset="Bass Boost">Bass Boost</button>
+                <button class="preset-chip" type="button" data-preset="Clarity">Clarity</button>
+                <button class="preset-chip" type="button" data-preset="Deep Sub">Deep Sub</button>
+                <button class="preset-chip" type="button" data-preset="Custom">Custom</button>
+              </div>
+            </div>
+
+            <!-- Tone Sliders -->
+            <div class="sheet-section sliders-stack">
+              <label class="slider-row" for="bass-slider">
+                <span class="slider-meta">
+                  <span class="slider-name">Bass</span>
+                  <span id="bass-value" class="slider-val">0 dB</span>
+                </span>
+                <input id="bass-slider" class="m3-slider" type="range" min="-6" max="6" step="1" value="0" />
+              </label>
+
+              <label class="slider-row" for="mid-slider">
+                <span class="slider-meta">
+                  <span class="slider-name">Mids</span>
+                  <span id="mid-value" class="slider-val">0 dB</span>
+                </span>
+                <input id="mid-slider" class="m3-slider" type="range" min="-6" max="6" step="1" value="0" />
+              </label>
+
+              <label class="slider-row" for="treble-slider">
+                <span class="slider-meta">
+                  <span class="slider-name">Treble</span>
+                  <span id="treble-value" class="slider-val">0 dB</span>
+                </span>
+                <input id="treble-slider" class="m3-slider" type="range" min="-6" max="6" step="1" value="0" />
+              </label>
+            </div>
+
+            <!-- Spatial Audio & Transparency Level -->
+            <div class="sheet-section sheet-toggles">
+              <div class="switch-row">
+                <div>
+                  <span class="slider-name">Spatial Audio</span>
+                  <p class="switch-hint">Dynamic head-tracked 3D soundstage</p>
+                </div>
+                <button
+                  id="sheet-spatial-toggle"
+                  class="m3-switch is-on"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Toggle Spatial Audio"
+                >
+                  <span class="m3-switch-thumb"></span>
+                </button>
+              </div>
+
+              <label class="slider-row" for="transparency-slider">
+                <span class="slider-meta">
+                  <span class="slider-name">Transparency Level</span>
+                  <span id="transparency-value" class="slider-val">70%</span>
+                </span>
+                <input id="transparency-slider" class="m3-slider" type="range" min="10" max="100" step="5" value="70" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
