@@ -367,16 +367,25 @@
   .m3e-standard-group > :has(+ :last-child:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])) { flex-grow: .85; }
 }
 .m3e-connected-group { width: 100%; max-width: 40rem; gap: 2px; }
+.m3e-connected-group > .m3e-button {
+  flex: 1;
+  padding-inline: 12px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-sys-color-primary);
+}
 .m3e-choice { position: relative; flex: 1; padding-inline: 8px; border-radius: 8px; }
 .m3e-choice[hidden] { display: none; }
-.m3e-connected-group > :nth-child(1 of .m3e-choice:not([hidden])) {
+.m3e-connected-group > :nth-child(1 of :is(.m3e-choice, .m3e-button):not([hidden])) {
   border-start-start-radius: 20px;
   border-end-start-radius: 20px;
 }
-.m3e-connected-group > :nth-last-child(1 of .m3e-choice:not([hidden])) {
+.m3e-connected-group > :nth-last-child(1 of :is(.m3e-choice, .m3e-button):not([hidden])) {
   border-start-end-radius: 20px;
   border-end-end-radius: 20px;
 }
+.m3e-connected-group > .m3e-button:not(:disabled, [aria-disabled="true"]):active { border-radius: 4px; }
 .m3e-choice:has(input:checked) {
   border-radius: 20px;
   background: var(--md-sys-color-secondary);
@@ -440,8 +449,8 @@
   color: var(--md-sys-color-on-surface);
 }
 .m3e-role-surface {
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 .m3e-role-surface[data-role="secondary"] {
   background: var(--md-sys-color-secondary-container);

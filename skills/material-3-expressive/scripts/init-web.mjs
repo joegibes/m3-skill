@@ -5,12 +5,34 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const help = `Usage: node init-web.mjs --profile app|editorial --out-dir <directory> [--seed "#3B5BA9"] [--scheme <scheme>] [--starter settings|panel|selection|commands|inline-actions|material-web] [--material-web]
+const help = `Usage: node init-web.mjs --profile app|editorial --out-dir <directory> [--seed "#3B5BA9"] [--scheme <scheme>] [--spec 2021|2025] [--starter settings|panel|selection|commands|inline-actions|material-web] [--material-web]
 Copies the foundation and component CSS, generates theme.css offline, and prints stylesheet
 links relative to the current directory (run beside the target HTML). Existing identical
 files can be reused. --starter writes a working index.html, app.js and styles.css beside
 the three stylesheets inside --out-dir. Choose an empty directory for a new page.
 Both profiles use expressive by default. Node 20+.`;
+
+// Builders often run the initializer from outside the installed skill.
+// Emit absolute reading paths on stderr so stdout remains pasteable HTML.
+const starterComponents = {
+  settings: ["slider", "switch"],
+  panel: ["slider", "radio"],
+  commands: ["button", "list"],
+  "inline-actions": ["button", "slider"],
+  selection: ["button", "radio"],
+  "material-web": ["checkbox", "textfield"],
+};
+
+function printStarterReferences(starter) {
+  const vendor = new URL("../vendor/material-web/", import.meta.url);
+  console.error("Material Web introduction:", fileURLToPath(new URL("docs/intro.md", vendor)));
+  for (const component of starterComponents[starter]) {
+    const module = component === "textfield" ? "text-field" : component;
+    const guide = new URL(`docs/components/${module}.md`, vendor);
+    const source = new URL(`source/${component}/internal/${module}.js`, vendor);
+    console.error(`Open the ${component} example: ${fileURLToPath(guide)}\n  Implementation: ${fileURLToPath(source)}`);
+  }
+}
 
 function main() {
   const { values } = parseArgs({ options: {
@@ -18,19 +40,22 @@ function main() {
     profile: { type: "string" },
     seed: { type: "string", default: "#3B5BA9" },
     scheme: { type: "string" },
+    spec: { type: "string" },
     starter: { type: "string" },
     "material-web": { type: "boolean" },
     "out-dir": { type: "string" },
   } });
   if (values.help) { console.log(help); return; }
   if (!["app", "editorial"].includes(values.profile) || !values["out-dir"]) throw new Error(help);
-  if (values.starter !== undefined && !["settings", "panel", "selection", "commands", "inline-actions", "material-web"].includes(values.starter)) throw new Error(help);
+  if (values.starter !== undefined && !Object.hasOwn(starterComponents, values.starter)) throw new Error(help);
   const outDir = path.resolve(values["out-dir"]);
   const relativeDir = path.relative(process.cwd(), outDir);
   if (path.isAbsolute(relativeDir)) throw new Error("Run from the target HTML directory on the same volume as --out-dir.");
   const scheme = values.scheme ?? "expressive";
   const generator = fileURLToPath(new URL("./generate-theme.mjs", import.meta.url));
-  const run = spawnSync(process.execPath, [generator, "--scheme", scheme, "--seed", values.seed], { windowsHide: true });
+  const generatorArgs = [generator, "--scheme", scheme, "--seed", values.seed];
+  if (values.spec !== undefined) generatorArgs.push("--spec", values.spec);
+  const run = spawnSync(process.execPath, generatorArgs, { windowsHide: true });
   if (run.error) throw run.error;
   if (run.status !== 0) throw new Error(run.stderr.toString().trim());
   const files = new Map([
@@ -93,6 +118,7 @@ function main() {
     const src = path.join(relativeDir, "material-web.js").split(path.sep).map(encodeURIComponent).join("/");
     console.log(`<script defer src="${src}"></script>`);
   }
+  if (values.starter) printStarterReferences(values.starter);
 }
 try { main(); }
 catch (error) { console.error(error.message); process.exitCode = 1; }

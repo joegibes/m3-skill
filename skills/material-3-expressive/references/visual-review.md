@@ -1,12 +1,28 @@
 # Review the rendered interface
 
-1. Open the runnable first draft. Wait for local fonts to load. Capture and **view** the actual pixels at the target phone width (390×844 by default) and desktop (e.g. 1440×900), in both light and dark. Inspect open sheets, dialogs and selected states in context. Keep first-draft captures outside the shipping assets.
-2. At normal size, identify the focal subject, where the page body starts, which colors carry meaning, and whether labels, readings and corners communicate different levels. Read the rendered words from the top, including small uppercase text. In browser tools, inspect the visible text of the header, first card and first action group in reading order. Remove any line introducing a title, repeating the section name, explaining an obvious action, or restating the state shown by a control. Keep the unit or qualification that makes a value unambiguous. Reopen each sheet and repeat with its title and first control. Inspect a long name beside a short one. Look for equally prominent rectangles, loose alignment, a single tint across every region, and icons that suggest nonexistent actions. Compare the accents visible in the first viewport and the full screen, including the revised dark theme. Check the held and released states of a custom action for intermediate motion. Compare the weakest component to the matching Material or Material Web example.
-3. **Make at least one visible refinement** to the actual page based on that critique. Name the observed problem and the change. Recapture the same views and states, inspect the images side by side and repeat if the issue persists.
-4. Exercise each visible control. Drag sliders near both ends, reopen edits, switch themes, press and release a choice, and watch overlays enter and exit. If an initial preset is shown selected, reapply it: the displayed values should already match. Then change a member value and inspect the closed dashboard. Derive an active preset from its actual fields or clear the selection. Check that each secondary setting changes the behavior its label promises. Start a pointer inside an open sheet, release outside, and confirm the sheet stays open. Inspect an intermediate motion frame. The [motion sampler](../scripts/check-motion.py) can measure actual shapes, colors and positions with the page’s selectors. Confirm the delivered artifact opens with its assets and report the verified path, before/after screenshots and the refinement that improved it.
+## Inspect the first draft
 
-For a static site, the [capture helper](../scripts/capture-views.py) takes matching phone and desktop pictures in both themes. Run it once per draft with a separate output directory. Substitute the real selectors. Use a separate subdirectory for each additional overlay layout so its captures stay available. Open and compare the resulting images.
+Open the running screen at 390 × 844 and at desktop width in both themes. Open each distinct overlay. For a static app, substitute its selectors in the [capture command](../scripts/capture-views.py). Keep review images outside the delivered app.
 
 ```sh
 uv run "<skill-dir>/scripts/capture-views.py" --file index.html --out "../review/before" --toggle "#appearance" --open "#tile" --overlay "#settings"
 ```
+
+**Open the phone and desktop review images.** Enlarge the original frames to read the words at normal size. If a capture stops partway, repair the interaction and recapture the complete first draft before you change its design.
+
+- Read the header, focal card and open sheet in order. Start each with its subject. Delete category eyebrows, subtitles and labels repeating an action or value. Keep the unit beside the reading it qualifies.
+- Trace the focal subject, active items, commands and neutral surfaces in each theme. Check which colors actually appear when the screen opens. A swatch in the theme file only helps when an element uses it.
+- Compare peers with long and short names. Check the first phone viewport and the desktop columns for wasted space, repeated box shapes and symbols that imply an unavailable action. Compare the weakest component to its Material example.
+
+## Refine and compare
+
+Make at least one visible improvement from that inspection. Capture the same states again with the same selectors, using `--out "../review/after" --before "../review/before"`. **Open both new review images.** Each row now pairs the same screen before and after. Name the difference you can see and check that the other theme still works. Repeat if the issue persists. For additional overlay layouts, use their own before and after directories.
+
+## Exercise the controls
+
+- Hold and release each kind of control. Inspect an intermediate frame for switch travel, a shape change or a state layer. The [motion sampler](../scripts/check-motion.py) can measure actual shapes, colors and positions.
+- Drag the actual slider to each endpoint. Close the editor and read the resulting value, status and group total. Test each side of any threshold before reporting an activity such as heating or recording.
+- Apply a preset and manually edit a value it controls. Reopen the editor and check the dashboard summary. A retained choice must agree with the stored settings.
+- Watch overlays enter and exit. Start a pointer inside the sheet and release outside. The sheet should stay open. Dismiss from the scrim and repeat the main task after switching themes.
+
+Open the delivered app with its own assets. Link the two reviewed drafts and identify the visible change and the controls exercised.

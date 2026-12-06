@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["playwright"]
 # ///
-"""Compare three Material Color Utilities schemes on a local app at 390 x 844."""
+"""Compare Material Color Utilities schemes on a local app at 390 x 844."""
 import argparse
 import base64
 from html import escape
@@ -14,14 +14,20 @@ import tempfile
 
 from playwright.sync_api import Error, sync_playwright
 
-SCHEMES = ("expressive", "vibrant", "tonal-spot")
+# Keep each filename tied to the exact scheme and spec the builder can install.
+CANDIDATES = {
+    "expressive": ("expressive", "2025"),
+    "vibrant": ("vibrant", "2025"),
+    "tonal-spot": ("tonal-spot", "2025"),
+    "expressive-2021": ("expressive", "2021"),
+}
 MODES = ("light", "dark")
 GENERATOR = Path(__file__).with_name("generate-theme.mjs")
 
 
-def generate(seed, scheme):
+def generate(seed, scheme, spec):
     result = subprocess.run(
-        ["node", str(GENERATOR), "--seed", seed, "--scheme", scheme],
+        ["node", str(GENERATOR), "--seed", seed, "--scheme", scheme, "--spec", spec],
         capture_output=True, check=False,
     )
     if result.returncode:
@@ -82,8 +88,8 @@ def capture(browser, source, css, scheme, mode, output, expected):
 def comparison(browser, directory, source, seed, palettes):
     rows = []
     for mode in MODES:
-        for scheme in SCHEMES:
-            colors = palettes[scheme, mode]
+        for name, (scheme, spec) in CANDIDATES.items():
+            colors = palettes[name, mode]
             swatches = "".join(
                 f'<span style="background:{colors[role]};color:{colors[ink]}">{label}</span>'
                 for label, role, ink in (
@@ -93,19 +99,19 @@ def comparison(browser, directory, source, seed, palettes):
                     ("Surface", "surface-container", "on-surface"),
                 )
             )
-            rows.append(f'<figure><figcaption>{scheme} · {mode} '
-                        f'<a href="{scheme}.css">CSS</a></figcaption><div class="roles">{swatches}</div>'
-                        f'<img src="{scheme}-{mode}.png" width="390" height="844" '
-                        f'alt="{scheme} in {mode} mode"></figure>')
+            rows.append(f'<figure><figcaption>{scheme} {spec} · {mode} '
+                        f'<a href="{name}.css">CSS</a></figcaption><div class="roles">{swatches}</div>'
+                        f'<img src="{name}-{mode}.png" width="390" height="844" '
+                        f'alt="{scheme} {spec} in {mode} mode"></figure>')
     html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Theme comparison</title>
 <style>*{{box-sizing:border-box}}body{{margin:16px;background:#eee;color:#191919;font:16px system-ui}}
-h1{{font-size:20px}}main{{display:grid;grid-template-columns:repeat(3,390px);gap:16px}}
+h1{{font-size:20px}}main{{display:grid;grid-template-columns:repeat({len(CANDIDATES)},390px);gap:16px}}
 figure{{margin:0}}figcaption{{padding:4px 0 8px}}a{{float:right}}img{{display:block}}
 .roles{{display:flex;margin-bottom:8px}}.roles span{{flex:1;padding:6px;text-align:center;font-size:12px}}</style>
 <h1>{escape(source.name)} · {escape(seed)} · 390 × 844</h1><main>{''.join(rows)}</main></html>"""
     index = directory / "index.html"
     index.write_text(html, encoding="utf-8")
-    page = browser.new_page(viewport={"width": 1234, "height": 844})
+    page = browser.new_page(viewport={"width": 16 + len(CANDIDATES) * 406, "height": 844})
     try:
         page.goto(index.as_uri())
         page.screenshot(path=str(directory / "comparison.png"), full_page=True)
@@ -132,13 +138,13 @@ def main():
                 browser = playwright.chromium.launch(executable_path=args.executable_path)
                 try:
                     palettes = {}
-                    for scheme in SCHEMES:
-                        css = generate(args.seed, scheme)
-                        (staging / f"{scheme}.css").write_bytes(css)
+                    for name, (scheme, spec) in CANDIDATES.items():
+                        css = generate(args.seed, scheme, spec)
+                        (staging / f"{name}.css").write_bytes(css)
                         for mode in MODES:
                             palette = role_colors(css, mode)
-                            palettes[scheme, mode] = palette
-                            capture(browser, source, css, scheme, mode, staging / f"{scheme}-{mode}.png", palette["primary"])
+                            palettes[name, mode] = palette
+                            capture(browser, source, css, name, mode, staging / f"{name}-{mode}.png", palette["primary"])
                     comparison(browser, staging, source, args.seed, palettes)
                 finally:
                     browser.close()

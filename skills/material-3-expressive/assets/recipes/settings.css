@@ -1,7 +1,10 @@
 .preview-intensity {
-  display: grid;
-  gap: 4px;
-  padding: 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 16px 20px;
   border-radius: var(--md-sys-shape-corner-large);
 }
 .preview-presets { width: 100%; }
