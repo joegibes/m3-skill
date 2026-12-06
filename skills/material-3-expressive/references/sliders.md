@@ -16,7 +16,7 @@ In a standalone starter that loads [m3e-ui.js](../assets/m3e-ui.js), `<input typ
 | l | 56dp | 4 × 68dp | 16dp |
 | xl | 96dp | 4 × 108dp | 28dp |
 
-The native input supplies dragging, step rounding, arrow keys and Home/End. The transparent thumb has the same width as the painted one. The visual thumb center travels between 2px and width minus 2px. On every input or model update, set `--m3e-position` to `100 * (value - min) / (max - min)` percent, with max greater than min. Compute these quantities in the same direction as the native input.
+The native input supplies dragging, step rounding, arrow keys and Home/End. The painted 4dp handle narrows to 2dp while pressed and returns to full width on release. Its touch area and center stay in place. The visual thumb center travels between 2px and width minus 2px. On every input or model update, set `--m3e-position` to `100 * (value - min) / (max - min)` percent, with max greater than min. Compute these quantities in the same direction as the native input.
 
 Round only the two outer ends to the size in the table. The two edges facing the thumb use 2dp corners. The gap stays open while dragging. [Material slider measurements](https://m3.material.io/components/sliders/specs) · [Google implementation](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Slider.kt)
 

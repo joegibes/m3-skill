@@ -754,6 +754,26 @@ def check_tile_and_sheet(page: Page) -> None:
     page.mouse.click(x, scrim_y)
     expect(sheet).to_be_hidden()
     expect(tile).to_be_focused()
+    tile.click()
+    switch = sheet.get_by_role("switch")
+    checkmark = thumb.locator('[data-icon="check"]')
+    original = switch.is_checked()
+    switch.set_checked(False)
+    expect(checkmark).to_be_hidden()
+    expect(thumb).to_have_css("width", "16px")
+    switch.set_checked(True)
+    expect(checkmark).to_be_visible()
+    handle = sheet.locator(".m3e-slider-handle")
+    sheet.get_by_role("slider").hover()
+    page.mouse.down()
+    try:
+        assert handle.bounding_box()["width"] == 2
+    finally:
+        page.mouse.up()
+    assert handle.bounding_box()["width"] == 4
+    switch.set_checked(original)
+    sheet.get_by_role("button", name="Close settings").click()
+    expect(sheet).to_be_hidden()
 
 
 def verify_settings(browser: Browser, install: Path) -> str:

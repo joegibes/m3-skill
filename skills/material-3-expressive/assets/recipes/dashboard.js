@@ -74,6 +74,5 @@ for (const [name, levels] of Object.entries(presets)) {
 
 enabled.addEventListener("change", () => { editing.enabled = enabled.checked; render(); });
 gain.addEventListener("input", () => { editing.gain = gain.valueAsNumber; render(); });
-sheet.querySelector(".m3e-sheet-grip").addEventListener("click", () => sheet.close());
 
 render();

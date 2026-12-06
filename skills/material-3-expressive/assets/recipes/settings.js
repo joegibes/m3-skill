@@ -38,7 +38,6 @@ reset.addEventListener("click", () => {
 });
 
 tile.addEventListener("click", () => sheet.showModal());
-sheet.querySelector(".m3e-sheet-grip").addEventListener("click", () => sheet.close());
 
 enabled.addEventListener("change", () => {
   preview.enabled = enabled.checked;
