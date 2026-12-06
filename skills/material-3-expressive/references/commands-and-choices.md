@@ -1,5 +1,7 @@
 # Commands, choices and app bars
 
+Compare a single command with the [upstream button example](../vendor/material-web/docs/components/button.md) and [button implementation](../vendor/material-web/source/button/internal/button.js). For grouped Expressive motion, use the local controls below.
+
 Open the [working collection](../assets/recipes/commands.html) and its [event handlers](../assets/recipes/commands.js). It demonstrates each of the following roles using native elements. Use the full [button sizes and variants](components.md#buttons) when adapting the default small primitives.
 
 Choose by what remains after activation. A mode, sort order or filter retains a value. Show the current selection after focus moves. A command changes data once and returns to rest. A preset that copies values into editable fields is a command. Show its result in those fields. If the product actually stays in a named preset mode until the user switches modes, show that mode as a persistent choice.

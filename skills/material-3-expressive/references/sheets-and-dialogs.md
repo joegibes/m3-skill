@@ -1,5 +1,7 @@
 # Modal bottom sheets and basic dialogs
 
+Open the [upstream dialog examples](../vendor/material-web/docs/components/dialog.md) and [open/close handling](../vendor/material-web/source/dialog/internal/dialog.js) for baseline dialogs. For a bottom sheet use the local sheet anatomy and dismissal behavior below.
+
 ## Modal bottom sheet
 
 Open secondary controls while preserving the main screen and its state. Use a native dialog opened by `showModal()`, aligned to the bottom edge, up to 640dp wide. Fill with surface-container-low and on-surface text. Round only the top corners to 28dp. Apply the scrim token at 32% to the backdrop. Keep the content scrollable at short viewport heights.

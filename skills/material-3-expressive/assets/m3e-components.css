@@ -68,8 +68,16 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
   border: 1px solid var(--md-sys-color-outline-variant);
 }
 .m3e-card:is([data-active="true"], [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
-  --m3e-card-fill: var(--md-sys-color-primary-container);
-  --m3e-card-ink: var(--md-sys-color-on-primary-container);
+  --m3e-card-fill: var(--m3e-active-fill, var(--md-sys-color-primary-container));
+  --m3e-card-ink: var(--m3e-active-ink, var(--md-sys-color-on-primary-container));
+}
+.m3e-card[data-active-role="secondary"] {
+  --m3e-active-fill: var(--md-sys-color-secondary-container);
+  --m3e-active-ink: var(--md-sys-color-on-secondary-container);
+}
+.m3e-card[data-active-role="tertiary"] {
+  --m3e-active-fill: var(--md-sys-color-tertiary-container);
+  --m3e-active-ink: var(--md-sys-color-on-tertiary-container);
 }
 
 .m3e-switch {

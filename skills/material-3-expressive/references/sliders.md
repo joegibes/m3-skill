@@ -1,5 +1,7 @@
 # Sliders
 
+For range behavior, inspect the [upstream slider examples](../vendor/material-web/docs/components/slider.md) and the input handling in [the slider implementation](../vendor/material-web/source/slider/internal/slider.js). Use the Expressive measurements below for the visible rail and handle.
+
 Open Google's original [common measurements diagram](../assets/figures/slider-measurements.png) and [XS–XL size diagram](../assets/figures/slider-sizes.png) offline. The 4dp endpoint dot sits 6dp from the trailing edge measured to its center. The two gaps beside the thumb are each 6dp measured edge to edge.
 
 Choose a slider for a bounded numeric setting. Give the user its value and unit. Copy the range input, rail, two track pieces, vertical handle and end stop from the [settings recipe](../assets/recipes/settings.html) and the value mapping from [settings.js](../assets/recipes/settings.js). The horizontal recipe uses one CSS pixel per dp. Set `data-size` on the wrapper.

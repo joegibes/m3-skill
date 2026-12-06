@@ -1,5 +1,7 @@
 # Switches
 
+For switch state and events, inspect the [upstream switch example](../vendor/material-web/docs/components/switch.md) and the `selected` property handling in [its implementation](../vendor/material-web/source/switch/internal/switch.js).
+
 Use a switch when changing one setting takes effect immediately. A switch has two values. Opening an editor should simply read the current one. Copy the native checkbox and its two visual spans from the [settings recipe](../assets/recipes/settings.html). Its change handler writes the checked property back to the model.
 
 | State | Track (fill / 2dp outline) | Thumb (fill / optional icon) | Thumb diameter |

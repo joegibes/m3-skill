@@ -1,5 +1,7 @@
 # Cards, rows and commands
 
+On a stateful `.m3e-card`, `data-active-role="secondary"` or `"tertiary"` sets the active fill and ink together. The inactive item retains its ordinary surface. Use the same accent for the same meaning across the group. Keep purely informational symbols unframed; a filled round mark beside the title competes with the actual appearance button.
+
 A Material card presents one coherent subject, such as a story, message or product. Before arranging a grid, name the subject of each proposed card and what someone can learn or do there. [Material card guidelines](https://m3.material.io/components/cards/guidelines) · [Google's card examples](https://developer.android.com/develop/ui/compose/components/card)
 
 | What the content does | How to present it |

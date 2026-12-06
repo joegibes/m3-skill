@@ -19,16 +19,13 @@
     </header>
     <div class="m3e-pane preview-pane">
       <div class="m3e-role-surface preview-intensity">
-        <span>Intensity</span>
+        <span id="intensity-label">Intensity</span>
         <strong class="m3e-focal-value" id="current-intensity">35%</strong>
       </div>
-      <div class="preview-presets" role="group" aria-labelledby="preset-title">
-        <h2 id="preset-title">Set intensity</h2>
-        <div class="m3e-standard-group">
-          <button class="m3e-button" type="button" data-level="35">Low</button>
-          <button class="m3e-button" type="button" data-level="65">Medium</button>
-          <button class="m3e-button" type="button" data-level="100">High</button>
-        </div>
+      <div class="m3e-standard-group preview-presets" role="group" aria-labelledby="intensity-label">
+        <button class="m3e-button" type="button" data-level="35">Low</button>
+        <button class="m3e-button" type="button" data-level="65">Medium</button>
+        <button class="m3e-button" type="button" data-level="100">High</button>
       </div>
       <div class="m3e-row-group">
         <button type="button" class="m3e-card m3e-action-row" id="tile" data-variant="elevated" aria-haspopup="dialog" aria-controls="settings">
