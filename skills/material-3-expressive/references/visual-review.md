@@ -22,7 +22,7 @@ Make at least one visible improvement from that inspection. Capture the same sta
 
 - Hold and release each kind of control. Inspect an intermediate frame for switch travel, a shape change or a state layer. The [motion sampler](../scripts/check-motion.py) can measure actual shapes, colors and positions.
 - Drag the actual slider to each endpoint. Close the editor and read the resulting value, status and group total. Test each side of any threshold before reporting an activity such as heating or recording.
-- Apply a preset, edit one of its values and restore that value. A control that claims to recognize matching settings must recognize them again. Compare values in the units exposed to the user. A one-shot command can simply show its effect on the affected items.
+- For a command with a preview, start with different values for its affected settings. Compare the preview with every setting that actually changed. Then edit one of its values and restore that value. A control that claims to recognize matching settings must recognize them again. Compare values in the units exposed to the user. A one-shot command can simply show its effect on the affected items.
 - Follow every secondary setting through to its promised effect. For a sleep timer, start playback, set the timer, advance the browser clock to expiry and verify playback stops. Cancel it and verify playback continues past the original deadline. Keep secondary settings only when their effects work.
 - Watch overlays enter and exit. Start a pointer inside the sheet and release outside. The sheet should stay open. Dismiss from the scrim and repeat the main task after switching themes.
 

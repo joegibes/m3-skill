@@ -12,7 +12,7 @@ For each control, inspect the sentence it produces at minimum, maximum and after
 
 ## Standard button group
 
-Define a preset by the changes it promises. Use the same list of affected items for its preview and its handler. In the [mixer](../assets/recipes/dashboard.js), Mute mic names one channel and Silence explicitly names every channel. Apply a partial preset while an unrelated item has a custom value and verify that value survives.
+Define a preset by the changes it promises. If the command has a preview, render it from the same settings the handler applies. Include each changed property a user could set separately. A playback preset that enables repeat and changes speed should show both, for example “Repeat on · 1.25×”. In the [mixer](../assets/recipes/dashboard.js), Mute mic names one channel and Silence explicitly names every channel. Apply a partial preset while an unrelated item has a custom value and verify that value survives.
 
 Group related commands such as Add and Clear. Let a row of one-shot presets wrap as complete buttons or stack when their labels need room. On wide screens, keep these actions together near the fields they change. Default S buttons are 40dp high with 16dp inline padding, 20dp resting ends and 8dp pressed corners. At XS/S/M–XL use 18/12/8dp gaps. The pressed button can grow by about 15% while its immediate neighbors give up space. At an edge one neighbor absorbs the change. Respect minimum label width. Release restores the row. Handle keyboard and pointer press; disable width motion when reduced motion is requested. [Material button groups](https://m3.material.io/components/button-groups/specs)
 
