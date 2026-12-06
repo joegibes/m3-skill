@@ -942,6 +942,38 @@ def verify_panel_and_selection(browser: Browser, install: Path, tmp_dir: Path) -
     return "panel and editorial flows, offline fonts and theme action passed with storage denied"
 
 
+def verify_dashboard(browser: Browser, install: Path, tmp_dir: Path) -> str:
+    dest = tmp_dir / "dashboard"
+    subprocess.run(["node", str(install / "scripts/init-web.mjs"), "--profile", "app",
+                    "--starter", "dashboard", "--scheme", "expressive", "--spec", "2021",
+                    "--out-dir", str(dest)], check=True, capture_output=True)
+    with browser.new_context(offline=True, viewport={"width": 390, "height": 844}) as ctx:
+        page = ctx.new_page()
+        page.goto((dest / "index.html").as_uri())
+        page.get_by_role("button", name="Silence").click()
+        expect(page.locator("#peak")).to_have_text("Muted")
+        line_input = page.get_by_role("button", name="Line input")
+        line_input.click()
+        expect(page.get_by_label("Gain", exact=True)).to_be_disabled()
+        page.get_by_role("switch").check()
+        page.get_by_label("Gain", exact=True).fill("0")
+        page.keyboard.press("Escape")
+        expect(line_input).to_contain_text("0 dB")
+        expect(page.locator("#peak-source")).to_contain_text("Line input")
+        page.get_by_role("button", name="Rehearsal").click()
+        expect(line_input).to_contain_text("8 dB")
+        line_input.click()
+        expect(page.get_by_label("Gain", exact=True)).to_have_value("-8")
+        page.keyboard.press("Escape")
+        page.locator("#appearance").click()
+        layout = page.locator(".mixer-pane")
+        tracks = "el => getComputedStyle(el).gridTemplateColumns.split(' ').length"
+        assert layout.evaluate(tracks) == 1
+        page.set_viewport_size({"width": 1440, "height": 900})
+        assert layout.evaluate(tracks) == 2
+    return "installed collection, shared editor, zero gain, mute, presets and responsive pane passed"
+
+
 def verify_inline_actions(browser: Browser, install: Path) -> str:
     with open_html_file(browser, install / "assets/recipes/inline-actions.html", "updates") as (_, session):
         page = session.page
@@ -1062,6 +1094,7 @@ def main() -> int:
             ("12. Offline Material Web runtime", lambda b: verify_material_web(b, install, tmp_dir)),
             ("13. Panel and editorial starters", lambda b: verify_panel_and_selection(b, install, tmp_dir)),
             ("14. Inline actions and range upgrade", lambda b: verify_inline_actions(b, install)),
+            ("15. Installed collection dashboard", lambda b: verify_dashboard(b, install, tmp_dir)),
         ]
 
         results: list[tuple[str, str, str]] = []

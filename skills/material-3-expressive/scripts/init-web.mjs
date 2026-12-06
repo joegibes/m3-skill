@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const help = `Usage: node init-web.mjs --profile app|editorial --out-dir <directory> [--seed "#3B5BA9"] [--scheme <scheme>] [--spec 2021|2025] [--starter settings|panel|selection|commands|inline-actions|material-web] [--material-web]
+const help = `Usage: node init-web.mjs --profile app|editorial --out-dir <directory> [--seed "#3B5BA9"] [--scheme <scheme>] [--spec 2021|2025] [--starter dashboard|settings|panel|selection|commands|inline-actions|material-web] [--material-web]
 Copies the foundation and component CSS, generates theme.css offline, and prints stylesheet
 links relative to the current directory (run beside the target HTML). Existing identical
 files can be reused. --starter writes a working index.html, app.js and styles.css beside
@@ -15,6 +15,7 @@ Both profiles use expressive by default. Node 20+.`;
 // Builders often run the initializer from outside the installed skill.
 // Emit absolute reading paths on stderr so stdout remains pasteable HTML.
 const starterComponents = {
+  dashboard: ["slider", "switch"],
   settings: ["slider", "switch"],
   panel: ["slider", "radio"],
   commands: ["button", "list"],
@@ -30,7 +31,11 @@ function printStarterReferences(starter) {
     const module = component === "textfield" ? "text-field" : component;
     const guide = new URL(`docs/components/${module}.md`, vendor);
     const source = new URL(`source/${component}/internal/${module}.js`, vendor);
-    console.error(`Open the ${component} example: ${fileURLToPath(guide)}\n  Implementation: ${fileURLToPath(source)}`);
+    console.error(`Open the ${component} example: ${fileURLToPath(guide)}`);
+    const markdown = fs.readFileSync(guide, "utf8").replaceAll("\r\n", "\n");
+    const example = markdown.match(/^`{3}html\n([\s\S]*?)\n`{3}/m)?.[1];
+    if (example && example.length <= 480) console.error(example);
+    console.error(`  Implementation: ${fileURLToPath(source)}`);
   }
 }
 

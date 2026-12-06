@@ -1,0 +1,24 @@
+.mixer { max-width: 60rem; }
+.mixer .m3e-title-row { margin-block-end: 8px; }
+.mixer-pane { gap: 24px; align-items: start; }
+.mix-controls { display: grid; gap: 20px; min-width: 0; }
+.mixer-pane h2 { margin: 0 0 8px; font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain); }
+.mix-reading { padding: 20px; border-radius: var(--md-sys-shape-corner-large); }
+.mix-reading h2 { margin: 0; }
+.mix-reading .m3e-focal-value { margin: 10px 0; }
+.mix-reading small { font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size) / 1 var(--md-ref-typeface-plain); }
+.mix-reading meter:not([hidden]) { display: block; appearance: none; width: 100%; height: 8px; }
+.mix-reading meter::-webkit-meter-bar { background: color-mix(in srgb, currentColor 25%, transparent); height: 8px; border: 0; border-radius: 4px; }
+.mix-reading meter::-webkit-meter-optimum-value { background: currentColor; border-radius: inherit; }
+#gain-meter { color: inherit; }
+#peak-source { margin: 8px 0 0; }
+#presets button { border: 0; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.channel { --m3e-card-fill: var(--md-sys-color-surface-container-low); }
+.channel[data-enabled="true"] .channel-icon { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+.channel-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
+.channel .m3e-card-supporting { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 12px; }
+@media (min-width: 720px) {
+  .mixer { padding: 32px; }
+  .mixer-pane { grid-template-columns: 1fr 1fr; padding: 24px; }
+}

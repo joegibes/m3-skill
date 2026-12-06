@@ -75,7 +75,7 @@ const ALL_EXPECTED_COLOR_TOKENS = [
   ...EXPECTED_CUSTOM_COLOR_TOKENS,
 ];
 
-const RECIPES = ["commands", "inline-actions", "material-web", "panel", "selection", "settings"].map(name => "assets/recipes/" + name + ".html");
+const RECIPES = ["commands", "dashboard", "inline-actions", "material-web", "panel", "selection", "settings"].map(name => "assets/recipes/" + name + ".html");
 
 const results = [];
 

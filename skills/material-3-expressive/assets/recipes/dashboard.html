@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio mixer</title>
+  <link rel="stylesheet" href="../m3e-tokens.css">
+  <link rel="stylesheet" href="../m3e-components.css">
+  <link rel="stylesheet" href="recipe.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="../m3e-ui.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <main class="mixer">
+    <header class="m3e-title-row"><h1>Audio mixer</h1><button class="m3e-icon-button" type="button" id="appearance" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
+    <div class="m3e-pane mixer-pane">
+      <div class="mix-controls">
+        <section class="mix-reading m3e-role-surface" aria-labelledby="peak-label">
+          <h2 id="peak-label">Highest channel gain</h2>
+          <p class="m3e-focal-value"><span id="peak"></span> <small id="unit">dB</small></p>
+          <meter id="gain-meter" aria-label="Highest enabled channel gain in decibels" min="-60" max="0"></meter>
+          <p id="peak-source"></p>
+        </section>
+        <section aria-labelledby="preset-heading">
+          <h2 id="preset-heading">Apply mix</h2>
+          <div id="presets" class="m3e-connected-group"></div>
+        </section>
+      </div>
+      <section aria-labelledby="channel-heading">
+        <h2 id="channel-heading">Channels</h2>
+        <div id="channels" class="m3e-row-group"></div>
+        <template id="channel-row"><button type="button" class="m3e-card m3e-action-row channel" aria-haspopup="dialog" aria-controls="channel-sheet">
+          <span class="channel-icon" aria-hidden="true"></span>
+          <span class="m3e-card-title"></span><span class="m3e-card-supporting"></span>
+          <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+        </button></template>
+      </section>
+    </div>
+    <dialog id="channel-sheet" class="m3e-sheet" aria-labelledby="channel-name">
+      <button type="button" class="m3e-sheet-grip" aria-label="Close channel controls"></button>
+      <h2 id="channel-name"></h2>
+      <label class="sheet-row">Channel enabled
+        <span class="m3e-switch"><input type="checkbox" id="enabled" role="switch"><span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span></span>
+      </label>
+      <div class="sheet-row"><label for="gain">Gain</label><output id="gain-value" for="gain"></output></div>
+      <input type="range" id="gain" min="-60" max="0" step="1" data-size="s">
+    </dialog>
+  </main>
+</body>
+</html>
