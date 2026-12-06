@@ -4,11 +4,11 @@ const channels = [
   { id: "line", name: "Line input", icon: "cable", gain: -16, enabled: false },
   { id: "playback", name: "Playback", icon: "headphones", gain: -12, enabled: false },
 ];
-// Omitted channels mute and retain their gain for the next edit.
+// Each entry names the affected channels. A null gain mutes that channel.
 const presets = {
-  Interview: { mic: -8, music: -22 },
+  "Mute mic": { mic: null },
   Rehearsal: { mic: -12, music: -10, line: -8, playback: -16 },
-  Silence: {},
+  Silence: Object.fromEntries(channels.map(channel => [channel.id, null])),
 };
 const sheet = document.querySelector("#channel-sheet");
 const gain = document.querySelector("#gain");
@@ -61,10 +61,12 @@ for (const [name, levels] of Object.entries(presets)) {
   button.className = "m3e-button";
   button.textContent = name;
   button.addEventListener("click", () => {
-    channels.forEach(channel => {
-      channel.enabled = Object.hasOwn(levels, channel.id);
-      if (channel.enabled) channel.gain = levels[channel.id];
-    });
+    for (const channel of channels) {
+      if (!Object.hasOwn(levels, channel.id)) continue;
+      const level = levels[channel.id];
+      channel.enabled = level !== null;
+      if (channel.enabled) channel.gain = level;
+    }
     render();
   });
   document.querySelector("#presets").append(button);
