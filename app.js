@@ -81,6 +81,7 @@ function route() {
   mobileDemo.value = demo.id;
   $('#model-control').hidden = !demo.models;
   if (demo.models) {
+    if (!demo.models.some(item => item.id === rightModelId)) rightModelId = '';
     modelPicker.replaceChildren(...demo.models.map(item => new Option(item.name, item.id)));
     $('#comparison-model').replaceChildren(new Option('Same model', ''), ...demo.models.map(item => new Option(item.name, item.id)));
     $('#comparison-model').value = rightModelId;
@@ -93,11 +94,11 @@ function chooseModel(next) {
   model = next;
   modelPicker.value = model.id;
   const available = model.arms.filter(arm => arm.available);
-  const saved = modelState.get(model.id);
-  singleArm = saved?.singleArm ?? available.at(-1)?.id;
-  pair = saved ? [...saved.pair] : [available[0]?.id, available.at(-1)?.id];
+  const saved = modelState.get(demo.id + ':' + model.id);
+  singleArm = saved?.singleArm ?? available.at(-1)?.id ?? model.arms.at(-1)?.id;
+  pair = saved ? [...saved.pair] : [model.arms[0]?.id, model.arms.at(-1)?.id];
   group($('#arms'), model.arms.map(arm => ({
-    ...arm, disabled: !arm.available, title: arm.available ? arm.label : arm.label + ' build pending'
+    ...arm, disabled: false, title: arm.available ? arm.label : arm.label + ' (not recorded)'
   })), id => { singleArm = id; render(); });
   render();
 }
@@ -150,6 +151,8 @@ function makePane(index) {
 }
 
 function showFrame(view, path, label) {
+  if (view.placeholder) view.placeholder.hidden = true;
+  $('.actions', view.section).hidden = false;
   if (!view.frames.has(path)) {
     const frame = view.templateFrame.cloneNode();
     frame.title = label;
@@ -161,6 +164,35 @@ function showFrame(view, path, label) {
   for (const [url, frame] of view.frames) frame.hidden = url !== path;
   view.path = path;
   $('.external', view.section).setAttribute('href', path);
+}
+
+function showPlaceholder(view, entry, paneModel) {
+  for (const frame of view.frames.values()) frame.hidden = true;
+  view.path = null;
+  $('.actions', view.section).hidden = true;
+  if (!view.placeholder) {
+    const el = document.createElement('div');
+    el.className = 'skeleton-stage';
+    el.innerHTML =
+      '<div class="sk-wireframe" aria-hidden="true">' +
+        '<div class="sk-bar"><span class="sk-pill"></span><span class="sk-circle"></span></div>' +
+        '<div class="sk-hero"></div>' +
+        '<div class="sk-chips"><span></span><span></span><span></span></div>' +
+        '<div class="sk-grid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div>' +
+        '<div class="sk-list"><span></span><span></span></div>' +
+      '</div>' +
+      '<div class="sk-overlay">' +
+        '<span class="sk-badge"><span class="m3e-symbol" data-icon="layers_clear" aria-hidden="true"></span></span>' +
+        '<p class="sk-title"></p>' +
+        '<p class="sk-sub"></p>' +
+      '</div>';
+    view.device.append(el);
+    view.placeholder = el;
+  }
+  $('.sk-title', view.placeholder).textContent = 'No "' + entry.label + '" build';
+  $('.sk-sub', view.placeholder).textContent =
+    (paneModel ? paneModel.name + ' — ' : '') + 'Baseline build wasn’t captured for this example.';
+  view.placeholder.hidden = false;
 }
 
 function alignAppearance(frame) {
@@ -184,22 +216,22 @@ function render() {
   const isModel = Boolean(demo.models);
   const rightModel = demo.models?.find(item => item.id === rightModelId) ?? model;
   const crossModel = isModel && rightModel !== model;
-  const canCompare = isModel && (crossModel || model.arms.filter(arm => arm.available).length > 1);
+  const canCompare = isModel && (crossModel || model.arms.length > 1);
   const comparing = canCompare && mode === 'compare';
   $('#modes').hidden = !canCompare;
-  $('#comparison-model-control').hidden = !comparing;
+  $('#comparison-model-control').hidden = !comparing || (demo.models?.length ?? 0) < 2;
   $('#arms').hidden = !isModel || comparing || model.arms.length < 2;
   selectGroup($('#modes'), comparing ? 'compare' : 'single');
   selectGroup($('#viewport'), viewport);
   selectGroup($('#arms'), singleArm);
-  if (isModel) modelState.set(model.id, { singleArm, pair: [...pair] });
+  if (isModel) modelState.set(demo.id + ':' + model.id, { singleArm, pair: [...pair] });
 
   panes.classList.toggle('paired', comparing);
   panes.dataset.viewport = viewport;
   const selections = isModel ? [model.arms.find(arm => arm.id === (comparing ? pair[0] : singleArm))] : [demo];
   if (comparing) {
-    const selectedRight = rightModel.arms.find(arm => arm.available && arm.id === (crossModel ? rightArm : pair[1]));
-    selections.push(selectedRight ?? rightModel.arms.filter(arm => arm.available).at(-1));
+    const selectedRight = rightModel.arms.find(arm => arm.id === (crossModel ? rightArm : pair[1]));
+    selections.push(selectedRight ?? rightModel.arms.at(-1));
   }
   $('#status').hidden = selections.every(Boolean);
   if (!$('#status').hidden) $('#status').textContent = 'This build is pending.';
@@ -210,19 +242,20 @@ function render() {
     $('.arm-picker', view.section).hidden = !comparing;
     const paneModel = index === 1 ? rightModel : model;
     if (comparing) {
-      if (view.select.dataset.model !== paneModel.id) {
-        view.select.replaceChildren(...paneModel.arms.map(arm => {
-          const option = new Option(arm.label, arm.id);
-          option.disabled = !arm.available;
-          return option;
-        }));
-        view.select.dataset.model = paneModel.id;
+      const modelKey = demo.id + ':' + paneModel.id;
+      if (view.select.dataset.model !== modelKey) {
+        view.select.replaceChildren(...paneModel.arms.map(arm => new Option(arm.label, arm.id)));
+        view.select.dataset.model = modelKey;
       }
       view.select.value = entry.id;
     }
     const dim = $('.dimension', view.section);
     dim.textContent = view.device.clientWidth + ' × ' + view.device.clientHeight;
-    showFrame(view, entry.previewPath, isModel ? demo.title + ' · ' + paneModel.name + ' · ' + entry.label : demo.title);
+    if (entry.available !== false && entry.previewPath) {
+      showFrame(view, entry.previewPath, isModel ? demo.title + ' · ' + paneModel.name + ' · ' + entry.label : demo.title);
+    } else {
+      showPlaceholder(view, entry, paneModel);
+    }
   });
   if (paneViews[1]) paneViews[1].section.hidden = !comparing;
 }
