@@ -2,13 +2,19 @@ const replyButton = document.querySelector("#reply");
 const markRead = document.querySelector("#read");
 const composer = document.querySelector("#composer");
 const alerts = document.querySelector("#alerts");
+const volume = document.querySelector("#volume");
+function renderSound() {
+  const state = alerts.querySelector(".m3e-tile-state");
+  if (alerts.ariaPressed !== "true") state.textContent = "Off";
+  else state.textContent = volume.valueAsNumber === 0 ? "Muted" : "On";
+  document.querySelector("#volume-reading").value = volume.value + "%";
+}
 alerts.addEventListener("click", () => {
   alerts.ariaPressed = String(alerts.ariaPressed !== "true");
-  alerts.querySelector(".m3e-tile-state").textContent = alerts.ariaPressed === "true" ? "On" : "Off";
+  renderSound();
 });
-document.querySelector("#volume").addEventListener("input", event => {
-  document.querySelector("#volume-reading").value = event.target.value + "%";
-});
+volume.addEventListener("input", renderSound);
+renderSound();
 replyButton.addEventListener("click", () => {
   composer.hidden = !composer.hidden;
   replyButton.ariaExpanded = String(!composer.hidden);

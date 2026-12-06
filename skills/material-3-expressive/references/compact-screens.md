@@ -4,6 +4,8 @@ Give the phone screen one title and place its appearance action on the same line
 
 ## Write the content in reading order
 
+Compose the first header as a title and its working action. Copy that structure from the starter. A departures app can open with “Departures” beside the theme action, followed by “York” and “08:42” in the content pane. Apply the same rule to each card and sheet. Start with its subject or control. Remove uppercase category labels above a name when the name, icon or control already identifies it. If the title needs a clearer noun, rewrite the title itself.
+
 1. Identify the subject or value people came to see. Give that item the strongest type. Place its unit beside the number. Use aligned body text for readings people compare, and title or label type for the names they scan.
 2. Read the heading and first item aloud together. Under “Departures”, “08:42 · York” already identifies a departure. “Departure details”, “Scheduled departure” and “View journey information” add three lines before the reader learns anything new. Keep “Platform 3” if the traveler needs it. Retain requested editorial content and real consequences, errors and instructions.
 3. Use a single label for each action. An icon beside text should clarify the action or identify the object. Only give the icon its own button shape when it performs a separate action. Omit subtitles, decorative symbols and invented metadata.

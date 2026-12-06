@@ -20,6 +20,26 @@ Use one primary reading position. Keep the title and the value it identifies tog
 
 Choose `.m3e-card` for a filled card with 12px corners and 16px padding. Set `data-variant="elevated"` for a low tonal surface and level 1 shadow, or `data-variant="outlined"` for a surface and outline. Use `.m3e-card-title` and, only for a distinct fact, `.m3e-card-supporting`. Use `.m3e-focal-value` for the principal reading when the number itself leads the screen. For grouped interactive rows, place `.m3e-card.m3e-action-row` children directly inside `.m3e-row-group`. The shared stylesheet aligns the title, joins the inner corners and rounds the outer ends. [Component CSS](../assets/m3e-components.css)
 
+## Fit the same setting to its context
+
+Take “Sound” in the [updates recipe](../assets/recipes/inline-actions.html). In a list of settings its name and state fit on one line. When sound and its volume belong together, use a compact tile with its value directly under the name. Both versions below toggle the same boolean. Render one version and update its visible state and `aria-pressed` together.
+
+```html
+<!-- A row among related settings -->
+<div class="m3e-row-group">
+  <button type="button" class="m3e-card m3e-action-row" aria-pressed="true">
+    <span class="m3e-card-title">Sound</span><span class="m3e-card-supporting">On</span>
+  </button>
+</div>
+
+<!-- A tile directly above the volume control -->
+<button type="button" class="m3e-card m3e-status-tile" aria-pressed="true">
+  <span class="m3e-tile-label">Sound</span><span class="m3e-tile-state">On</span>
+</button>
+```
+
+In the running recipe, the message follows the volume control on a phone. At 48rem the controls and message sit side by side, aligned at the top. The tile keeps the same two lines and padding across that breakpoint. Its height grows when text wraps. For a desktop collection, put related rows in one column and the next section in the other. Check the last row and the beginning of the next section together at both widths. [Layout CSS](../assets/recipes/inline-actions.css)
+
 ## Match the hit area and the state
 
 Give a card with one action a single button or link. Place a plain directional symbol within the same target when the outcome opens details. If the card holds independent controls, use a noninteractive container with real buttons or inputs inside.

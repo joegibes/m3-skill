@@ -22,8 +22,17 @@
     background-color var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast),
     color var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast);
 }
-button.m3e-card:enabled:active, a.m3e-card[href]:active,
-button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
+@media (prefers-reduced-motion: no-preference) {
+  button.m3e-card:enabled:not([aria-disabled="true"]):active,
+  a.m3e-card[href]:not([aria-disabled="true"]):active,
+  button[aria-pressed]:has(.m3e-tile-state):enabled:not([aria-disabled="true"]):active { scale: .97; }
+}
+.m3e-card.m3e-status-tile {
+  align-content: start;
+  min-block-size: 48px;
+  gap: 2px;
+  padding: 10px 16px;
+}
 
 :where(button.m3e-card, a.m3e-card[href], label.m3e-card:has(input),
   button[aria-pressed]:has(.m3e-tile-state), .m3e-button, .m3e-icon-button,
@@ -327,7 +336,9 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
 }
 .m3e-icon-button { position: relative; width: 40px; padding: 0; font-size: 24px; }
 .m3e-icon-button::after { position: absolute; inset: -4px; content: ""; }
-.m3e-button:active, .m3e-icon-button:active { border-radius: 8px; }
+.m3e-button:not(:disabled, [aria-disabled="true"]):active,
+.m3e-icon-button:not(:disabled, [aria-disabled="true"]):active { border-radius: 8px; }
+:is(.m3e-button, .m3e-icon-button):disabled { cursor: default; opacity: .6; }
 .m3e-chip {
   min-height: 32px;
   border-radius: 8px;
@@ -349,11 +360,11 @@ button[aria-pressed]:has(.m3e-tile-state):enabled:active { scale: .98; }
     border-radius var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .m3e-standard-group > .m3e-button:is(:active, [data-pressed]) { flex-grow: 1.15; }
-  .m3e-standard-group > :has(+ :is(:active, [data-pressed])),
-  .m3e-standard-group > :is(:active, [data-pressed]) + * { flex-grow: .925; }
-  .m3e-standard-group > :first-child:is(:active, [data-pressed]) + *,
-  .m3e-standard-group > :has(+ :last-child:is(:active, [data-pressed])) { flex-grow: .85; }
+  .m3e-standard-group > .m3e-button:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { flex-grow: 1.15; }
+  .m3e-standard-group > :has(+ :is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])),
+  .m3e-standard-group > :is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) + * { flex-grow: .925; }
+  .m3e-standard-group > :first-child:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) + *,
+  .m3e-standard-group > :has(+ :last-child:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])) { flex-grow: .85; }
 }
 .m3e-connected-group { width: 100%; max-width: 40rem; gap: 2px; }
 .m3e-choice { position: relative; flex: 1; padding-inline: 8px; border-radius: 8px; }

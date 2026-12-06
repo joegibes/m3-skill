@@ -10,7 +10,7 @@ Give the most important subject the strongest type and shape. Group related cont
 
 ## Choose the layout before choosing the controls
 
-Start with the row that describes the **screen**. Open its guide and runnable example. The example supplies component anatomy and behavior; replace its sample content with the product’s own subjects, values and actions.
+Start with the row that describes the **screen**. Open its guide and runnable example first. Sketch the first viewport using the actual headings, values and actions. Use the decision table below as you reach each component. Read the relevant section, apply it to the working markup, then continue to the next decision.
 
 | Screen | Read first | Starting example |
 | --- | --- | --- |
@@ -23,17 +23,17 @@ Start with the row that describes the **screen**. Open its guide and runnable ex
 
 | Design decision | Open before implementing it |
 | --- | --- |
-| Which colors carry the focal subject, secondary controls and complementary active state? | [Generated color roles and paired inks](references/color-and-surfaces.md). Start with the expressive scheme. Test another when the product or supplied theme calls for it. Inspect the three accent families **on the actual screen** in both themes. |
-| Which text should someone read first, and which surfaces belong together? | [Type scale, shapes and springs](references/type-shape-and-motion.md). Use Google Sans Flex for prominent readings and titles, Roboto Flex for labels and real values. Grouped items can share edges; give a standalone subject its own silhouette. |
+| Which colors carry the focal subject, secondary controls and complementary active state? | Use the [official tool workflow](references/color-and-surfaces.md). Open Material Web’s role mappings in [light](vendor/material-web/docs/theming/images/color-scheme-light.webp) and [dark](vendor/material-web/docs/theming/images/color-scheme-dark.webp). Choose what gets an accent at first glance and what belongs on a neutral surface. |
+| Which text should someone read first, and which surfaces belong together? | [Assign type to the content](references/type-shape-and-motion.md#assign-type-to-the-content). Use Google Sans Flex for prominent readings and titles, Roboto Flex for labels and real values. Grouped items can share edges; give a standalone subject its own silhouette. |
 | Is this a one-shot action, a retained choice, a filter, or a destination? | [Commands and choices](references/commands-and-choices.md), [working command groups](assets/recipes/commands.html) and the [component catalog](references/components.md). A persistent selection must agree with the model after subsequent edits. |
 | Does the interaction reveal a sheet or dialog, set a bounded value, or toggle a device? | Open the applicable [overlay](references/sheets-and-dialogs.md), [slider](references/sliders.md) or [switch](references/switches.md) guide and the [settings handlers](assets/recipes/settings.js). Preserve handle gaps, end stops, switch travel and scrim-only dismissal. |
 
 ## Build with the installed assets
 
-From the output folder run the [initializer](scripts/init-web.mjs) with the selected starter (`settings`, `panel`, `inline-actions`, `commands`, `selection` or `material-web`). Use `editorial` for the selection recipe. Supply a meaningful source color through `--seed` when available. The [generator](scripts/generate-theme.mjs) produces both schemes.
+From the output folder run the [initializer](scripts/init-web.mjs) with the selected starter (`settings`, `panel`, `inline-actions`, `commands`, `selection` or `material-web`). Use `editorial` for the selection recipe.
 
 ```sh
-node "<skill-dir>/scripts/init-web.mjs" --profile app --starter <starter> --out-dir .
+node "<skill-dir>/scripts/init-web.mjs" --profile app --starter <starter> --seed "<source-hex>" --out-dir .
 ```
 
 Read the chosen recipe’s HTML, adjacent JS and CSS together. Use the [component CSS](assets/m3e-components.css) and [shared UI behavior](assets/m3e-ui.js) for Expressive controls. Bind their values and labels to one model. Keep animated nodes mounted when their state changes. Preserve the [foundation tokens](assets/m3e-tokens.css), [fonts](assets/fonts/type.css) and [Material Symbols Rounded](assets/icons/symbols.css) in the delivered site. Use an empty `<span class="m3e-symbol" data-icon="settings"></span>` for a symbol. Omit decorative icons, pictograms and hand-drawn substitutes.
@@ -41,5 +41,13 @@ Read the chosen recipe’s HTML, adjacent JS and CSS together. Use the [componen
 Open the [Material Web introduction](vendor/material-web/docs/intro.md) and the upstream example for each control you adapt. For instance, consult the [switch example](vendor/material-web/docs/components/switch.md) and [its state implementation](vendor/material-web/source/switch/internal/switch.js), or the [slider example](vendor/material-web/docs/components/slider.md) and [its input implementation](vendor/material-web/source/slider/internal/slider.js). The [Material Web guide](references/material-web.md) routes other components. The [element registry](vendor/material-web/source/all.js) leads to each implementation. For standard Material elements, the initializer’s `--material-web` flag installs and loads the [offline library](vendor/material-web/material-web.js).
 
 ## Inspect and refine before delivery
+
+**Use Google’s color tooling on every new theme.** Use the product’s Material Theme Builder export when supplied. For a new scheme, run the [bundled Google Material Color Utilities generator](scripts/generate-theme.mjs) through the initializer. Once the first screen exists, compare expressive, vibrant and tonal-spot on that screen with the [palette comparison script](scripts/compare-themes.py).
+
+```sh
+uv run "<skill-dir>/scripts/compare-themes.py" --file index.html --seed "<source-hex>" --out "../review/color"
+```
+
+View the comparison, including dark mode with several items active. Choose the candidate that gives the focal subject priority and keeps supporting states distinct. If all three read alike, fix the component-to-role mappings. If the source hue overwhelms the product, try a different source with a reason. Install the chosen generated CSS as the app’s theme, then inspect the app again. For a supplied Material theme, inspect its actual paired roles on the screen and preserve its approved colors. Record the tool, source, chosen variant or supplied export, and comparison image with the refinement.
 
 Follow the [visual review](references/visual-review.md) on the actual first draft. View phone and desktop in both themes, including open overlays. Make **at least one visible improvement** to the composition, typography, color or controls in response to what you saw. Recapture and inspect the same views. Exercise the main task, including manual edits after a preset, and report the before/after evidence.

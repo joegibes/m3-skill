@@ -20,7 +20,9 @@ function render() {
   currentIntensity.textContent = valueLabel.value;
   reset.disabled = preview.enabled === defaults.enabled && preview.level === defaults.level;
   tile.dataset.active = String(preview.enabled);
-  statusLabel.textContent = preview.enabled ? "On · " + valueLabel.value : "Off";
+  if (!preview.enabled) statusLabel.textContent = "Off";
+  else if (preview.level === 0) statusLabel.textContent = "No output";
+  else statusLabel.textContent = "On · " + valueLabel.value;
 }
 
 for (const preset of presets) {

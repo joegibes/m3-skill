@@ -1,43 +1,42 @@
 # Color and surfaces
 
-Start with the project's Material roles. For a new theme, use a supplied brand seed, sample a meaningful color in its artwork, or choose a hue associated with the subject. A trail map might take its source from sandstone. Generate both themes from the same seed and scheme with the [offline generator](../scripts/generate-theme.mjs). [Material Web color guide](../vendor/material-web/docs/theming/color.md)
+Use Google's color tools for every new or changed palette. Generate light and dark roles with Material Color Utilities (bundled in the skill), or export both schemes from Material Theme Builder. When the project already supplies a complete Material theme, load its role sets and preserve its identity. Use the same Google workflow for any new scheme the brief calls for. [Material Web color guide](https://material-web.dev/theming/color/) · [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/) · [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)
+
+## Generate, compare and apply the theme
+
+1. **Choose the source.** Use the supplied brand seed when given. Otherwise look at the actual subject, identity and artwork. A trail planner could draw from a printed trail marker, local rock or vegetation. If more than one source makes sense, compare the strongest candidates separately. Preserve exact brand colors in artwork where required.
+2. **Map roles onto real content.** Build the main view with Material role tokens. Include the principal value or action, related controls, selected state and surrounding surface so the comparison shows where the color goes. Use the role diagrams below.
+3. **Render alternatives.** From a new scaffold's output directory, run the following command with the actual entry page, a six-digit sRGB source and a fresh review directory. The page must link one active stylesheet named `theme.css`. It uses the bundled Google generator for expressive, vibrant and tonal-spot candidates and renders the same page with each candidate in light and dark. For a second source, use a separate review directory.
+
+```sh
+uv run "<skill-dir>/scripts/compare-themes.py" --file index.html --seed "<source hex>" --out "<review-dir>"
+```
+
+4. **Choose from the rendered screens.** Open `<review-dir>/index.html` to see the six phone captures together. Inspect the principal subject first, then the controls, selected state and grouped surfaces. Compare a strong accent on a small control with the same family's container across a larger area. In dark mode, see whether a bright panel overwhelms its reading or whether the controls disappear into their surroundings. If every candidate has the same issue, change which component uses which role and compare again. If the hues themselves do not suit the subject, try another product-informed source when the brand permits.
+5. **Apply the selected export.** For a new scaffold, copy `<review-dir>/<selected scheme>.css` over the app's `theme.css`. Reload the real application in light and dark and open its main interactive state. Check that the chosen scheme reaches the page, any sheet or dialog, and the controls inside. Keep the source, scheme and visible reason for the choice in the design review.
+
+For a framework app, render its working preview with each generated role set. Reuse the chosen seed, scheme, spec and contrast when emitting Tailwind or JSON, or scope the same CSS using `--root`. Keep the project's theme loading and switching conventions. If the project uses a Material Theme Builder export, compare the exported light and dark roles on the same view and integrate the selected export. If local generation is unavailable, use Theme Builder to export the roles. If neither Google tool is available, report theme generation as incomplete.
 
 ## Give color a visible job
 
-Compose with the generated palettes at the size people will actually see. Give the canvas a quiet surface, distinguish the main content region with another tier, and assign accents to actions, selection or a meaningful focal subject. On a route planner, primary could mark the chosen trail, a secondary container could group route controls and a tertiary accent could identify elevation on the chart. Repeat these meanings throughout the screen. Use the matching on-role for every fill.
+Open the two diagrams and trace one key color to its accent, its container and the foreground paired with each. Then follow a system role into a component using the token diagram. For example, a filled button uses primary with on-primary, while a tonal button uses secondary-container with on-secondary-container. Follow the same path for the screen's action, selected control, subject and background. Use the diagram's relationships with the values from the project's generated theme. [Light roles](../vendor/material-web/docs/theming/images/color-scheme-light.webp) · [Dark roles](../vendor/material-web/docs/theming/images/color-scheme-dark.webp) · [Reference, system and component tokens](../vendor/material-web/docs/theming/images/token-types.webp) · [Google's Material color roles](https://m3.material.io/styles/color/roles)
 
-Inspect the whole dark screen with several items active. If a full-width accent reads as a luminous panel and its value recedes, move the accent onto the number, indicator or a smaller region. Give the surrounding panel a tonal surface and its on-surface ink. Keep secondary and tertiary accents where they distinguish useful content. If the screen feels washed out, compare generated schemes with the same seed. If two unrelated statuses look selected, fix their role assignments first.
+| Screen element | Role assignment to inspect |
+| --- | --- |
+| Main action or key reading | Use a stronger accent for a small area of emphasis. On a broad panel, compare a paired accent container with a neutral surface carrying an accented reading or indicator. |
+| Secondary actions and selection | Give related controls a consistent role. A tonal command can use secondary-container. A connected choice uses secondary-container at rest and secondary when selected, with the corresponding on-role and visible check or shape. |
+| Complementary content | Use the tertiary family to distinguish something meaningful, such as a second series or a focal illustration. Choose its area according to its relative importance. |
+| Canvas, groups and overlays | Use surface for the canvas, container tiers for groups and on-surface or on-surface-variant for their content. Raised surfaces in dark mode usually step lighter. In a surface-container-high dialog, give unselected controls a distinct fill or outline. |
+| Error and status | Pair error or error-container with the matching foreground and a specific message. The bundled generator also provides harmonized custom success and warning pairs. |
 
-## Choosing a scheme
+Keep recurring meanings consistent across sections and themes. Inspect several active items together. If every active row looks more prominent than the main reading, reduce the area of the state accent while retaining its visible mark. If separate roles all look like the same tint, compare the generated candidates again in the actual layout. [Bundled Material Web color guide](../vendor/material-web/docs/theming/color.md) · [Material Web button variants](../vendor/material-web/docs/components/button.md)
 
-Select the HCT color scheme that matches both the product's character and the seed hue's behavior under Material's `2025` color spec ([Choosing a scheme](https://m3.material.io/styles/color/choosing-a-scheme)):
+## Generator options
 
-| Scheme flag (`--scheme`) | Chromatic behavior (`2025` spec) | When to choose it |
-| --- | --- | --- |
-| **`tonal-spot`** *(balanced M3 default)* | Derives harmonious secondary and tertiary hues close to the seed's temperature with subtly tinted neutrals (`surface`, `surface-container-*`). | Use when quiet neutral surfaces and a restrained accent suit the content. Inspect the actual output for the chosen source. |
-| **`expressive`** *(generator CLI default)* | Deliberately rotates secondary/tertiary hues away from the seed **and** increases neutral `chromaMultiplier` (`1.45×–1.75×` under `@material/material-color-utilities@0.4.0` `2025`), heavily tinting `surface` and `surface-container-high`. | Playful consumer campaigns and bold creative apps—works strongly on blue, violet, and warm seeds. **Inspect light-mode `surface`, `primary-container`, and `surface-container-high` dialogs on green/teal/cyan seeds**: if surfaces turn overly bright mint/aqua, switch to `tonal-spot` or `fidelity`, or keep large light stages on `surface-container-low` / `secondary-container`. |
-| **`vibrant`** | Maximizes accent chroma across primary, secondary, and tertiary palettes while tinting neutral surfaces (`97/90/88` tones in light mode). | Bold product launches, media players, and high-energy dashboards with saturated focal accents. |
-| **`fidelity`** | Keeps primary containers close to the exact brand hex (`primary-container` stays near the seed itself). Note: resolves under **`2021` spec rules**—verify button contrast in both light and dark modes. | Brand-strict identities where `#165B3D` itself should anchor a deep hero stage or primary container. |
-| **`content`** / **`neutral`** | Extracts media-faithful palettes (`content`) or near-achromatic neutrals (`neutral`). | Album-art/photo-driven UIs or quiet utilitarian tools. |
+The [offline generator](../scripts/generate-theme.mjs) includes Google's `@material/material-color-utilities@0.4.0` and requires Node.js 20+. It can also emit an individual candidate for a scoped host or framework.
 
-For seed `#00736B` at standard contrast, the bundled 2025 generator emits light surface-container-high `#e1eae8` for tonal-spot and `#bcf2f3` for expressive. With tonal-spot, primary-container changes from `#a8f0e7` to `#265b55` in dark mode, while primary-fixed changes from `#a8f0e7` to `#b7ede5`. Expressive yields a light-valued dark primary-container (`#a6faf0`) for this same seed. Inspect the actual generated pair before assigning a large active tile.
-
-## Theme generation CLI
-
-Resolve `scripts/generate-theme.mjs` relative to the directory containing `SKILL.md`, and execute it from the target application directory (bundled offline with `@material/material-color-utilities@0.4.0`, requiring Node.js `20+`):
-
-```bash
-# Calm light surfaces & harmonious green/teal palettes
-node "<skill-dir>/scripts/generate-theme.mjs" --seed "#165B3D" --scheme tonal-spot --out "./src/theme.css"
-
-# Default expressive CLI output (light-dark() on :root + [data-theme] overrides)
-node "<skill-dir>/scripts/generate-theme.mjs" --seed "#3B5BA9" --scheme expressive --out "./src/theme.css"
-
-# Tailwind v4 @theme utility integration for React, Next.js, Vue, or Vite
-node "<skill-dir>/scripts/generate-theme.mjs" --seed "#3B5BA9" --scheme vibrant --format tailwind --out "./src/m3e-theme.css"
-
-# Scoped embedded host widget (.m3e root isolation)
-node "<skill-dir>/scripts/generate-theme.mjs" --seed "#165B3D" --root ".m3e" --out "./widget-theme.css"
+```sh
+node "<skill-dir>/scripts/generate-theme.mjs" --seed "<source hex>" --scheme "<selected scheme>" --format tailwind --out "./src/m3e-theme.css"
 ```
 
 | Flag | Default | Accepted values and behavior |
@@ -49,58 +48,3 @@ node "<skill-dir>/scripts/generate-theme.mjs" --seed "#165B3D" --root ".m3e" --o
 | `--format <type>` | `css` | `css` (`light-dark()` + `color-scheme` + `[data-theme="light"|"dark"]`), `tailwind` (`@theme` `--color-*` utilities + system tokens), or `json` (light/dark token map). |
 | `--root <selector>` | `:root` | Single compound CSS selector with no commas, braces, or whitespace (for example `:root`, `.m3e`, or `[data-widget]`). |
 | `--out <path>` | *(stdout)* | Writes atomically via temp file and rename; omit to print to standard output. `-h` / `--help` prints usage. |
-
-**Fallback when Node.js 20+ is unavailable**: Reuse the project's paired theme generator or user-supplied light/dark token pairs; if neither exists, start from [m3e-tokens.css](../assets/m3e-tokens.css) (`#3B5BA9`) as a visual preview and explicitly report that custom `--seed` palette generation remains pending.
-
-## Pairing foreground, fixed, add-on surface, and status roles
-
-Material color roles work in strict foreground/background pairs ([Color roles](https://m3.material.io/styles/color/roles)). Never mix an `on-*` role with a mismatched container—especially under `medium`/`high` contrast or in dark mode. Choose the fill and its paired foreground by purpose and by the area they occupy.
-
-| Background token (`--md-sys-color-*` / `--md-custom-color-*`) | Foreground token (`text` & `icons`) | Typical use |
-| --- | --- | --- |
-| `primary` | `on-primary` | Filled primary CTA, checked switch track, active primary tab bar |
-| `primary-container` | `on-primary-container` | Chromatic hero banners, default FABs, vibrant toolbars, contained loading indicator |
-| `primary-fixed` / `primary-fixed-dim` | `on-primary-fixed` / `on-primary-fixed-variant` | Fixed roles retain a similar tone across themes. The stock 2025 primary-fixed is #aabfff in light and #acc0fb in dark. Container roles can change lightness substantially. Use the generated pair for each mode. |
-| `secondary` | `on-secondary` | Selected tonal/connected toggle buttons, focus ring (`--md-sys-focus-color`), active vertical navigation label |
-| `secondary-container` | `on-secondary-container` | Tonal buttons, unselected tonal button groups, active navigation pills, selected list rows, selected filter chips |
-| `tertiary` / `tertiary-container` | `on-tertiary` / `on-tertiary-container` | Contrasting editorial accents, vibrant menus, vibrant toolbar paired FAB |
-| `error` / `error-container` | `on-error` / `on-error-container` | Validation errors, error badges, destructive confirmations |
-| `surface` / `surface-container-*` | `on-surface` & `on-surface-variant` | Page canvas, cards, sheets, lists, quiet metadata and supporting copy |
-| `surface-dim` | `on-surface` & `on-surface-variant` | **Add-on dim surface**: guaranteed dimmer/receding surface in both light and dark modes (secondary panes, navigation backdrops) |
-| `surface-bright` | `on-surface` & `on-surface-variant` | **Add-on bright surface**: guaranteed brighter surface in both light and dark modes (focal reading surfaces, high-emphasis panes) |
-| `inverse-surface` | `inverse-on-surface` (action: `inverse-primary`) | Snackbars, plain tooltips, selected outlined toggle buttons |
-| `success` / `success-container` | `on-success` / `on-success-container` | Positive trend badges and verified status (low-chroma, HCT-harmonized toward seed) |
-| `warning` / `warning-container` | `on-warning` / `on-warning-container` | Caution banners and pending states (low-chroma, HCT-harmonized toward seed) |
-
-**Do not rely on color alone**: Pair error colors with explicit inline corrective text, and pair selection fills with a persistent shape morph, `FILL 1` or checkmark icon, or ARIA state. Keep header theme-switch buttons low-emphasis (`standard` or subtle `tonal` icon toggles—never blinding white `inverse-surface` fills in dark mode).
-
-## Light vs. dark tonal surface tiers
-
-**Tonal surface stepping** uses subtle luminance differences across five `surface-container-*` tiers so cards, rails, and nested panels separate cleanly without heavy drop shadows or `1px` border-soup ([Elevation](https://m3.material.io/styles/elevation)). Because **light and dark modes step in opposite luminance directions**, treat elevated panes and `surface-container-lowest` carefully:
-
-| Visual layer | Light mode role | Dark mode role (`2025` spec) |
-| --- | --- | --- |
-| **App shell / outer page canvas** | `surface` or `surface-container-low` | **`surface`** (darkest base layer) |
-| **Elevated cards and modal bottom sheets** | `surface-container-low` | `surface-container-low` |
-| **Navigation bars, standard toolbars, bento cards** | `surface-container` | **`surface-container`** (steps lighter) |
-| **Dialogs, hovered menu/list rows, search bars** | `surface-container-high` | **`surface-container-high`** (steps lighter still) |
-| **Filled cards, filled text fields, off switch track** | `surface-container-highest` | **`surface-container-highest`** (brightest neutral container) |
-| **Recessed wells inside cards** | `surface-container-low` or `surface-container` | **`surface` / `surface-dim`** inside `surface-container-low`, or step upward to `surface-container-high` |
-
-For raised regions in dark mode, choose a lighter container tier than the surrounding canvas. A recessed data well can sit lower, but inspect the actual generated color: a pure black inset in an otherwise tinted card can look like a hole. Keep one continuous surface when alignment already groups the data.
-
-## Preventing same-tier collisions inside dialogs and panels
-
-Material specifies `surface-container-high` as the background for basic dialogs ([Dialogs specs](https://m3.material.io/components/dialogs/specs)) and contained search bars ([Search guidelines](https://m3.material.io/components/search/guidelines)):
-
-- **Dialog button visibility rule**: Because the `<dialog>` container itself sits at `surface-container-high`, **never style unselected toggle buttons or button-group items inside a dialog with `background-color: var(--md-sys-color-surface-container-high)`**—they blend invisibly into the dialog surface! Use one of three unmistakable separation patterns instead:
-  - **Tonal group**: Unselected in `secondary-container` / `on-secondary-container`, selected in `secondary` / `on-secondary` (or `primary` / `on-primary`).
-  - **Contrast-stepped surface group**: Unselected in `surface-container-lowest` (light) / `surface-container-highest` (dark) with `on-surface`, selected in `secondary` / `on-secondary`.
-  - **Outlined group**: Transparent/low fill with `1px solid var(--md-sys-color-outline-variant)` border on unselected items, shifting to `secondary` or `secondary-container` borderless fill on selection.
-- **Search bar placement rule**: Never place a `surface-container-high` search bar directly on top of a `surface-container` panel—keep at least two surface steps (`surface` or `surface-container-lowest` behind a `surface-container-high` bar) so the input target stays unmistakable.
-
-## Outlines and scrims
-
-- Use level 1 shadow on elevated cards and outline-variant on outlined cards. Keep the same variant roles across modes.
-- **`--md-sys-color-outline`**: Reserved for boundaries defining interactive targets needing `3:1` contrast (outlined text fields, unchecked switch tracks, radios, checkboxes).
-- **`--md-sys-color-scrim`**: Apply at `32%` opacity (`rgb(0 0 0 / 0.32)`) behind modal dialogs, modal sheets, and modal expanded navigation rails.
