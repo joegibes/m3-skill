@@ -7,10 +7,11 @@ Use this guide to integrate the tokens, preserve working controls and refine the
 When updating an existing application, preserve its working components, design tokens, and event handlers, applying only the Material 3 Expressive roles, shapes, and states you need in the host framework's native idiom:
 
 - **Static HTML and vanilla CSS**:
+  - Run `node "<skill-dir>/scripts/init-web.mjs" --detect` in existing workspaces first; for blank or vanilla projects, run `init-web.mjs` (optionally with `--components cards,switches,sliders,sheets` to include only needed CSS partials).
   - Load [m3e-tokens.css](../assets/m3e-tokens.css), the generated theme, and [m3e-components.css](../assets/m3e-components.css) as in the initialized page. The component stylesheet loads the [bundled font faces](../assets/fonts/type.css) from relative paths.
   - Color roles use Baseline CSS `light-dark(...)` driven by `color-scheme: light dark` and explicit `[data-theme="light"]` / `[data-theme="dark"]` overrides on `:root` (or your widget root).
 - **Tailwind CSS v4, React, Next.js, Vue, and Svelte**:
-  - Run `generate-theme.mjs --format tailwind` to emit both `--md-sys-color-*` custom properties and a Tailwind v4 `@theme` block mapping `--color-*` utilities.
+  - Run `generate-theme.mjs --format tailwind` to emit both `--md-sys-color-*` custom properties and a Tailwind v4 `@theme` block mapping `--color-*` utilities. For React + Tailwind v4, install Light-DOM M3E TSX components from the static shadcn registry at `https://joegibes.github.io/m3-skill/r/` (see [external libraries](external-libraries.md)).
   - Load fonts via `next/font/google` or `<link>`, and bind `aria-pressed`, `aria-checked`, and `aria-expanded` directly to component state (`useState`, signals, reactive props) rather than mutating DOM attributes globally.
 - **Embedded host widgets (`--root .m3e`)**:
   - Generate isolated color tokens with `--root .m3e` (or a host-safe wrapper selector), scope base resets (`box-sizing`, margin resets, `:focus-visible`) strictly inside `.m3e`, and apply `container-type: inline-size` on the widget root so `@container` rules adapt cleanly between `280px` and `400px` host slots regardless of browser viewport width.
@@ -51,5 +52,5 @@ Give compact controls room for a 48px touch target. Keep focus rings outside cli
 ## Refine the rendered screen
 
 1. Capture the actual interface at 390×844 and at desktop width (for example 1440×900), in light and dark. Open the principal overlay or selected detail and capture that state too. For a widget, also inspect its narrowest supported host slot.
-2. Look at the captures side by side. Identify the subject, the main value or action, and the related content that sits together on a surface below the title. Compare the controls with the [Material Web catalog](material-web.md) for label alignment, proportions, shape and spacing. Inspect the longest choice in its selected state, where the checkmark takes space. Remove subtitles and decorative marks.
+2. Look at the captures side by side. Identify the subject, the main value or action, and the related content that sits together on a surface below the title. Compare the controls with the [component catalog](components.md) and [external libraries](external-libraries.md) for label alignment, proportions, shape and spacing. Inspect the longest choice in its selected state, where the checkmark takes space. Remove subtitles and decorative marks.
 3. Make at least one concrete visual improvement based on what the captures show. For example, strengthen the tonal difference between a sheet and its control group, or reflow a clipped preset row. Capture the same sizes, themes and interaction states again. Compare the result with the first captures and continue if the issue remains.

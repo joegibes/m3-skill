@@ -12,7 +12,7 @@ A Material card presents one coherent subject, such as a story, message or produ
 
 For a departures board, the next train might deserve a focal surface with its destination and departure time. Following departures can share aligned rows. “Refresh” needs a button. Turning all three into equally tall cards consumes space that people need to compare the times.
 
-For presets and compact rows, open the [settings recipe](../assets/recipes/settings.html). Its Low, Medium and High buttons apply intensity once. For a persistent choice, use the [panel recipe](../assets/recipes/panel.html), where the current channel stays selected. For list anatomy, compare the leading text edge and trailing affordance with the [bundled Material Web list illustration](../vendor/material-web/docs/components/images/list/hero.webp) and its [list examples](../vendor/material-web/docs/components/list.md).
+For presets and compact rows, open the [settings recipe](../assets/recipes/settings.html). Its Low, Medium and High buttons apply intensity once. For a persistent choice, use the [panel recipe](../assets/recipes/panel.html), where the current channel stays selected. Compare leading text edges and trailing affordances across rows so every item scans cleanly.
 
 ## Compose the card
 

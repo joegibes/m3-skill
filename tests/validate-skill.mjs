@@ -75,7 +75,7 @@ const ALL_EXPECTED_COLOR_TOKENS = [
   ...EXPECTED_CUSTOM_COLOR_TOKENS,
 ];
 
-const RECIPES = ["commands", "dashboard", "inline-actions", "material-web", "panel", "selection", "settings"].map(name => "assets/recipes/" + name + ".html");
+const RECIPES = ["commands", "dashboard", "inline-actions", "panel", "selection", "settings"].map(name => "assets/recipes/" + name + ".html");
 
 const results = [];
 
@@ -874,9 +874,8 @@ record("6. Licenses, sources/sources.json & Apache-2.0 LICENSE", () => {
   const rootLicensePath = path.join(REPO_ROOT, "LICENSE");
   const rootNoticePath = path.join(REPO_ROOT, "NOTICE");
   const skillNoticePath = path.join(SKILL_DIR, "NOTICE");
-  const vendorNoticePath = path.join(SKILL_DIR, "vendor", "material-web", "NOTICE");
 
-  for (const p of [noticesPath, apachePath, sourcesJsonPath, sourcesReadmePath, rootLicensePath, rootNoticePath, skillNoticePath, vendorNoticePath]) {
+  for (const p of [noticesPath, apachePath, sourcesJsonPath, sourcesReadmePath, rootLicensePath, rootNoticePath, skillNoticePath]) {
     assert(
       fs.existsSync(p) && fs.statSync(p).isFile(),
       `Missing required file: ${path.relative(REPO_ROOT, p)}`
@@ -918,13 +917,13 @@ record("6. Licenses, sources/sources.json & Apache-2.0 LICENSE", () => {
     "Root LICENSE does not appear to be Apache-2.0 for joegibes"
   );
 
-  for (const noticePath of [rootNoticePath, skillNoticePath, vendorNoticePath]) {
+  for (const noticePath of [rootNoticePath, skillNoticePath]) {
     const notice = fs.readFileSync(noticePath, "utf8");
     assert(
       notice.includes("Copyright 2018-2023 Google, Inc.") &&
         notice.includes("https://material-web.dev/") &&
         notice.includes("https://github.com/material-components/material-web") &&
-        notice.includes("derivative") === (noticePath !== vendorNoticePath) &&
+        notice.includes("derivative") &&
         notice.includes("@material/web"),
       `${path.relative(REPO_ROOT, noticePath)} is missing Material Web attribution`
     );
@@ -936,6 +935,97 @@ record("6. Licenses, sources/sources.json & Apache-2.0 LICENSE", () => {
   );
 
   return `notices + Apache-2.0 + sources.json (${sourcesData.components.length} components) + Material Web NOTICE`;
+});
+
+// 7. Modular components, --detect, lint-m3e & static registry
+record("7. Modular components, --detect, lint-m3e & static registry", () => {
+  const cleanTokens = stripCssComments(normalizeNewlines(tokensCssRaw));
+  const definedVars = new Set();
+  for (const m of cleanTokens.matchAll(/(--md-[a-zA-Z0-9_-]+)\s*:/g)) {
+    definedVars.add(m[1]);
+  }
+
+  const componentsDir = path.join(SKILL_DIR, "assets", "components");
+  const expectedPartials = [
+    "base.css",
+    "cards.css",
+    "buttons.css",
+    "button-groups.css",
+    "switches.css",
+    "sliders.css",
+    "sheets-and-dialogs.css",
+    "app-bar.css",
+  ];
+  for (const partial of expectedPartials) {
+    const p = path.join(componentsDir, partial);
+    assert(fs.existsSync(p) && fs.statSync(p).isFile(), `Missing component partial: assets/components/${partial}`);
+    const cleanPartial = stripCssComments(fs.readFileSync(p, "utf8"));
+    for (const m of cleanPartial.matchAll(/var\(\s*(--md-[a-zA-Z0-9_-]+)\s*(?:,|\))/g)) {
+      assert(definedVars.has(m[1]), `Undefined CSS variable '${m[1]}' in assets/components/${partial}`);
+    }
+  }
+
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "m3e-modular-check-"));
+  try {
+    const initScript = path.join(SKILL_DIR, "scripts", "init-web.mjs");
+    const lintScript = path.join(SKILL_DIR, "scripts", "lint-m3e.mjs");
+    assert(fs.existsSync(lintScript), "Missing scripts/lint-m3e.mjs");
+
+    // --detect on empty temp dir
+    const emptyDir = path.join(tmpRoot, "empty");
+    fs.mkdirSync(emptyDir, { recursive: true });
+    const rDetect = runGenerator(initScript, ["--detect"], emptyDir);
+    assert(rDetect.status === 0, `init-web.mjs --detect failed: ${rDetect.stderr}`);
+    const detected = JSON.parse(rDetect.stdout);
+    assert(detected.stack === "static-html", `Expected stack 'static-html', got '${detected.stack}'`);
+
+    // --components subset writes smaller m3e-components.css
+    const subsetDir = path.join(tmpRoot, "subset");
+    const rSubset = runGenerator(
+      initScript,
+      ["--profile", "app", "--components", "cards,switches,sliders", "--seed", "#165B3D", "--out-dir", subsetDir],
+      tmpRoot
+    );
+    assert(rSubset.status === 0, `init-web.mjs --components failed: ${rSubset.stderr}`);
+    const fullCssSize = fs.statSync(path.join(SKILL_DIR, "assets", "m3e-components.css")).size;
+    const subsetCssSize = fs.statSync(path.join(subsetDir, "m3e-components.css")).size;
+    assert(subsetCssSize > 0 && subsetCssSize < fullCssSize, `Expected subset m3e-components.css (${subsetCssSize}) < full (${fullCssSize})`);
+
+    // lint-m3e.mjs --help & freshly initialized dashboard starter
+    const rLintHelp = runGenerator(lintScript, ["--help"], tmpRoot);
+    assert(rLintHelp.status === 0, `lint-m3e.mjs --help failed: ${rLintHelp.stderr}`);
+
+    const dashDir = path.join(tmpRoot, "dashboard");
+    const rDash = runGenerator(
+      initScript,
+      ["--profile", "app", "--starter", "dashboard", "--seed", "#165B3D", "--out-dir", dashDir],
+      tmpRoot
+    );
+    assert(rDash.status === 0, `init-web.mjs --starter dashboard failed: ${rDash.stderr}`);
+    const rLintDash = runGenerator(lintScript, [dashDir], tmpRoot);
+    assert(rLintDash.status === 0, `lint-m3e.mjs failed on dashboard starter:\n${rLintDash.stdout}\n${rLintDash.stderr}`);
+
+    // Static shadcn registry validation (docs/r/)
+    const registryDir = path.join(REPO_ROOT, "docs", "r");
+    const registryIndex = path.join(registryDir, "registry.json");
+    assert(fs.existsSync(registryIndex), "Missing docs/r/registry.json");
+    const registryRaw = fs.readFileSync(registryIndex, "utf8");
+    assert(!registryRaw.includes("localhost"), "docs/r/registry.json contains localhost URL");
+    const registryJson = JSON.parse(registryRaw);
+    assert(Array.isArray(registryJson.items) && registryJson.items.length > 0, "docs/r/registry.json missing items");
+
+    const itemFiles = fs.readdirSync(registryDir).filter((f) => /^m3e-.*\.json$/.test(f));
+    assert(itemFiles.length > 0, "No docs/r/m3e-*.json items found");
+    for (const itemFile of itemFiles) {
+      const raw = fs.readFileSync(path.join(registryDir, itemFile), "utf8");
+      assert(!raw.includes("localhost"), `docs/r/${itemFile} contains localhost URL`);
+      JSON.parse(raw);
+    }
+
+    return `${expectedPartials.length} partials, --detect=static-html, subset ${subsetCssSize}B < ${fullCssSize}B, lint-m3e ok, ${itemFiles.length} registry items`;
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });
 
 // Summary table

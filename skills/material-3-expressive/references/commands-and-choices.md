@@ -1,6 +1,6 @@
 # Commands, choices and app bars
 
-Compare a single command with the [upstream button example](../vendor/material-web/docs/components/button.md) and [button implementation](../vendor/material-web/source/button/internal/button.js). For grouped Expressive motion, use the local controls below.
+Use the local Light-DOM controls below for single commands and grouped Expressive motion. [Material button specifications](https://m3.material.io/components/buttons/specs)
 
 Open the [working collection](../assets/recipes/commands.html) and its [event handlers](../assets/recipes/commands.js). It demonstrates each of the following roles using native elements. Use the full [button sizes and variants](components.md#buttons) when adapting the default small primitives.
 

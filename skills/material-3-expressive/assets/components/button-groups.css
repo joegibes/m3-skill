@@ -1,0 +1,91 @@
+.m3e-standard-group, .m3e-connected-group { display: flex; }
+.m3e-standard-group { width: min(100%, 24rem); gap: 12px; }
+.m3e-standard-group > .m3e-button {
+  flex: 1 1 0;
+  min-width: min-content;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  transition: flex-grow var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    border-radius var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m3e-standard-group > .m3e-button:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { flex-grow: 1.15; }
+  .m3e-standard-group > :has(+ :is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])),
+  .m3e-standard-group > :is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) + * { flex-grow: .925; }
+  .m3e-standard-group > :first-child:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) + *,
+  .m3e-standard-group > :has(+ :last-child:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"])) { flex-grow: .85; }
+}
+.m3e-connected-group { width: 100%; max-width: 40rem; gap: 2px; }
+.m3e-connected-group > .m3e-button {
+  flex: 1;
+  padding-inline: 12px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-sys-color-primary);
+}
+.m3e-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 8px;
+  border: 0;
+  padding-inline: 8px;
+  min-height: 40px;
+  border-radius: 8px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  cursor: pointer;
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  transition: border-radius var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    background-color var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast),
+    color var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast);
+}
+.m3e-choice[hidden] { display: none; }
+.m3e-choice input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.m3e-choice:has(input:focus-visible) {
+  outline: 3px solid var(--md-sys-focus-color);
+  outline-offset: 2px;
+}
+.m3e-connected-group > :nth-child(1 of :is(.m3e-choice, .m3e-button):not([hidden])) {
+  border-start-start-radius: 20px;
+  border-end-start-radius: 20px;
+}
+.m3e-connected-group > :nth-last-child(1 of :is(.m3e-choice, .m3e-button):not([hidden])) {
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+}
+.m3e-connected-group > .m3e-button:not(:disabled, [aria-disabled="true"]):active { border-radius: 4px; }
+.m3e-choice:has(input:checked) {
+  border-radius: 20px;
+  background: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+}
+.m3e-choice::before {
+  content: "check" / "";
+  font: normal 400 16px/1 "M3E Symbols Rounded";
+  font-feature-settings: "liga";
+  letter-spacing: normal;
+  overflow: hidden;
+  width: 0;
+  margin-inline-end: -8px;
+  opacity: 0;
+  transition: width var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    margin-inline-end var(--md-sys-motion-duration-spatial-fast),
+    opacity var(--md-sys-motion-duration-effects-fast);
+}
+.m3e-choice:has(input:checked)::before { width: 16px; margin-inline-end: 0; opacity: 1; }

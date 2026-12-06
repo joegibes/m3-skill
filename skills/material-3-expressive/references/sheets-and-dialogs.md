@@ -1,6 +1,6 @@
 # Modal bottom sheets and basic dialogs
 
-Open the [upstream dialog examples](../vendor/material-web/docs/components/dialog.md) and [open/close handling](../vendor/material-web/source/dialog/internal/dialog.js) for baseline dialogs. For a bottom sheet use the local sheet anatomy and dismissal behavior below.
+Use native `<dialog>` elements with `showModal()` for modal bottom sheets and basic dialogs, following the anatomy and dismissal behavior below.
 
 ## Modal bottom sheet
 

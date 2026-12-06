@@ -1,0 +1,62 @@
+/* Load after m3e-tokens.css. Only opt-in component classes style elements. */
+.m3e-card, .m3e-button, .m3e-icon-button, .m3e-chip, .m3e-choice {
+  box-sizing: border-box;
+  font: inherit;
+}
+
+:where(button.m3e-card, a.m3e-card[href], label.m3e-card:has(input),
+  button[aria-pressed]:has(.m3e-tile-state), .m3e-button, .m3e-icon-button,
+  .m3e-chip, .m3e-choice, .m3e-sheet-grip) {
+  position: relative;
+  --m3e-layer-opacity: 0;
+
+  &:not(:disabled, [aria-disabled="true"], :has(input:disabled)) {
+    &:hover { --m3e-layer-opacity: var(--md-sys-state-hover-opacity); }
+    &:is(:focus-visible, :has(input:focus-visible)) { --m3e-layer-opacity: var(--md-sys-state-focus-opacity); }
+    &:active { --m3e-layer-opacity: var(--md-sys-state-pressed-opacity); }
+  }
+
+  /* Choices and grips already draw their checkmark or handle with ::before. */
+  &:not(.m3e-choice, .m3e-sheet-grip)::before, &:is(.m3e-choice, .m3e-sheet-grip)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: var(--m3e-layer-opacity);
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast);
+  }
+}
+
+.m3e-title-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.m3e-title-row h1 { margin-block: 12px; font: 500 1.75rem/2.25rem var(--md-ref-typeface-brand); }
+
+/* Related controls share a surface beneath the page title. */
+.m3e-pane {
+  display: grid;
+  gap: 20px;
+  padding: clamp(12px, 3vw, 24px);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+.m3e-role-surface {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.m3e-role-surface[data-role="secondary"] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.m3e-role-surface[data-role="tertiary"] {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.m3e-focal-value {
+  display: block;
+  font: var(--md-sys-typescale-emphasized-display-large-weight) var(--md-sys-typescale-display-large-size) / var(--md-sys-typescale-display-large-line-height) var(--md-ref-typeface-brand);
+  letter-spacing: var(--md-sys-typescale-display-large-tracking);
+  font-variant-numeric: tabular-nums;
+}

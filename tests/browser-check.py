@@ -901,26 +901,6 @@ def verify_starter_motion(browser: Browser, install: Path, tmp_dir: Path) -> str
     return "both editable starters ran; selection and sheet entry/exit animated; snap regression rejected"
 
 
-def verify_material_web(browser: Browser, install: Path, tmp_dir: Path) -> str:
-    dest = tmp_dir / "official components"
-    subprocess.run(["node", str(install / "scripts/init-web.mjs"), "--profile", "app",
-                    "--starter", "material-web", "--out-dir", str(dest)], check=True, capture_output=True)
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        errors = []
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto((dest / "index.html").as_uri())
-        page.get_by_role("textbox").fill("Saturday")
-        page.get_by_role("checkbox").check()
-        page.get_by_role("button", name="Save preferences").click()
-        assert page.locator("#result").inner_text() == "Saturday · Weekly reminder on"
-        page.get_by_role("button", name="Reset").click()
-        assert page.get_by_role("textbox").input_value() == "Weekend"
-        assert not page.get_by_role("checkbox").is_checked()
-        assert not errors, errors
-    return "offline official text field, checkbox, submit and reset passed from file URL"
-
-
 def verify_panel_and_selection(browser: Browser, install: Path, tmp_dir: Path) -> str:
     with browser.new_context(offline=True, viewport={"width": 360, "height": 800}) as ctx:
         ctx.add_init_script("Object.defineProperty(window, 'localStorage', {get(){throw new DOMException('Unavailable', 'SecurityError')}})")
@@ -1123,10 +1103,9 @@ def main() -> int:
             ("9. Control regression detection", lambda b: verify_control_regressions(b, install)),
             ("10. Mobile shell page checker", lambda _: verify_page_checker(tmp_dir)),
             ("11. Starter motion and reduced motion", lambda b: verify_starter_motion(b, install, tmp_dir)),
-            ("12. Offline Material Web runtime", lambda b: verify_material_web(b, install, tmp_dir)),
-            ("13. Panel and editorial starters", lambda b: verify_panel_and_selection(b, install, tmp_dir)),
-            ("14. Inline actions and range upgrade", lambda b: verify_inline_actions(b, install)),
-            ("15. Installed collection dashboard", lambda b: verify_dashboard(b, install, tmp_dir)),
+            ("12. Panel and editorial starters", lambda b: verify_panel_and_selection(b, install, tmp_dir)),
+            ("13. Inline actions and range upgrade", lambda b: verify_inline_actions(b, install)),
+            ("14. Installed collection dashboard", lambda b: verify_dashboard(b, install, tmp_dir)),
         ]
 
         results: list[tuple[str, str, str]] = []

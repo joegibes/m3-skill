@@ -1,0 +1,66 @@
+.m3e-sheet, .m3e-dialog {
+  box-sizing: border-box;
+  border: 0;
+  color: var(--md-sys-color-on-surface);
+  max-height: 90dvh;
+  overflow: auto;
+  box-shadow: var(--md-sys-elevation-level3);
+}
+.m3e-sheet {
+  box-shadow: var(--md-sys-elevation-level1);
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 640px);
+  max-width: 100%;
+  padding: 0 16px max(24px, env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: var(--md-sys-color-surface-container-low);
+  /* A sheet anchored to the viewport must settle without overshooting its edge. */
+  transition: translate var(--md-sys-motion-duration-spatial-default) cubic-bezier(0.38, 1, 0.22, 1),
+    display var(--md-sys-motion-duration-spatial-default) allow-discrete,
+    overlay var(--md-sys-motion-duration-spatial-default) allow-discrete;
+}
+.m3e-sheet:not([open]) { translate: 0 100%; }
+@starting-style { .m3e-sheet[open] { translate: 0 100%; } }
+.m3e-sheet-grip {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0 auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.m3e-sheet-grip::before {
+  content: "";
+  width: 32px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--md-sys-color-on-surface-variant);
+}
+.m3e-dialog {
+  width: clamp(min(280px, 100%), calc(100% - 48px), 560px);
+  border-radius: 28px;
+  padding: 24px;
+  background: var(--md-sys-color-surface-container-high);
+  transition: opacity var(--md-sys-motion-duration-effects-fast),
+    translate var(--md-sys-motion-duration-spatial-fast) var(--md-sys-motion-spatial-fast),
+    display var(--md-sys-motion-duration-effects-fast) allow-discrete,
+    overlay var(--md-sys-motion-duration-effects-fast) allow-discrete;
+}
+.m3e-dialog:not([open]) { opacity: 0; translate: 0 -12px; }
+@starting-style { .m3e-dialog[open] { opacity: 0; translate: 0 -12px; } }
+
+.m3e-sheet::backdrop, .m3e-dialog::backdrop {
+  background: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-effects-fast) var(--md-sys-motion-effects-fast),
+    display var(--md-sys-motion-duration-effects-fast) allow-discrete,
+    overlay var(--md-sys-motion-duration-effects-fast) allow-discrete;
+}
+.m3e-sheet[open]::backdrop, .m3e-dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .m3e-sheet[open]::backdrop, .m3e-dialog[open]::backdrop { opacity: 0; }
+}

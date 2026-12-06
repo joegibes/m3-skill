@@ -19,7 +19,7 @@ For a framework app, render its working preview with each generated role set. Re
 
 ## Give color a visible job
 
-Open the two diagrams and trace one key color to its accent, its container and the foreground paired with each. Then follow a system role into a component using the token diagram. For example, a filled button uses primary with on-primary, while a tonal button uses secondary-container with on-secondary-container. Follow the same path for the screen's action, selected control, subject and background. Use the diagram's relationships with the values from the project's generated theme. [Light roles](../vendor/material-web/docs/theming/images/color-scheme-light.webp) · [Dark roles](../vendor/material-web/docs/theming/images/color-scheme-dark.webp) · [Reference, system and component tokens](../vendor/material-web/docs/theming/images/token-types.webp) · [Google's Material color roles](https://m3.material.io/styles/color/roles)
+Open the two diagrams and trace one key color to its accent, its container and the foreground paired with each. Then follow a system role into a component using the token diagram. For example, a filled button uses primary with on-primary, while a tonal button uses secondary-container with on-secondary-container. Follow the same path for the screen's action, selected control, subject and background. Use the diagram's relationships with the values from the project's generated theme. [Light roles](../assets/figures/color-scheme-light.webp) · [Dark roles](../assets/figures/color-scheme-dark.webp) · [Reference, system and component tokens](../assets/figures/token-types.webp) · [Google's Material color roles](https://m3.material.io/styles/color/roles)
 
 | Screen element | Role assignment to inspect |
 | --- | --- |
@@ -29,7 +29,7 @@ Open the two diagrams and trace one key color to its accent, its container and t
 | Canvas, groups and overlays | Use surface for the canvas, container tiers for groups and on-surface or on-surface-variant for their content. Raised surfaces in dark mode usually step lighter. In a surface-container-high dialog, give unselected controls a distinct fill or outline. |
 | Error and status | Pair error or error-container with the matching foreground and a specific message. The bundled generator also provides harmonized custom success and warning pairs. |
 
-Keep recurring meanings consistent across sections and themes. Inspect several active items together. If every active row looks more prominent than the main reading, reduce the area of the state accent while retaining its visible mark. If separate roles all look like the same tint, compare the generated candidates again in the actual layout. [Bundled Material Web color guide](../vendor/material-web/docs/theming/color.md) · [Material Web button variants](../vendor/material-web/docs/components/button.md)
+Keep recurring meanings consistent across sections and themes. Inspect several active items together. If every active row looks more prominent than the main reading, reduce the area of the state accent while retaining its visible mark. If separate roles all look like the same tint, compare the generated candidates again in the actual layout. [Component catalog](components.md) · [Google's Material color roles](https://m3.material.io/styles/color/roles)
 
 ## Generator options
 

@@ -8,11 +8,9 @@ This skill package (`material-3-expressive`) is a derivative work of [Material W
 
 The Latin variable WOFF2 subsets distributed by Google Fonts ship unmodified in assets/fonts. Their [Google Sans Flex license](../assets/fonts/googlesansflex-OFL.txt) and [Roboto Flex license](../assets/fonts/robotoflex-OFL.txt) accompany the font files in generated sites. The component stylesheet loads both faces locally. Other scripts use the system fallback stacks or project-provided fonts. [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) · [Roboto Flex](https://fonts.google.com/specimen/Roboto+Flex)
 
-### Google Material Web 2.5.0
+### Google Material Web 2.5.0 (Color Role Diagrams)
 
-The complete upstream documentation directory (including images and example code) is reproduced under vendor/material-web/docs from [release v2.5.0](https://github.com/material-components/material-web/tree/b4de401eb665ec63474f39319a4ba8f2145974cc/docs). Google LLC licenses this distribution under the [Apache License 2.0](../vendor/material-web/LICENSE). The offline JavaScript is a bundled transformation of the published all.js entrypoint with its runtime dependencies. The [combined notices](../vendor/material-web/material-web-LICENSES.txt) accompany the generated distribution. Maintainers can rebuild it with npm ci and npm run build in tools/material-web.
-
-The readable Material Web modules under vendor/material-web/source come from the same npm release. Build-only source map comments are omitted.
+Three upstream theming diagrams (`color-scheme-light.webp`, `color-scheme-dark.webp`, and `token-types.webp`) are retained unmodified under `assets/figures/` from [Material Web release v2.5.0](https://github.com/material-components/material-web/tree/b4de401eb665ec63474f39319a4ba8f2145974cc/docs/theming/images). Google LLC licenses this distribution under the [Apache License 2.0](APACHE-2.0.txt). The full upstream runtime bundle and catalog snapshot were removed in favor of the lightweight Light-DOM kit, detect-first workflow, and static registry.
 
 ### Google Material Symbols Rounded
 
