@@ -7,14 +7,18 @@
   <link rel="stylesheet" href="../m3e-tokens.css">
   <link rel="stylesheet" href="../m3e-components.css">
   <link rel="stylesheet" href="recipe.css">
+  <script defer src="../m3e-ui.js"></script>
   <script src="settings.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Settings</h1>
+    <header class="m3e-title-row">
+      <h1>Settings</h1>
+      <button type="button" class="m3e-icon-button" id="appearance" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button>
+    </header>
     <button type="button" class="m3e-card" id="tile" data-variant="elevated" aria-haspopup="dialog" aria-controls="settings">
-      <strong>Preview</strong>
-      <span id="status">Off</span>
+      <span class="m3e-card-title">Preview</span>
+      <span id="status" class="m3e-card-supporting">Off</span>
     </button>
   </main>
   <dialog class="m3e-sheet" id="settings" aria-labelledby="sheet-title">

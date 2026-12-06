@@ -12,21 +12,20 @@ function renderItems() {
     card.type = "button";
     card.className = "m3e-card";
     card.dataset.variant = item.id % 2 ? "outlined" : "filled";
-    card.ariaPressed = String(item.saved);
-    card.textContent = "Item " + item.id + (item.saved ? " · Saved" : " · Save");
+    function updateCard() {
+      card.ariaPressed = String(item.saved);
+      card.textContent = "Item " + item.id + (item.saved ? " · Saved" : " · Save");
+    }
+    updateCard();
     card.addEventListener("click", () => {
       item.saved = !item.saved;
-      renderItems();
+      if (filter.ariaPressed === "true") renderItems();
+      else updateCard();
     });
     return card;
   }));
   if (!visible.length) list.textContent = "No items";
 }
-document.querySelector("#appearance").addEventListener("click", () => {
-  const root = document.documentElement;
-  const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  root.dataset.theme = current === "light" ? "dark" : "light";
-});
 const bar = document.querySelector(".m3e-app-bar");
 function updateBar() { bar.dataset.scrolled = String(window.scrollY > 0); }
 window.addEventListener("scroll", updateBar, { passive: true });

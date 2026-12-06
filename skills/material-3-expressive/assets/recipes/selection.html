@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio print editions</title>
+  <link rel="stylesheet" href="../m3e-tokens.css">
+  <link rel="stylesheet" href="../m3e-components.css">
+  <link rel="stylesheet" href="recipe.css">
+  <link rel="stylesheet" href="selection.css">
+  <script defer src="../m3e-ui.js"></script>
+  <script defer src="selection.js"></script>
+</head>
+<body>
+  <main class="editions">
+    <header class="m3e-title-row"><span class="studio">Field Studio</span><button type="button" id="appearance" class="m3e-icon-button" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
+    <section class="spread">
+      <div class="intro"><h1>Seasonal print editions</h1><button type="button" class="m3e-button" id="choose">Reserve a print</button></div>
+      <div class="print" role="img" aria-label="Geometric print of two overlapping hills"></div>
+    </section>
+    <fieldset class="options"><legend>Edition</legend>
+      <label class="m3e-card"><input type="radio" name="edition" value="Hills" checked> Hills</label>
+      <label class="m3e-card"><input type="radio" name="edition" value="Harbor"> Harbor</label>
+      <label class="m3e-card"><input type="radio" name="edition" value="Grove"> Grove</label>
+    </fieldset>
+    <dialog class="m3e-dialog" aria-labelledby="edit-title">
+      <h2 id="edit-title">Reserve a print</h2>
+      <form method="dialog">
+        <p>Edition · <strong id="edition"></strong></p>
+        <div class="actions"><button class="m3e-button secondary" value="cancel">Cancel</button><button class="m3e-button" value="save">Confirm</button></div>
+      </form>
+    </dialog>
+    <output id="selection" aria-live="polite"></output>
+  </main>
+</body>
+</html>

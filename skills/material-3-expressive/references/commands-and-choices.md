@@ -20,4 +20,4 @@ A filled command uses primary/on-primary. Give a single action its intrinsic wid
 
 ## Top app bar
 
-Keep a compact 64dp app bar at the top of the scrolling surface. Start with surface/on-surface; after content scrolls underneath, use surface-container/on-surface. The recipe listens to document scroll. In a scrolling pane attach that listener to the pane and read its scrollTop instead. Put the title near the action it describes. [Material app bars](https://m3.material.io/components/app-bars/guidelines)
+When the product needs navigation or a persistent command, use one compact 64dp app bar. On a single screen, put the actual screen title and theme action in the same row. Omit a separate brand strip or a duplicate heading. Start with surface/on-surface; after content scrolls underneath, use surface-container/on-surface. The recipe listens to document scroll. In a scrolling pane attach that listener to the pane and read its scrollTop instead. Put the title near the action it describes. [Material app bars](https://m3.material.io/components/app-bars/guidelines)

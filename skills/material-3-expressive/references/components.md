@@ -13,7 +13,7 @@ Select each Material 3 Expressive control strictly by what the person on the scr
 | Pick a continuous, stepped, or min–max range value | [Sliders](#sliders) | Legacy discrete ticks without stops |
 | Filter or query a dataset or navigation catalog | [Search](#search) | Baseline search bar |
 | Frame top app titles and page actions | [App bars](#app-bars) | Baseline medium/large app bars |
-| Switch between 3–7 top-level destinations | [Navigation bar](#navigation-bar) · [Navigation rail](#navigation-rail) | [Navigation drawer](https://m3.material.io/components/navigation-drawer/overview) |
+| Switch between 3–5 top-level destinations | [Navigation bar](#navigation-bar) · [Navigation rail](#navigation-rail) | [Navigation drawer](https://m3.material.io/components/navigation-drawer/overview) |
 | Act on the current screen or edit selection | [Toolbars](#toolbars) | Bottom app bar |
 | Trigger a screen-wide creation or primary action | [FABs, Extended FABs, and FAB menu](#fabs-extended-fabs-and-fab-menu) | `40dp` / `surface` FAB, Speed dial |
 | Scan or pick rows in a collection, or open actions | [Lists](#lists) · [Menus](#menus) | — |
@@ -83,11 +83,13 @@ Top app bars frame screen identity, back navigation, and top-level actions ([Gui
 
 ## Navigation bar
 
-Bottom navigation for **3–5 top-level destinations** at `64px` height on `surface-container` with `level2` elevation ([Guidelines](https://m3.material.io/components/navigation-bar/guidelines) · [Specs](https://m3.material.io/components/navigation-bar/specs)). Active items show a `56×32px` vertical pill (`40px` horizontal item on Medium) in `secondary-container` / `on-secondary-container`, toggle `"FILL" 0 → 1`, and color active `label-medium` text in **`--md-sys-color-secondary`**. Never show alongside a bottom toolbar.
+Bottom navigation for **3–5 top-level destinations** at `64px` height on `surface-container` with `level2` elevation ([Guidelines](https://m3.material.io/components/navigation-bar/guidelines) · [Specs](https://m3.material.io/components/navigation-bar/specs)). Active items show a `56×32px` indicator on a vertical item (`40px` horizontal item on Medium) in `secondary-container` / `on-secondary-container`, toggle `"FILL" 0 → 1`, and color active `label-medium` text in **`--md-sys-color-secondary`**. Never show alongside a bottom toolbar.
+
+For a single screen, omit bottom navigation. In a compact multi-view app use one distinct 24dp Material Symbol per destination and keep its label visible. Give all destinations equal width. Center the selected icon inside a **horizontal pill behind the icon only**, with the label 4dp beneath. Keep the active label outside the pill in secondary and the inactive icon and label in on-surface-variant. Use label-medium (12/16). Link to each implemented view with its real URL and identify the current link with aria-current="page". At medium widths the flexible bar can put the icon and label side by side in a 40dp-high indicator, with space at the ends. Account for the bottom safe-area inset outside the 64dp bar.
 
 ## Navigation rail
 
-Replaces `NavigationDrawer` for **3–7 top-level destinations** on Medium+ screens ([Guidelines](https://m3.material.io/components/navigation-rail/guidelines) · [Specs](https://m3.material.io/components/navigation-rail/specs)): `80–96px` collapsed on `surface`, or `220–360px` expanded with `56px` pills (`surface` standard or `surface-container` modal + `16px` outer corner + `32%` scrim).
+Replaces `NavigationDrawer` for **3–5 top-level destinations** on Medium+ screens ([Guidelines](https://m3.material.io/components/navigation-rail/guidelines) · [Specs](https://m3.material.io/components/navigation-rail/specs)): `80–96px` collapsed on `surface`, or `220–360px` expanded with `56px` pills (`surface` standard or `surface-container` modal + `16px` outer corner + `32%` scrim).
 
 ## Toolbars
 

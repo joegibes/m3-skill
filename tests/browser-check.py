@@ -13,12 +13,14 @@ import json
 import math
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Iterator
 
 from playwright.sync_api import Browser, BrowserContext, Locator, Page, expect, sync_playwright
@@ -793,6 +795,112 @@ def verify_control_regressions(browser: Browser, install: Path) -> str:
     return "hidden endpoint, filled handle gap and overridden dark tile all rejected"
 
 
+def verify_starter_motion(browser: Browser, install: Path, tmp_dir: Path) -> str:
+    audit = runpy.run_path(str(install / "scripts/check-motion.py"))["audit"]
+    for starter in ("settings", "commands"):
+        dest = tmp_dir / starter
+        subprocess.run(["node", str(install / "scripts/init-web.mjs"), "--profile", "app",
+                        "--starter", starter, "--out-dir", str(dest)], check=True, capture_output=True)
+        file = dest / "index.html"
+        with open_html_file(browser, file, starter) as (_, session):
+            sheets = session.page.evaluate("Array.from(document.styleSheets, s => s.href.split('/').pop())")
+            assert sheets == ["m3e-tokens.css", "theme.css", "m3e-components.css", "styles.css"], sheets
+        if starter == "settings":
+            args = SimpleNamespace(file=file, choice=None, choice_target=None, sheet="#settings",
+                                   open="#tile", close=".m3e-sheet-grip")
+        else:
+            args = SimpleNamespace(file=file, choice=".m3e-choice:last-child", choice_target=None,
+                                   sheet=None, open=None, close=None)
+        assert audit(browser, args), f"Motion failed in generated {starter} page"
+    with (dest / "styles.css").open("a", encoding="utf-8") as f:
+        f.write("\n.m3e-choice, .m3e-choice::before { transition: none !important; }\n")
+    assert not audit(browser, args), "Instant selection passed the motion check"
+    return "both editable starters ran; selection and sheet entry/exit animated; snap regression rejected"
+
+
+def verify_material_web(browser: Browser, install: Path, tmp_dir: Path) -> str:
+    dest = tmp_dir / "official components"
+    subprocess.run(["node", str(install / "scripts/init-web.mjs"), "--profile", "app",
+                    "--starter", "material-web", "--out-dir", str(dest)], check=True, capture_output=True)
+    with browser.new_context(offline=True) as ctx:
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto((dest / "index.html").as_uri())
+        page.get_by_role("textbox").fill("Saturday")
+        page.get_by_role("checkbox").check()
+        page.get_by_role("button", name="Save preferences").click()
+        assert page.locator("#result").inner_text() == "Saturday · Weekly reminder on"
+        page.get_by_role("button", name="Reset").click()
+        assert page.get_by_role("textbox").input_value() == "Weekend"
+        assert not page.get_by_role("checkbox").is_checked()
+        assert not errors, errors
+    return "offline official text field, checkbox, submit and reset passed from file URL"
+
+
+def verify_panel_and_selection(browser: Browser, install: Path, tmp_dir: Path) -> str:
+    with browser.new_context(offline=True, viewport={"width": 360, "height": 800}) as ctx:
+        ctx.add_init_script("Object.defineProperty(window, 'localStorage', {get(){throw new DOMException('Unavailable', 'SecurityError')}})")
+        for starter in ("panel", "selection"):
+            dest = tmp_dir / starter
+            subprocess.run(["node", str(install / "scripts/init-web.mjs"), "--profile", "app",
+                            "--starter", starter, "--out-dir", str(dest)], check=True, capture_output=True)
+            page = ctx.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.goto((dest / "index.html").as_uri())
+            for face in ("Roboto Flex", "Google Sans Flex", "M3E Symbols Rounded"):
+                assert page.evaluate("async f => (await document.fonts.load('16px ' + JSON.stringify(f))).length > 0", face), face
+            page.locator("#appearance").click()
+            assert page.locator("#appearance [data-icon=light_mode]").count() == 1
+            if starter == "panel":
+                page.get_by_label("Left", exact=True).check()
+                page.locator("#level").fill("75")
+                page.get_by_label("Right", exact=True).check()
+                assert page.locator("#reading").inner_text() == "60%"
+                page.get_by_label("Left", exact=True).check()
+                assert page.locator("#reading").inner_text() == "75%"
+            else:
+                page.get_by_label("Harbor", exact=True).check()
+                page.get_by_role("button", name="Reserve a print").click()
+                assert page.locator("#edition").inner_text() == "Harbor"
+                page.get_by_role("button", name="Confirm").click()
+                page.wait_for_function("document.querySelector('#selection').value.includes('Harbor')")
+            assert not errors, errors
+            page.close()
+    return "panel and editorial flows, offline fonts and theme action passed with storage denied"
+
+
+def verify_inline_actions(browser: Browser, install: Path) -> str:
+    with open_html_file(browser, install / "assets/recipes/inline-actions.html", "updates") as (_, session):
+        page = session.page
+        page.get_by_role("button", name="Reply").click()
+        page.get_by_role("textbox").fill("Reviewed")
+        page.get_by_role("button", name="Send").click()
+        assert page.locator("#sent").inner_text() == "You: Reviewed"
+        page.get_by_role("button", name="Mark as read").click()
+        assert page.locator("#message").get_attribute("data-read") == "true"
+        assert not page.locator("#read").is_visible()
+        # A builder may put a font ligature inside an icon already drawn by the kit.
+        icon = page.locator("#appearance .m3e-symbol")
+        icon.evaluate("el => { el.dataset.icon = 'wifi'; el.textContent = 'wifi' }")
+        expect(icon).to_have_text("")
+        assert icon.evaluate("el => getComputedStyle(el,'::before').content") == '"wifi"'
+        page.evaluate("""() => {
+            const input = Object.assign(document.createElement('input'), {type:'range', min:'10', max:'90', value:'30'});
+            input.dataset.size = 'm';
+            document.querySelector('main').append(input);
+        }""")
+        slider = page.locator(".m3e-auto-slider[data-size=m]")
+        expect(slider.locator(".m3e-slider-active")).to_have_css("height", "40px")
+        expect(slider.locator(".m3e-slider-handle")).to_have_css("width", "4px")
+        expect(slider.locator(".m3e-slider-handle")).to_have_css("height", "52px")
+        assert slider.evaluate("el => el.style.getPropertyValue('--m3e-position')") == "25%"
+        slider.locator("input").fill("70")
+        assert slider.evaluate("el => el.style.getPropertyValue('--m3e-position')") == "75%"
+    return "inline reply, read state and automatic native range enhancement passed"
+
+
 def verify_page_checker(tmp_dir: Path) -> str:
     # The page stays light outside its dark mobile shell. The nested label is
     # deliberately unreadable in that shell, while the tile itself has good ink.
@@ -879,6 +987,10 @@ def main() -> int:
             ("8. Installed command recipe", lambda b: verify_commands(b, install)),
             ("9. Control regression detection", lambda b: verify_control_regressions(b, install)),
             ("10. Mobile shell page checker", lambda _: verify_page_checker(tmp_dir)),
+            ("11. Starter motion and reduced motion", lambda b: verify_starter_motion(b, install, tmp_dir)),
+            ("12. Offline Material Web runtime", lambda b: verify_material_web(b, install, tmp_dir)),
+            ("13. Panel and editorial starters", lambda b: verify_panel_and_selection(b, install, tmp_dir)),
+            ("14. Inline actions and range upgrade", lambda b: verify_inline_actions(b, install)),
         ]
 
         results: list[tuple[str, str, str]] = []

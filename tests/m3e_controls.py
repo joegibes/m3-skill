@@ -1,6 +1,7 @@
 """Rendered contracts shared by the settings flow audit and the installed-recipe suite."""
 
 import base64
+import re
 from collections.abc import Callable
 
 from playwright.sync_api import Locator, Page, expect
@@ -37,7 +38,10 @@ def role(element: Locator, prop: str, token: str) -> None:
         probe.remove();
         return [raw, getComputedStyle(el)[prop], expected];
     }""", [prop, token])
-    assert colors[0] and colors[1] == colors[2], f"{element} {prop} expected {token} ({colors[2]}), measured {colors[1]}"
+    assert colors[0], f"Missing role {token} on {element}"
+    if colors[1] != colors[2]:
+        css_property = re.sub(r"[A-Z]", lambda m: "-" + m[0].lower(), prop)
+        expect(element, f"{element} {prop} expected {token}").to_have_css(css_property, colors[2], timeout=800)
 
 
 def check_slider(slider: Locator, flow: dict[str, str]) -> None:
@@ -59,7 +63,7 @@ def check_slider(slider: Locator, flow: dict[str, str]) -> None:
     # All sampled values leave room for both track pieces and the end indicator.
     assert abs(h["x"] - (a["x"] + a["width"]) - 6) < 0.51, "Active track gap must be 6px"
     assert abs(i["x"] - (h["x"] + 4) - 6) < 0.51, "Inactive track gap must be 6px"
-    assert dot["x"] >= i["x"] and abs(i["x"] + i["width"] - dot["x"] - 6) < 0.51, "End stop is clipped or misplaced"
+    assert dot["x"] >= i["x"] and abs(i["x"] + i["width"] - (dot["x"] + 2) - 6) < 0.51, "End stop center must be 6px from the edge"
     assert abs(dot["y"] + 2 - (i["y"] + i["height"] / 2)) < 0.51, "End stop is off center"
     rail = slider.locator(flow["rail"]).bounding_box()
     fraction = slider.locator(flow["range"]).evaluate("el => (el.valueAsNumber - Number(el.min)) / (Number(el.max) - Number(el.min))")

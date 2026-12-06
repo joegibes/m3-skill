@@ -1,0 +1,4 @@
+# Preserve the evaluated builds byte for byte on every platform.
+docs/examples/v2/northlight/** -text
+docs/examples/v2/quick-settings/** -text
+docs/examples/v2/transit/** -text

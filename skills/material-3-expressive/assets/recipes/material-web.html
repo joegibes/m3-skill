@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading preferences</title>
+  <link rel="stylesheet" href="../m3e-tokens.css">
+  <link rel="stylesheet" href="../m3e-components.css">
+  <link rel="stylesheet" href="recipe.css">
+  <script defer src="../../vendor/material-web/material-web.js"></script>
+  <script defer src="material-web.js"></script>
+  <script defer src="../m3e-ui.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Reading preferences</h1>
+    <form id="preferences">
+      <p><md-outlined-text-field name="list" label="Reading list name" required value="Weekend"></md-outlined-text-field></p>
+      <p><label><md-checkbox name="reminder"></md-checkbox> Weekly reminder</label></p>
+      <md-text-button type="reset">Reset</md-text-button>
+      <md-filled-button type="submit">Save preferences</md-filled-button>
+    </form>
+    <p><output id="result" aria-live="polite"></output></p>
+  </main>
+</body>
+</html>

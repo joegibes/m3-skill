@@ -4,6 +4,8 @@ Use this lightweight playbook when you want a fast visual comparison of what a f
 
 ## Setup and Model Configuration
 
+For repeated skill revisions, freeze the product brief and use a fresh model session and empty output directory each time. Supply the skill path and ordinary delivery constraints. Keep reviewer feedback, proposed colors, earlier screenshots and implementation hints out of the builder prompt. Inspect the first output without editing it. When a component, action or layout fails, change the relevant skill asset or instruction and rerun the brief. Archive the original generated files; store the review screenshot outside that directory. Compare file hashes when copying a first pass into the README showcase.
+
 - **Model**: Two parallel subagents running **Gemini 4 Hydrogen High** (`model: "gemini-4-hydrogen"`, `options: { thought_level: "high" }`).
 - **Workspace paths**: Write outputs into gitignored workspace-local directories such as `tests/.eval-runs/<run-slug>/without-skill/` and `tests/.eval-runs/<run-slug>/with-skill/` so delegated runners never hit cross-thread scratch write restrictions.
 - **Scope**: Keep the prompt focused on a **simple, compact single-page build** (hero + primary CTA + one interactive group + light/dark toggle) so runs stay fast and easy to judge visually.

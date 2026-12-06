@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updates</title>
+  <link rel="stylesheet" href="../m3e-tokens.css">
+  <link rel="stylesheet" href="../m3e-components.css">
+  <link rel="stylesheet" href="recipe.css">
+  <script defer src="../m3e-ui.js"></script>
+  <script defer src="inline-actions.js"></script>
+</head>
+<body><main>
+  <header class="m3e-title-row"><h1>Updates</h1><button type="button" id="appearance" class="m3e-icon-button" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
+  <section aria-label="Alert settings">
+    <button type="button" class="m3e-card" aria-pressed="true" id="alerts">
+      <span class="m3e-tile-label">Sound</span>
+      <span class="m3e-tile-state">On</span>
+    </button>
+    <label for="volume">Volume</label> <output for="volume" id="volume-reading">60%</output>
+    <input type="range" id="volume" value="60" data-size="s">
+  </section>
+  <article class="m3e-card" id="message">
+    <h2 class="m3e-card-title">Morgan</h2>
+    <p>Can you review the latest draft?</p>
+    <div class="m3e-notification-actions">
+      <button class="m3e-button" type="button" id="reply" aria-expanded="false" aria-controls="composer">Reply</button>
+      <button class="m3e-button" type="button" id="read">Mark as read</button>
+    </div>
+    <form id="composer" hidden>
+      <label>Reply <input name="reply" required></label>
+      <button type="submit" class="m3e-button">Send</button>
+    </form>
+    <output id="sent" aria-live="polite"></output>
+  </article>
+</main></body>
+</html>

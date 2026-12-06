@@ -4,7 +4,7 @@ Use this guide to load Google's variable fonts and rounded symbols online-first,
 
 ## Online-first typography, variable axes, and content writing
 
-Load **Google Sans Flex** (`--md-ref-typeface-brand`), **Roboto Flex** (`--md-ref-typeface-plain`), and **Material Symbols Rounded** by default in `<head>` (or via `next/font/google`), relying on the system sans-serif fallback stack in [m3e-tokens.css](../assets/m3e-tokens.css) only when offline ([Typography overview](https://m3.material.io/styles/typography/overview) · [Icons overview](https://m3.material.io/styles/icons)):
+The component stylesheet loads Latin variable subsets of Google Sans Flex and Roboto Flex locally. Use the brand role for the subject and the plain role for controls. It also includes the [offline Material Symbols Rounded masks](../assets/icons/symbols.css). Use the following optional Google Fonts setup for other scripts, axes or symbols required by the product. Keep system fallbacks for uncovered glyphs. [Typography overview](https://m3.material.io/styles/typography/overview) · [Icons overview](https://m3.material.io/styles/icons)
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@ Load **Google Sans Flex** (`--md-ref-typeface-brand`), **Roboto Flex** (`--md-re
 - **Voice, script sizing, and UI writing** ([Content design](https://m3.material.io/foundations/content-design/overview)):
   - Drive clear hierarchy with emphasized display weights (`600–800`), tight display tracking (`-0.02em` to `-0.04em`), `font-variant-numeric: tabular-nums` on timers, prices, and metrics, a `40–60ch` prose measure, and script-friendly `line-height` tokens (`1.25–1.5`) so tall accents or non-Latin scripts never clip. Do **not** default M3E pages to Georgia or Times serif unless explicitly requested.
   - Write concise, specific-verb button labels (*Reserve tasting flight*, *Save draft*) and echo the same verb in confirmations and snackbars; pair error borders with brief corrective inline text; write descriptive `alt` text for meaningful imagery and `aria-hidden="true"` on decorative SVGs.
-- **Single rounded icon family**: Use **Material Symbols Rounded** consistently across the interface, toggling `font-variation-settings: "FILL" 0` → `"FILL" 1` on active icons ([Material Symbols guide](https://developers.google.com/fonts/docs/material_symbols)). **Note on animating `FILL`**: CSS smoothly interpolates `font-variation-settings: "FILL"` **only when keeping the same icon glyph** (or cross-fading two stacked `<span>` icons); swapping `textContent` between two different ligature names snaps glyphs instantly even with a transition declared.
+- **Single rounded icon family**: The bundled SVG paths give the same glyph at first render without a font download. For a larger vocabulary or variable fill, Use **Material Symbols Rounded** consistently across the interface, toggling `font-variation-settings: "FILL" 0` → `"FILL" 1` on active icons ([Material Symbols guide](https://developers.google.com/fonts/docs/material_symbols)). **Note on animating `FILL`**: CSS smoothly interpolates `font-variation-settings: "FILL"` **only when keeping the same icon glyph** (or cross-fading two stacked `<span>` icons); swapping `textContent` between two different ligature names snaps glyphs instantly even with a transition declared.
 
 ## The 30-style M3E type scale
 

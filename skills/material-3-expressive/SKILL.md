@@ -8,9 +8,40 @@ license: MIT
 
 | Start with the task | First decision | Open |
 | --- | --- | --- |
-| Control-heavy interactive app | Put current state and frequent actions in the first phone viewport. Map each change to one control. | [Settings flow](assets/recipes/settings.html) · [Commands and choices](references/commands-and-choices.md) |
-| Editorial or landing page | Choose the focal image, title and action from the brief. Check the crop and reading order at phone width. | [Layout and composition](references/layout-and-composition.md) · [Type, shape and motion](references/type-shape-and-motion.md) |
+| Control-heavy interactive app | Start with the live subject, values and action. For a shade or message tray initialize the inline-actions starter. | [Control panel](assets/recipes/panel.html) · [Settings flow](assets/recipes/settings.html) · [System controls and notifications](references/system-controls.md) |
+| Editorial or landing page | Start from the selection starter with the actual offer as heading, one image and a specific action. | [Editorial selection](assets/recipes/selection.html) · [Layout and composition](references/layout-and-composition.md) · [Type, shape and motion](references/type-shape-and-motion.md) |
 | Existing UI or embed | Inspect the current component, theme and host width. Reuse working project controls. Scope any new styles to the surface you own. | [Web implementation](references/web-implementation.md) · [Color roles](references/color-and-surfaces.md) |
+
+Use [Google's Material Web kit](references/material-web.md) for baseline M3 components, forms,
+menus, tabs and official examples. The [runnable form](assets/recipes/material-web.html) uses the
+bundled library. For Expressive controls use the local measurements and recipes below.
+Use the [bundled Google icons](assets/icons/symbols.css) for every standard action. Leave `<span class="m3e-symbol" data-icon="settings"></span>` empty. Its stylesheet draws the symbol.
+Keep the starter's appearance button and handler. Use no Unicode pictograms, asterisks or starburst ornaments.
+Write the requested content first. Add no promotional taglines, eyebrows, section numbers, decorative badges,
+captions under CTAs, subtitles or second mastheads. Start each section with its actual content.
+Build the hero with exactly the offered subject, artwork and primary action. Leave out introductory paragraphs
+and invitations to explore. If the masthead names the organization, the hero names its offer. Put facts on their choices.
+Keep heading rows to a heading and real actions. End the screen after the last implemented content or action.
+
+## Start a new interactive app
+
+From the target directory, run the [web setup](scripts/init-web.mjs) with the path to this skill:
+
+```sh
+node "<skill-dir>/scripts/init-web.mjs" --profile app --starter settings --out-dir .
+```
+
+This writes an editable page, behavior, layout, foundation, theme and component CSS. Start with
+`settings` for a sheet, `panel` for live readings and modes, or `commands` for groups of actions.
+For editorial pages use `--profile editorial --starter selection`. Choose color through the workflow below.
+Edit the initialized markup in place. Keep its [shared UI script](assets/m3e-ui.js) for theme actions and Expressive range inputs.
+Adapt the content and bind the real model to those elements. Bring additional controls across
+from the other recipe with their matching markup and handlers. In a framework, transplant the
+same anatomy into the existing component. Keep the nodes mounted through state changes so
+shape, color and position can interpolate. Loading the stylesheet alone cannot animate custom markup.
+Wire each named action to its promised result: a reservation button opens the booking form for the
+selected item. Prefer native radios for selectable cards. Optional storage must never block startup.
+Keep the in-memory interaction functional if storage access throws or saving fails.
 
 ## Choose the interaction
 
@@ -29,37 +60,32 @@ The examples open directly in a browser from the installed directory.
 | Filter a collection | [Chips](references/commands-and-choices.md#chips) | [Filter chip](assets/recipes/commands.html) |
 | Run a command or change appearance | [Common and icon buttons](references/commands-and-choices.md#common-and-icon-buttons) | [App actions](assets/recipes/commands.html) |
 | Keep screen identity and actions visible | [Top app bar](references/commands-and-choices.md#top-app-bar) | [Scrolling bar](assets/recipes/commands.html) |
+| Build a system panel or notification shade | [Quick tile type, slider and notification actions](references/system-controls.md) | [Inline reply and mark as read](assets/recipes/inline-actions.html) |
+| Size card text, choose icons, trim copy or decide on navigation | [Compact screens and icon assets](references/compact-screens.md) | [Working theme action](assets/recipes/commands.html) |
 | Choose navigation, split actions, feedback or input | [Component sizes and states](references/components.md) | Adapt the corresponding framework or native control. |
 
-## Set up a new surface
+## Theme and assets
 
-With Node.js 20+, from the directory containing the target HTML, run the installed [web setup](scripts/init-web.mjs).
-Replace `<skill-dir>` with the directory containing this file.
-
-```sh
-node "<skill-dir>/scripts/init-web.mjs" --profile app --seed "#3B5BA9" --out-dir "./styles"
-```
-
-Use the supplied brand seed when present. The app profile uses tonal-spot for quieter
-operational surfaces. Editorial uses expressive for stronger accent rotation.
-Omit the seed to use #3B5BA9. The script prints these relative links for this example.
-
-```html
-<link rel="stylesheet" href="styles/m3e-tokens.css">
-<link rel="stylesheet" href="styles/theme.css">
-<link rel="stylesheet" href="styles/m3e-components.css">
-```
-
-The [foundation](assets/m3e-tokens.css) supplies type, shape, motion, elevation and stock colors.
-The generated theme overrides color roles. The [component CSS](assets/m3e-components.css)
-implements the recipe classes. Add product layout last. For an existing Material theme,
-map its tokens to the component roles. For an embed, scope foundation selectors and use
-the [theme generator](scripts/generate-theme.mjs) with a wrapper selector.
+Use the [color workflow](references/color-and-surfaces.md) to choose a source and generate both schemes.
+Reuse an existing theme or a supplied brand seed. Artwork can supply a source color. Map the generated roles
+to actual components and inspect them in the page. The [setup script](scripts/init-web.mjs) prints links in
+order: [foundation](assets/m3e-tokens.css), generated theme, [components](assets/m3e-components.css).
+Add product styles last. For a host-scoped theme use the [generator](scripts/generate-theme.mjs).
+Keep fonts/ and icons/ with these stylesheets when copying the static site.
 
 ## Compose the screen
 
-Use Google Sans Flex for display and Roboto Flex for everyday labels and values when available.
-In an app, give current values, units and status enough space before introducing display type.
+Use the packaged Google Sans Flex for display and Roboto Flex for labels and values.
+In an app, spend display type on the actual time, device, track, setting or other focal content.
+Use one screen title. Put the theme action beside it. A single-view utility needs no destination bar.
+Use the object or setting as the card label (16/24). Put readings in labeled data fields (14/20).
+Use short, single-line command labels (14/20 at S). If they crowd, change the layout.
+Every word must identify an object, report a real state, distinguish choices or help complete a task.
+Omit welcome lines, all subtitles, overlines, badge-shaped filler,
+invented mastheads and ornamental action-shaped icons. Every visible control must do what it promises.
+Choose a seed for the product or use the stock seed. Use generated roles for interface colors in both
+themes. A selected item's supporting text and icons inherit its paired ink. Reserve illustration colors
+for the artwork itself. Use a recognizable image or deliberate type composition where it helps the task.
 In editorial work, place the headline and action beside the content they describe.
 Use finite radii for spring shape changes and keep intrinsic sizing for standalone commands.
 Let connected groups fill their available row up to a useful maximum width.
@@ -81,4 +107,17 @@ Inspect the computed text and background on the selected tile inside the actual 
 For a command row, press and release a command, then move focus from a selected choice.
 For an editorial page, check headline wrapping, subject crop and the primary action.
 For an embed, resize its host slot and check adjacent host controls.
-Record the states actually exercised and any rendered checks still outstanding.
+Open the artifact the recipient will use. Click each visible action and verify its result. A screenshot is a visual reference; deliver the runnable HTML separately with its assets. If the host blocks scripts or storage, test an ordinary browser opening the downloaded folder. Record the launch path actually verified.
+With normal motion enabled, hold and release a control, change a choice, then open and dismiss
+the sheet. Observe an intermediate frame of the press or selection and both directions of the
+overlay. A transition declaration can survive even when replacing a DOM node makes the change snap.
+With reduced motion enabled, check that the same controls reach the same final state promptly.
+For a static build, [check-motion.py](scripts/check-motion.py) can measure this on your own
+page. Supply selectors for its real controls (change these example selectors to match):
+
+```sh
+uv run "<skill-dir>/scripts/check-motion.py" --file index.html --choice "#mode-2" --choice-target "label[for=mode-2]" --open "#tile" --sheet "#settings" --close ".m3e-sheet-grip"
+```
+
+This optional check uses Playwright Chromium. Use `--executable-path` for an existing Chromium
+installation. It samples position, size, corners, opacity and color across animation frames.

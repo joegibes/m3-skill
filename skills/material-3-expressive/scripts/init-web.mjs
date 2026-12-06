@@ -5,10 +5,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const help = `Usage: node init-web.mjs --profile app|editorial --out-dir <directory> [--seed "#3B5BA9"] [--scheme <scheme>]
+const help = `Usage: node init-web.mjs --profile app|editorial --out-dir <directory> [--seed "#3B5BA9"] [--scheme <scheme>] [--starter settings|panel|selection|commands|inline-actions|material-web] [--material-web]
 Copies the foundation and component CSS, generates theme.css offline, and prints stylesheet
 links relative to the current directory (run beside the target HTML). Existing identical
-files can be reused. Choose an empty directory if the seed, profile or assets change.
+files can be reused. --starter writes a working index.html, app.js and styles.css beside
+the three stylesheets inside --out-dir. Choose an empty directory for a new page.
 Defaults: app uses tonal-spot; editorial uses expressive. Node 20+.`;
 
 function main() {
@@ -17,10 +18,13 @@ function main() {
     profile: { type: "string" },
     seed: { type: "string", default: "#3B5BA9" },
     scheme: { type: "string" },
+    starter: { type: "string" },
+    "material-web": { type: "boolean" },
     "out-dir": { type: "string" },
   } });
   if (values.help) { console.log(help); return; }
   if (!["app", "editorial"].includes(values.profile) || !values["out-dir"]) throw new Error(help);
+  if (values.starter !== undefined && !["settings", "panel", "selection", "commands", "inline-actions", "material-web"].includes(values.starter)) throw new Error(help);
   const outDir = path.resolve(values["out-dir"]);
   const relativeDir = path.relative(process.cwd(), outDir);
   if (path.isAbsolute(relativeDir)) throw new Error("Run from the target HTML directory on the same volume as --out-dir.");
@@ -34,6 +38,36 @@ function main() {
     ["theme.css", run.stdout],
     ["m3e-components.css", fs.readFileSync(new URL("../assets/m3e-components.css", import.meta.url))],
   ]);
+  const stylesheets = [...files.keys()];
+  const fonts = new URL("../assets/fonts/", import.meta.url);
+  for (const name of fs.readdirSync(fonts)) files.set("fonts/" + name, fs.readFileSync(new URL(name, fonts)));
+  files.set("icons/symbols.css", fs.readFileSync(new URL("../assets/icons/symbols.css", import.meta.url)));
+  files.set("icons/LICENSE.txt", fs.readFileSync(new URL("../LICENSES/material-color-utilities-APACHE-2.0.txt", import.meta.url)));
+  const materialWeb = values["material-web"] || values.starter === "material-web";
+  if (materialWeb) {
+    for (const name of ["material-web.js", "material-web-LICENSES.txt"]) {
+      files.set(name, fs.readFileSync(new URL("../vendor/material-web/" + name, import.meta.url)));
+    }
+  }
+  if (values.starter) {
+    files.set("m3e-ui.js", fs.readFileSync(new URL("../assets/m3e-ui.js", import.meta.url)));
+    const recipes = new URL("../assets/recipes/", import.meta.url);
+    const html = fs.readFileSync(new URL(values.starter + ".html", recipes), "utf8")
+      .replaceAll("\r\n", "\n")
+      .replace('href="../m3e-tokens.css"', 'href="./m3e-tokens.css"')
+      .replace('  <link rel="stylesheet" href="../m3e-components.css">',
+        '  <link rel="stylesheet" href="./theme.css">\n  <link rel="stylesheet" href="./m3e-components.css">')
+      .replace('href="recipe.css"', 'href="./styles.css"')
+      .replace('src="../m3e-ui.js"', 'src="./m3e-ui.js"')
+      .replace(`  <link rel="stylesheet" href="${values.starter}.css">\n`, "")
+      .replace('src="../../vendor/material-web/material-web.js"', 'src="./material-web.js"')
+      .replace(`src="${values.starter}.js"`, 'src="./app.js"');
+    files.set("index.html", Buffer.from(html));
+    files.set("app.js", fs.readFileSync(new URL(values.starter + ".js", recipes)));
+    const layout = fs.readFileSync(new URL("recipe.css", recipes), "utf8");
+    const extra = new URL(values.starter + ".css", recipes);
+    files.set("styles.css", Buffer.from(fs.existsSync(extra) ? layout + "\n" + fs.readFileSync(extra, "utf8") : layout));
+  }
   fs.mkdirSync(outDir, { recursive: true });
   const pending = [];
   for (const [name, data] of files) {
@@ -43,14 +77,19 @@ function main() {
   }
   // Exclusive creation protects existing project assets if another invocation races this one.
   for (const [dest, data] of pending) {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
     try { fs.writeFileSync(dest, data, { flag: "wx" }); }
     catch (error) {
       if (error.code !== "EEXIST" || !fs.readFileSync(dest).equals(data)) throw error;
     }
   }
-  for (const name of files.keys()) {
+  for (const name of stylesheets) {
     const href = path.join(relativeDir, name).split(path.sep).map(encodeURIComponent).join("/");
     console.log(`<link rel="stylesheet" href="${href}">`);
+  }
+  if (materialWeb) {
+    const src = path.join(relativeDir, "material-web.js").split(path.sep).map(encodeURIComponent).join("/");
+    console.log(`<script defer src="${src}"></script>`);
   }
 }
 try { main(); }

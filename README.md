@@ -8,9 +8,19 @@ So this is my attempt to make a decent one. The first pass is for **web design**
 
 Made with Gemini 4 Neon with Antigravity :)
 
-*(The rest of this README was written by Neon.)*
+*(Neon wrote the original comparison below.)*
 
 ---
+
+## Built with v2
+
+These are first-pass sites from fresh GPT-6.1 Terra sessions. Each builder received a product brief and the skill path. The screenshots show the generated pages at 390 × 844.
+
+| Quick Settings | Northlight Coffee Roasters | Union Station |
+| --- | --- | --- |
+| [![Quick Settings shade with brightness and notifications](docs/examples/v2/quick-settings.png)](docs/examples/v2/quick-settings.png) | [![Northlight tasting flight selection](docs/examples/v2/northlight.png)](docs/examples/v2/northlight.png) | [![Union Station departure board](docs/examples/v2/transit.png)](docs/examples/v2/transit.png) |
+
+Download or clone this branch and open the corresponding `index.html` in a browser. Each demo includes its local CSS, JavaScript, fonts and icons. [Demo folders and browser results](docs/examples/v2/)
 
 ## Example: Without Skill vs. With Skill
 
@@ -86,18 +96,20 @@ The [skill entrypoint](skills/material-3-expressive/SKILL.md) opens with three r
 
 ## Status
 
-- **Web skill**. The package includes namespaced component CSS, framework-neutral tokens, ten focused references, two offline recipes and a bundled theme generator.
+- **Web skill**. The package includes namespaced component CSS, framework-neutral tokens, thirteen focused guides, six offline starters, Material Symbols Rounded, Google's Material Web 2.5.0 library and official docs, and a bundled theme generator.
 - **Android Jetpack Compose companion (`skills/material-3-compose/`):** Planned next to cover native Android components and Material You device dynamic color.
 
 ## Install and use
 
-Install the whole skill with `npx skills add joegibes/m3-skill --skill material-3-expressive`. For a project-local installation, copy the directory into the host's skills folder, for example `.agents/skills/material-3-expressive/`, `.cursor/skills/material-3-expressive/` or `.claude/skills/material-3-expressive/`. An orchestrator can instead give a builder the path to SKILL.md. That exercises the routed workflow directly. Test automatic selection separately by giving a fresh session the product brief after installation. [Agent Skills](https://agentskills.io/specification) · [CLI](https://skills.sh/docs/cli)
+From a checkout of this v2 branch, install the whole skill with `npx skills add ./skills/material-3-expressive`. For a project-local installation, copy the directory into the host's skills folder, for example `.agents/skills/material-3-expressive/`, `.cursor/skills/material-3-expressive/` or `.claude/skills/material-3-expressive/`. An orchestrator can instead give a builder the path to SKILL.md. That exercises the routed workflow directly. Test automatic selection separately by giving a fresh session the product brief after installation. [Agent Skills](https://agentskills.io/specification) · [CLI](https://skills.sh/docs/cli)
 
 From the directory containing your target HTML, run setup with Node 20+ using the path to your installation. It prints the relative stylesheet links in load order.
 
 ```bash
 node "<skill-dir>/scripts/init-web.mjs" --profile app --seed "#00736B" --out-dir "./styles"
 ```
+
+For a working page, add `--starter settings` for a tile and sheet, `--starter commands` for selection and actions, `--starter panel` for readings and inline controls, `--starter selection` for a compact editorial page, `--starter inline-actions` for system tiles and actionable notifications, or `--starter material-web` for a form using Google's custom elements. Use `--out-dir .` in the new page directory. To add the component library to an existing page, pass `--material-web`. The [local Material Web guide](skills/material-3-expressive/references/material-web.md) routes to original examples, API tables, theming, diagrams and readable component source. The [compact-screen guide](skills/material-3-expressive/references/compact-screens.md) shows how to use the packaged icons and size controls.
 
 App setup uses tonal-spot. Editorial setup uses expressive. For a scoped widget, Tailwind or JSON output, use the [lower-level generator](skills/material-3-expressive/scripts/generate-theme.mjs). Its default scheme remains expressive.
 
@@ -106,7 +118,7 @@ App setup uses tonal-spot. Editorial setup uses expressive. For a scoped widget,
 - `skills/material-3-expressive/` — Standalone package with the router, guides, assets, scripts, Codex metadata and licenses.
 - `tools/theme-generator/` — Maintainer build workspace bundling `@material/material-color-utilities` into `scripts/generate-theme.mjs`.
 - `tests/` — Static skill/link/token/install checks (`tests/validate-skill.mjs`), Playwright token & tonal-stepping browser verification (`tests/browser-check.py`), and live page visual/font audit & screenshot capture (`tests/check-m3e-page.py`).
-- `docs/examples/` — Before/After showcase screenshots captured from real Gemini 4 Hydrogen High blind eval runs.
+- `docs/examples/` — Runnable v2 showcases and screenshots, plus the original Gemini 4 Hydrogen High comparison.
 - `evals/` — Discovery prompts, visual rubric, quick single-page A/B playbook (`evals/quick-ab-eval.md`), and offline fixtures (`print-fair`, `audio-preview`, `web-editor`) for blind side-by-side With-Skill vs. Without-Skill testing.
 - `sources/` — Canonical Material 3 Expressive, W3C/WAI, and Agent Skills provenance records (`sources/sources.json`).
 

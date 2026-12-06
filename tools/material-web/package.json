@@ -1,0 +1,14 @@
+{
+  "name": "m3e-material-web-bundle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@material/web": "2.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,19 @@
+# First-pass sites built with v2
+
+Download the branch and open a site's `index.html` with the rest of its folder alongside it. Each folder contains the full output from one fresh GPT-6.1 Terra session. The screenshots are separate PNGs captured in Chromium at 390 × 844, with local fonts loaded and network access disabled.
+
+| Site | Product brief | Inspect |
+| --- | --- | --- |
+| Quick Settings | Mobile settings toggles, brightness, actionable message and calendar notifications, theme toggle | [Site files](quick-settings/) · [Screenshot](quick-settings.png) |
+| Northlight Coffee Roasters | A mobile landing page with a hero, a tasting reservation action, three selectable seasonal flights and a theme toggle | [Site files](northlight/) · [Screenshot](northlight.png) |
+| Union Station | A mobile departure board with a sample timetable, rail and bus selection, times, destinations and a theme toggle | [Site files](transit/) · [Screenshot](transit.png) |
+
+The builders received the product brief and a path to the skill. They started in empty output folders. No previous design, feedback list or palette was included in the brief. Revisions were made to the skill between runs. Files in the published site folders were compared byte for byte with the builders' original output.
+
+## Browser review
+
+Quick Settings' twelfth run rendered its brightness track at 24px high, its handle at 4 × 44px and both gaps at 6px. The endpoint measured 4px. The tile names and states rendered at 14px/20px, with weights of 500 and 400 respectively. Reply opened an inline composer and showed the submitted message. Mark as read updated the message, View event revealed the calendar entry and Dismiss updated the count. Each notification action had a target at least 48px high. Toggling a tile produced eight distinct visible states with normal motion and two with reduced motion.
+
+Northlight's tenth run let a visitor select each flight, open the reservation form for that choice, cancel, or confirm a local reservation with a name, date and guest count. Light and dark themes worked with storage access denied. Frame capture recorded 22 distinct selection states, 10 during dialog entry and 9 during dismissal with normal motion. Reduced motion reached the same final states.
+
+Union Station's ninth run switched between distinct rail and bus schedules and placed the theme control on the same row as the station name. Its selection transition produced 23 distinct visible states. The timetable is sample data.

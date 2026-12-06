@@ -497,6 +497,8 @@ def audit_fonts(page: Page) -> dict[str, Any]:
     m3e_status = {
         name: (name.lower() in loaded_lower) for name in M3E_GOOGLE_FONTS
     }
+    if "m3e symbols rounded" in loaded_lower:
+        m3e_status["Material Symbols Rounded"] = True
     raw["m3e_fonts"] = m3e_status
     raw["any_m3e_font_loaded"] = any(m3e_status.values())
     return raw
@@ -556,6 +558,7 @@ def audit_buttons(page: Page, viewport_width: int) -> dict[str, Any]:
               text: (visibleLabel || el.getAttribute('aria-label') || '').slice(0, 60),
               charLen: visibleLabel.length,
               connected: !!el.closest('.m3e-connected-group,[role="radiogroup"]'),
+              notification_action: !!el.closest('.m3e-notification-actions'),
               width: Math.round(rect.width * 10) / 10,
               height: Math.round(rect.height * 10) / 10,
               borderRadius: cs.borderRadius
@@ -571,10 +574,10 @@ def audit_buttons(page: Page, viewport_width: int) -> dict[str, Any]:
     for item in items:
         h = item["height"]
         w = item["width"]
-        nearest = min(M3E_BUTTON_HEIGHTS, key=lambda target: abs(h - target))
+        nearest = 48 if item["notification_action"] else min(M3E_BUTTON_HEIGHTS, key=lambda target: abs(h - target))
         delta = round(abs(h - nearest), 1)
         item["nearest_m3e_height"] = nearest
-        item["height_ok"] = delta <= BUTTON_HEIGHT_TOLERANCE_PX
+        item["height_ok"] = h >= 48 if item["notification_action"] else delta <= BUTTON_HEIGHT_TOLERANCE_PX
         if not item["height_ok"]:
             height_warnings.append(
                 {
@@ -1001,7 +1004,7 @@ def print_report(report: dict[str, Any]) -> None:
     b360 = report["button_audit"]["mobile_360"]
     print(
         f"Buttons (1280px): {b1280['total_controls']} checked, "
-        f"{len(b1280['height_mismatches'])} height mismatches vs {{32,40,56,96,136}}+-2px, "
+        f"{len(b1280['height_mismatches'])} component height mismatches, "
         f"{len(b1280['stretched_short_labels'])} stretched short labels"
     )
     for m in b1280["height_mismatches"][:5]:

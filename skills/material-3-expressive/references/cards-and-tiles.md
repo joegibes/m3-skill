@@ -19,3 +19,9 @@ Set `box-shadow: var(--md-sys-elevation-level1)` on elevated cards. CSS light-da
 ## State synchronization
 
 [Settings behavior](../assets/recipes/settings.js) keeps enabled and level in one model. Opening the sheet leaves both untouched. Turning off disables the slider while retaining its last value. The input, output, thumb position and tile status all update in render(). Toggle on, adjust, dismiss, switch theme and reopen. The stored value should appear in all four places.
+
+## Compose a dashboard from live values
+
+Give the main reading the largest type. Present additional requested measurements in labeled data fields. Put the trailing appearance button on the same line as the screen title. Omit subtitles.
+
+Place frequent named commands together, then group related device tiles on a common grid. Each tile needs its name, current state and one tap outcome. An icon next to the name belongs to that same hit target. Give the icon its own button only if it performs a separate action. Let ordinary items recede onto surface-container roles. Use a paired accent for the priority reading or an important changed state. The hierarchy should still hold when every device is off.

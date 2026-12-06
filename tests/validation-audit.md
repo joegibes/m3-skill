@@ -21,10 +21,12 @@ Anthropic recommends progressively loading one level of references and evaluatin
 | Licenses, notices, source inventory, root MIT grant | Keep distribution and attribution checks. |
 | Browser runtime errors, four automatic/manual theme states, dark elevation, four-seed pair contrast, custom success chroma, scoped host/Tailwind and reduced motion | Keep. Their generated harness isolates foundational regressions. Also render the actual installed recipes in Chromium and operate their controls. Parsing @theme verifies mappings, not a Tailwind framework build. |
 | Page checker runtime/network errors, desktop/mobile screenshots, document/embed overflow | Keep the observational default and existing strict flags. An explicitly requested missing embed must fail strict checking. |
-| Loaded fonts, fallback family, icon ligature and optional font failure | Retain as diagnostics for projects using hosted fonts. Offline recipes intentionally use system fallbacks. |
+| Loaded fonts, fallback family, icon ligature and optional font failure | Retain as diagnostics for projects using hosted fonts. The offline starters now load packaged fonts and symbols. The browser suite checks them with networking disabled. |
 | All button-like elements compared with common-button sizes, short-label width heuristic | Exclude cards/tiles, chips, switch and sheet handles from the common-button measurements. Exempt connected segments from standalone width advice. |
 | Root/body luminance as dark-mode signal, neutral container and black-well heuristics | Keep as diagnostics. Sample text on actionable tiles through their own ancestor backgrounds at mobile widths in both themes. Strict component checks compare local computed role pairs even if both colors have adequate contrast. |
 | Page audit could succeed with no exercised interactions | Use an explicit control-flow check that fails on missing anatomy, wrong thumb size, track gaps, stop, sheet surface or state drift after dismissal and reopen. Other products can use the general page checker without having this particular workflow. |
+
+The offline Material Web form exercises actual form-associated custom elements with network access disabled. Vendored upstream documentation retains its Eleventy markup and its own examples. The Markdown and standalone recipe gates apply to authored guides and runnable fixtures. The icon check compares the shipped masks to the SVG sources. The optional motion probe samples rendered state during real presses and overlay entry and exit; a deliberately disabled transition must fail the normal-motion test.
 
 ## Installation and evidence
 

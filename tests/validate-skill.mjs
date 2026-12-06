@@ -75,7 +75,7 @@ const ALL_EXPECTED_COLOR_TOKENS = [
   ...EXPECTED_CUSTOM_COLOR_TOKENS,
 ];
 
-const RECIPES = ["assets/recipes/commands.html", "assets/recipes/settings.html"];
+const RECIPES = ["commands", "inline-actions", "material-web", "panel", "selection", "settings"].map(name => "assets/recipes/" + name + ".html");
 
 const results = [];
 
@@ -187,7 +187,8 @@ function walkFiles(dirPath) {
 }
 
 function getMarkdownFiles() {
-  return walkFiles(SKILL_DIR).filter(file => file.endsWith(".md"));
+  // Upstream catalog Markdown includes Eleventy directives and upstream-only anchors.
+  return walkFiles(SKILL_DIR).filter(file => file.endsWith(".md") && !file.startsWith(path.join(SKILL_DIR, "vendor") + path.sep));
 }
 
 function installedTarget(fromFile, target, skillDir = SKILL_DIR) {
@@ -440,9 +441,17 @@ record("1. SKILL.md frontmatter & agents/openai.yaml", () => {
 // The inventory corresponds to the two flows exercised in browser-check.py.
 record("2. Component recipes & direct routes", () => {
   const files = walkFiles(SKILL_DIR);
-  const markup = files.filter(file => /\.(?:html?|svg)$/i.test(file))
+  const markup = walkFiles(path.join(SKILL_DIR, "assets")).filter(file => /\.html?$/i.test(file))
     .map(file => path.relative(SKILL_DIR, file).split(path.sep).join("/")).sort();
   assert(JSON.stringify(markup) === JSON.stringify(RECIPES), "Unexpected recipe inventory: " + markup);
+  const icons = path.join(SKILL_DIR, "assets", "icons");
+  const masks = fs.readFileSync(path.join(icons, "symbols.css"), "utf8");
+  for (const svg of fs.readdirSync(icons).filter(name => name.endsWith(".svg"))) {
+    const symbol = fs.readFileSync(path.join(icons, svg), "utf8").trim();
+    const name = path.basename(svg, ".svg");
+    const mask = masks.split("\n").find(line => line.includes(`[data-icon="${name}"]`));
+    assert(mask && decodeURIComponent(mask.split("data:image/svg+xml,")[1].split('")')[0]) === symbol, "Icon mask differs from " + svg);
+  }
   const router = extractMarkdownLinks(fs.readFileSync(path.join(SKILL_DIR, "SKILL.md"), "utf8"))
     .map(target => target.split("#")[0]);
   const guides = files.filter(file => file.startsWith(path.join(SKILL_DIR, "references") + path.sep));
