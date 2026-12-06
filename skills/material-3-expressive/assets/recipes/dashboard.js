@@ -74,17 +74,4 @@ enabled.addEventListener("change", () => { editing.enabled = enabled.checked; re
 gain.addEventListener("input", () => { editing.gain = gain.valueAsNumber; render(); });
 sheet.querySelector(".m3e-sheet-grip").addEventListener("click", () => sheet.close());
 
-function onScrim(event) {
-  const bounds = sheet.getBoundingClientRect();
-  return event.target === sheet && (event.clientX < bounds.left || event.clientX >= bounds.right ||
-    event.clientY < bounds.top || event.clientY >= bounds.bottom);
-}
-let pressedScrim = false;
-sheet.addEventListener("pointerdown", event => { pressedScrim = onScrim(event); });
-sheet.addEventListener("click", event => {
-  if (pressedScrim && onScrim(event)) sheet.close();
-  pressedScrim = false;
-});
-sheet.addEventListener("pointercancel", () => { pressedScrim = false; });
-sheet.addEventListener("close", () => { pressedScrim = false; });
 render();

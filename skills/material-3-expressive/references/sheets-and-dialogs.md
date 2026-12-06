@@ -6,6 +6,8 @@ Open the [upstream dialog examples](../vendor/material-web/docs/components/dialo
 
 Open secondary controls while preserving the main screen and its state. Use a native dialog opened by `showModal()`, aligned to the bottom edge, up to 640dp wide. Fill with surface-container-low and on-surface text. Round only the top corners to 28dp. Apply the scrim token at 32% to the backdrop. Keep the content scrollable at short viewport heights.
 
+Use `<dialog class="m3e-sheet" data-scrim-dismiss>` with the installed [shared UI script](../assets/m3e-ui.js). The script checks that the same pointer pressed and clicked outside the same open dialog. Open it from the entity control with `showModal()`. Its grip or explicit close button can call `close()`. Keep the switch input and thumb mounted while their value changes so the release animation can finish.
+
 The optional centered grip is a 32×4dp on-surface-variant pill inside a 48×48dp button. Activate it to change detent or dismiss. The [working sheet](../assets/recipes/settings.html) dismisses on grip activation, Escape, or a scrim tap. For a scrim tap, both the pointer press and the click must land outside the sheet’s border box so tapping its padding or dragging across its edge keeps it open. Translate it vertically on entry and exit, keeping the bottom edge covered as it settles. The duration follows spatial motion tokens and reduced motion. Opening reads the current values, editing updates the shared model, and dismissal returns to the opener. [Material bottom sheet specifications](https://m3.material.io/components/bottom-sheets/specs)
 
 ## Basic dialog
