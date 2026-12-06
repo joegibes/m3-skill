@@ -426,7 +426,7 @@ record("1. SKILL.md frontmatter & agents/openai.yaml", () => {
     );
   }
 
-  assert(fm.license === "MIT", `Frontmatter 'license' must be 'MIT', got '${fm.license}'`);
+  assert(fm.license === "Apache-2.0", `Frontmatter 'license' must be 'Apache-2.0', got '${fm.license}'`);
 
   const openaiYamlPath = path.join(SKILL_DIR, "agents", "openai.yaml");
   assert(fs.existsSync(openaiYamlPath), "Missing agents/openai.yaml");
@@ -865,15 +865,18 @@ record("5. Standalone install & scripts/generate-theme.mjs", () => {
   }
 });
 
-// 6. Licenses, sources/sources.json & root MIT LICENSE
-record("6. Licenses, sources/sources.json & MIT LICENSE", () => {
+// 6. Licenses, sources/sources.json & root Apache-2.0 LICENSE
+record("6. Licenses, sources/sources.json & Apache-2.0 LICENSE", () => {
   const noticesPath = path.join(SKILL_DIR, "LICENSES", "THIRD-PARTY-NOTICES.md");
   const apachePath = path.join(SKILL_DIR, "LICENSES", "material-color-utilities-APACHE-2.0.txt");
   const sourcesJsonPath = path.join(REPO_ROOT, "sources", "sources.json");
   const sourcesReadmePath = path.join(REPO_ROOT, "sources", "README.md");
   const rootLicensePath = path.join(REPO_ROOT, "LICENSE");
+  const rootNoticePath = path.join(REPO_ROOT, "NOTICE");
+  const skillNoticePath = path.join(SKILL_DIR, "NOTICE");
+  const vendorNoticePath = path.join(SKILL_DIR, "vendor", "material-web", "NOTICE");
 
-  for (const p of [noticesPath, apachePath, sourcesJsonPath, sourcesReadmePath, rootLicensePath]) {
+  for (const p of [noticesPath, apachePath, sourcesJsonPath, sourcesReadmePath, rootLicensePath, rootNoticePath, skillNoticePath, vendorNoticePath]) {
     assert(
       fs.existsSync(p) && fs.statSync(p).isFile(),
       `Missing required file: ${path.relative(REPO_ROOT, p)}`
@@ -903,16 +906,36 @@ record("6. Licenses, sources/sources.json & MIT LICENSE", () => {
   assert(sourcesReadme.trim().length > 0, "sources/README.md is empty");
 
   const rootLicense = fs.readFileSync(rootLicensePath, "utf8");
-  const installedLicense = fs.readFileSync(path.join(SKILL_DIR, "LICENSES", "MIT.txt"), "utf8");
-  assert(normalizeNewlines(rootLicense) === normalizeNewlines(installedLicense), "Installed MIT notice differs from source");
+  const installedLicense = fs.readFileSync(path.join(SKILL_DIR, "LICENSES", "APACHE-2.0.txt"), "utf8");
+  const skillLicense = fs.readFileSync(path.join(SKILL_DIR, "LICENSE"), "utf8");
+  assert(normalizeNewlines(rootLicense) === normalizeNewlines(installedLicense), "Installed Apache-2.0 text differs from the root LICENSE");
+  assert(normalizeNewlines(rootLicense) === normalizeNewlines(skillLicense), "Skill LICENSE differs from the root LICENSE");
 
   assert(
-    rootLicense.includes("MIT License") &&
-      rootLicense.includes("Permission is hereby granted, free of charge"),
-    "Root LICENSE does not appear to be MIT"
+    rootLicense.includes("Apache License") &&
+      rootLicense.includes("Version 2.0, January 2004") &&
+      rootLicense.includes("Copyright 2026 joegibes"),
+    "Root LICENSE does not appear to be Apache-2.0 for joegibes"
   );
 
-  return `notices + Apache-2.0 + sources.json (${sourcesData.components.length} components) + MIT LICENSE`;
+  for (const noticePath of [rootNoticePath, skillNoticePath, vendorNoticePath]) {
+    const notice = fs.readFileSync(noticePath, "utf8");
+    assert(
+      notice.includes("Copyright 2018-2023 Google, Inc.") &&
+        notice.includes("https://material-web.dev/") &&
+        notice.includes("https://github.com/material-components/material-web") &&
+        notice.includes("derivative") === (noticePath !== vendorNoticePath) &&
+        notice.includes("@material/web"),
+      `${path.relative(REPO_ROOT, noticePath)} is missing Material Web attribution`
+    );
+  }
+
+  assert(
+    notices.includes("derivative work of") && notices.includes("Copyright 2018-2023 Google, Inc."),
+    "THIRD-PARTY-NOTICES.md missing Material Web derivative attribution"
+  );
+
+  return `notices + Apache-2.0 + sources.json (${sourcesData.components.length} components) + Material Web NOTICE`;
 });
 
 // Summary table

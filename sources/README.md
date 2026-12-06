@@ -18,7 +18,7 @@ See [`sources.json`](sources.json) for the structured list of:
 - **Google Fonts & variable-font verification**: `Google Sans Flex` (`opsz,wght,ROND` — no `GRAD` axis), `Roboto Flex` (`GRAD,opsz,wdth,wght`), and `Material Symbols Rounded` (`opsz,wght,FILL,GRAD`), verified returning HTTP 200 live on `2026-12-04`.
 - **Bundled dependencies and skill assets**:
   - [`@material/material-color-utilities@0.4.0`](https://github.com/material-foundation/material-color-utilities/tree/main/typescript) (**Apache-2.0**), bundled with `esbuild@0.28.2` from `tools/theme-generator/` into `skills/material-3-expressive/scripts/generate-theme.mjs` (tested on Node `v23.10.0`, targeting Node `20+`). Full notice included in `skills/material-3-expressive/LICENSES/material-color-utilities-APACHE-2.0.txt` and `skills/material-3-expressive/LICENSES/THIRD-PARTY-NOTICES.md`.
-  - Pure foundation CSS token sheet (`skills/material-3-expressive/assets/m3e-tokens.css`) and Codex metadata (`skills/material-3-expressive/agents/openai.yaml`), distributed under the repository's **MIT** license.
+  - Pure foundation CSS token sheet (`skills/material-3-expressive/assets/m3e-tokens.css`) and Codex metadata (`skills/material-3-expressive/agents/openai.yaml`), distributed under the repository's **Apache-2.0** license as part of this derivative of Material Web. Attribution is in `NOTICE`.
 
 ## Maintenance workflow
 

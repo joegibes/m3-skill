@@ -1,6 +1,6 @@
 # Third-Party Notices & Attribution
 
-This skill package (`material-3-expressive`) is distributed under the [MIT License](MIT.txt). Third-party software and specification attribution notices below apply to bundled dependencies and design references.
+This skill package (`material-3-expressive`) is a derivative work of [Material Web](https://material-web.dev/) ([material-components/material-web](https://github.com/material-components/material-web), Copyright 2018-2023 Google, Inc.) and is distributed under the [Apache License 2.0](APACHE-2.0.txt). The required attribution, including retained upstream copyright notices and a description of modifications, is in [NOTICE](../NOTICE). Third-party software and specification attribution notices below apply to bundled dependencies and design references.
 
 ## Bundled Software
 
@@ -28,6 +28,6 @@ The 27 SVG paths in assets/icons come from Google's [Material Symbols](https://g
 
 ## Design System Attribution
 
-The two unmodified slider measurement diagrams in assets/figures are by Google, from [Material Design 3, Sliders — Specs](https://m3.material.io/components/sliders/specs). They are design reference illustrations, separate from the MIT-authored recipes.
+The two unmodified slider measurement diagrams in assets/figures are by Google, from [Material Design 3, Sliders — Specs](https://m3.material.io/components/sliders/specs).
 
-- Color roles, type scale, spacing, shape, motion conversion values, and component behavior guidance reference Google's **Material Design 3 / Material 3 Expressive** documentation (`https://m3.material.io/`, documented by Google under CC BY 4.0) and **WAI-ARIA Authoring Practices Guide** patterns (`https://www.w3.org/WAI/ARIA/apg/`). All skill prose and CSS/JS code in this package are authored independently rather than copied verbatim from specification prose.
+- Color roles, type scale, spacing, shape, motion conversion values, and component behavior guidance reference Google's **Material Design 3 / Material 3 Expressive** documentation (`https://m3.material.io/`, documented by Google under CC BY 4.0) and **WAI-ARIA Authoring Practices Guide** patterns (`https://www.w3.org/WAI/ARIA/apg/`). Component behavior, documentation, and examples in this package are derived from Material Web, as described in [NOTICE](../NOTICE).

@@ -1,0 +1,66 @@
+m3-skill
+Copyright 2026 joegibes
+
+This product is a derivative work of Material Web (@material/web) and is
+distributed under the Apache License, Version 2.0. A copy of that license
+is in the LICENSE file at the root of this repository.
+
+Material Web
+https://material-web.dev/
+https://github.com/material-components/material-web
+
+Copyright 2018-2023 Google, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+The Material Web portions in this distribution are from @material/web
+version 2.5.0
+(https://github.com/material-components/material-web/tree/b4de401eb665ec63474f39319a4ba8f2145974cc).
+Per-file copyright notices of the form "Copyright 20xx Google LLC" and
+SPDX-License-Identifier: Apache-2.0 are retained under
+skills/material-3-expressive/vendor/material-web/source/.
+The upstream license text is retained at
+skills/material-3-expressive/vendor/material-web/LICENSE.
+Upstream documentation, including images and example code, is reproduced
+under skills/material-3-expressive/vendor/material-web/docs/.
+
+Modifications to those portions: build-only source map comments were
+omitted from the readable modules, and
+skills/material-3-expressive/vendor/material-web/material-web.js is a
+bundled transformation of the published @material/web/all.js entrypoint.
+Its combined dependency notices are in
+skills/material-3-expressive/vendor/material-web/material-web-LICENSES.txt.
+The same attribution is included with the standalone skill package in
+skills/material-3-expressive/NOTICE.
+
+This repository does not grant any right to use Google trademarks,
+including Material, Material Design, and Material Web, except as required
+for reasonable and customary attribution of the original work.
+
+Other components keep their own licenses:
+
+- @material/material-color-utilities 0.4.0, Apache License 2.0.
+  See skills/material-3-expressive/LICENSES/material-color-utilities-APACHE-2.0.txt.
+
+- Material Symbols Rounded, Apache License 2.0, from
+  @material-symbols/svg-400 and @material-symbols/font-400 version 0.50.0
+  (https://github.com/google/material-design-icons).
+
+- Google Sans Flex and Roboto Flex, SIL Open Font License 1.1.
+  These font files are not covered by the Apache License.
+  See skills/material-3-expressive/assets/fonts/googlesansflex-OFL.txt
+  and skills/material-3-expressive/assets/fonts/robotoflex-OFL.txt.
+
+Unmodified slider measurement diagrams in
+skills/material-3-expressive/assets/figures are by Google, from
+https://m3.material.io/components/sliders/specs.
