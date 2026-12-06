@@ -16,9 +16,9 @@ Made with Gemini 4 Neon with Antigravity :)
 
 Explore and interact with the generated demos directly in your browser (hosted via GitHub Pages):
 
-- **Side-by-side comparisons:** Compare **Without Skill** vs. **With Skill** (as well as different models and skill iterations) live in paired panes, or switch to single-pane view.
+- **Side-by-side comparisons:** Compare **Without Skill** vs. **With Skill** live in paired panes (with cross-model comparison where available), or switch to single-pane view.
 - **Responsive & theme controls:** Switch between phone (`390px`) and desktop viewports, toggle light/dark appearance (automatically synced into the embedded demos), or open any preview full screen in a new tab.
-- **Full demo library:** Includes the Home Assistant Mobile A/B benchmarks, published examples (Quick Settings, Northlight Coffee Roasters, Transit Departures), and additional explorations (Earbuds Companion, Flight Tracker, Pixel Alarm).
+- **Demo library:** Includes the Home Assistant Mobile A/B benchmarks and published examples (Quick Settings, Northlight Coffee Roasters, Transit Departures).
 
 ---
 
@@ -122,6 +122,12 @@ These are first-pass sites from fresh sessions: Quick Settings and Transit Depar
 | [![Quick Settings panel with brightness, volume, tiles, media player, and notifications](docs/examples/quick-settings.png)](docs/examples/quick-settings.png) | [![Northlight tasting flight selection](docs/examples/northlight.png)](docs/examples/northlight.png) | [![Transit Departures live board](docs/examples/transit.png)](docs/examples/transit.png) |
 
 Try these live in the [interactive showcase](https://joegibes.github.io/m3-skill/), or download/clone this repository and open the corresponding `index.html` in a browser. Each demo includes its local CSS, JavaScript, fonts and icons. [Demo folders and browser results](docs/examples/)
+
+## TODO / What's Coming
+
+- **More work on color:** Further refinement of M3 Expressive color roles, tonal palettes, and theming guidance.
+- **Component distribution:** Exploring a CDN or shadcn-style copy/registry approach for M3 Expressive web components.
+- **General cleanup & fixes:** Ongoing polish, tighter docs, and bug fixes *(I'm on the $20 plans and usage is limiting me!)*.
 
 ## What the skill teaches
 
