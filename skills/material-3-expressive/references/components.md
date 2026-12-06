@@ -1,10 +1,10 @@
 # Components by purpose
 
-Select each Material 3 Expressive control strictly by what the person on the screen is trying to do (one clear control per decision—never duplicate controls mirroring the same state), apply the documented Material 3 Expressive deltas, choreography, and Web corner rules, avoid Web implementation traps, and verify exact specs against `m3.material.io`.
+Select each Material 3 Expressive control strictly by what the person on the screen is trying to do (one clear control per decision—never duplicate controls mirroring the same state), apply the documented Material 3 Expressive deltas, choreography, and Web corner rules, avoid Web implementation traps, and use the local recipes for measurements and behavior.
 
-## Intent routing and deprecated M3 replacements
+## Intent routing and earlier Material components
 
-| What the person is trying to do | Control to choose | Replaces deprecated M3 control |
+| What the person is trying to do | Control to choose | Earlier Material component |
 | --- | --- | --- |
 | Run a single command or toggle a setting | [Buttons](#buttons) · [Icon buttons](#icon-buttons) | — |
 | Run a primary action with alternative options | [Split buttons](#split-buttons) | — |
@@ -36,7 +36,7 @@ Use `<button type="button">` for commands (with `aria-pressed` for persistent to
 | **XL** | `136px` | `64px` | `68px` | `28px` | `16px` | `headline-large` / `brand` |
 
 - **Five color styles**: **Filled** (`primary` / `on-primary`), **Tonal** (`secondary-container` / `on-secondary-container`), **Elevated** (`surface-container-low` / `primary` + `level1` shadow), **Outlined** (`1px outline-variant` border / `on-surface-variant`), and **Text** (`primary` on transparent, `12px` horizontal padding). **Disabled state**: `12%` `on-surface` container + `38%` label/icon opacity.
-- **Intrinsic label width rule**: Keep sentence-case labels sized to their content (`inline-flex`). Never stretch buttons or compact filter pills to `100%` container width unless a narrow form submit explicitly spans its field column.
+- **Intrinsic label width rule**: Keep sentence-case labels sized to their content (`inline-flex`). A connected group fills its capped row. A narrow form submit may span its field column.
 - **Command vs. Toggle shape & color emphasis**: Pressing morphs corners to the Pressed column and springs back on release. Secondary option toggles (`aria-pressed="true"`) persistently flip Round ↔ Square (`20px → 12px` on S) and shift fill (`filled`: `surface-container` → `primary`; `tonal`: `secondary-container` → `secondary`; `outlined`: transparent → `inverse-surface` / `inverse-on-surface`) and remain marked after focus moves away. When one toggle serves as the screen's **primary command**, keep `primary` / `on-primary` emphasis at rest and morph to square `primary-container` when active. Keep header theme toggles low-emphasis (`standard` or `tonal`—never bright white fills in dark mode).
 
 ## Icon buttons
@@ -60,18 +60,16 @@ Groups `2–5` related action or toggle buttons with gaps protecting `48px` targ
 
 ## Connected button groups
 
-Replaces deprecated `SegmentedButton` for **2–5 related mutually-exclusive (`role="radiogroup"`) or multi-select (`aria-pressed`) choices** joined with a tight **`2px` gap** ([Guidelines](https://m3.material.io/components/button-groups/guidelines) · [Specs](https://m3.material.io/components/button-groups/specs) · [Accessibility](https://m3.material.io/components/button-groups/accessibility)):
+Prefer this over the baseline segmented button, which is no longer recommended, for **2–5 related mutually-exclusive (`role="radiogroup"`) or multi-select (`aria-pressed`) choices** joined with a tight **`2px` gap** ([Guidelines](https://m3.material.io/components/button-groups/guidelines) · [Specs](https://m3.material.io/components/button-groups/specs) · [Accessibility](https://m3.material.io/components/button-groups/accessibility)):
 
-- **No neighbor width push, finite spring corner morphs**: Connected button groups **never** push or squeeze adjacent button widths. Keep uniform color styling across the group, full-pill finite outer ends (`calc(var(--_h) / 2)`), size-scaled inner corners (`4px` XS, `8px` S/M, `16px` L, `20px` XL) softening on press (`4px`/`12px`/`16px`), and selected segments morphing all corners to finite half-height (`calc(var(--_h) / 2)`). Size to content (`inline-flex`) or fill narrow sheet/dialog rows cleanly.
+- **No neighbor width push, finite spring corner morphs**: Connected button groups **never** push or squeeze adjacent button widths. Keep uniform color styling across the group, full-pill finite outer ends (`calc(var(--_h) / 2)`), size-scaled inner corners (`4px` XS, `8px` S/M, `16px` L, `20px` XL) softening on press (`4px`/`12px`/`16px`), and selected segments morphing all corners to finite half-height (`calc(var(--_h) / 2)`). Span the available row and cap the group on wider screens.
 - **Unselected color separation rule (CRITICAL inside dialogs)**: Never style unselected connected buttons with `surface-container-high` when sitting inside a `surface-container-high` dialog! Use **`secondary-container` / `on-secondary-container`** (selected: `secondary` / `on-secondary`), **`surface-container-lowest`** (light) / **`surface-container-highest`** (dark) (selected: `primary` / `on-primary`), or **`outlined`** (`1px solid outline-variant`).
 - **Animated checkmark reveal (NO `display: none`)**: Reveal checkmarks smoothly by animating `width`, `margin-inline-end`, `opacity`, and `transform: scale()` across `--md-sys-motion-spatial-fast` + `effects-fast` so the segment glides open organically when selected instead of jumping abruptly.
 - **Zero redundant duplication**: Never place a connected button group directly above selectable cards representing the exact same choice.
 
 ## Sliders
 
-Lets people select a value or range along a track across five expressive sizes: **XS (`16px` track, default)**, **S (`24px`)**, **M (`40px`)**, **L (`56px`)**, and **XL (`96px`)** in Horizontal or Vertical orientation ([Guidelines](https://m3.material.io/components/sliders/guidelines) · [Specs](https://m3.material.io/components/sliders/specs)):
-
-- **Anatomy & variants**: `primary` active track, `secondary-container` inactive track with crisp track-to-handle gap (`6px` resting, compressing cleanly around the `4px`-wide `primary` vertical pill handle), optional **Stops** (discrete ticks), **Centered** origin, **Range** dual handles, value indicator tooltip pill, and optional **Inset icon** (`M+`). Always preserve a `48×48px` hit target on `<input type="range">` or custom slider thumbs with full arrow/`Home`/`End` keyboard support.
+For track/handle size pairs, gaps, endpoint contrast, roles and the working native range recipe, read [Sliders](sliders.md).
 
 ## Search
 
@@ -113,10 +111,11 @@ Use the `48px` morphing 7-shape loading indicator (`38px` silhouette in `primary
 
 ## Everyday Web controls
 
-- **Cards** ([Guidelines](https://m3.material.io/components/cards/guidelines) · [Specs](https://m3.material.io/components/cards/specs)): **Elevated** (`surface-container-lowest` + `level1` light / `surface-container` dark—prefer **borderless** tonal separation over `1px` gray lines), **Filled** (`surface-container-highest`), or **Outlined** (`1px outline-variant`, never `outline`), with `>= 16px` padding and concentric inner wells (`max(0px, outer - pad)`). **Actionable vs. Non-Actionable rule**: avoid placing competing action buttons inside an already-clickable card surface performing the same selection—either make the whole card the accessible control (`role="radio"` / `role="button"`) housing a non-interactive status pill/icon, OR keep the card non-clickable (`pointer-events: auto` default cursor) with clear internal buttons.
-- **Dialogs & Sheets** ([Dialogs specs](https://m3.material.io/components/dialogs/specs) · [Bottom sheets specs](https://m3.material.io/components/bottom-sheets/specs) · [Side sheets specs](https://m3.material.io/components/side-sheets/specs)): Native `<dialog>` with `showModal()` (`280–560px`, `28px` corner, `surface-container-high`, `level3`, `32%` scrim, optional icon, headline, body, right-aligned actions) using `@starting-style` + `allow-discrete` Y-axis enter/exit motion (see [same-tier collision rules](color-and-surfaces.md#preventing-same-tier-collisions-inside-dialogs-and-panels) for buttons inside dialogs). Bottom sheets (`<= 640px`, `28px` top corners, `surface-container-low`) include an optional centered **Drag handle** (`32×4px` `on-surface-variant` pill inside a `48×48px` accessible button to cycle detents or dismiss).
+- **Cards and actionable tiles**. See [variants and state pairs](cards-and-tiles.md).
+- **Modal bottom sheets**. See [sheet geometry and dismissal](sheets-and-dialogs.md#modal-bottom-sheet).
+- **Basic dialogs**. See [dialog surface and confirmation](sheets-and-dialogs.md#basic-dialog).
 - **Text fields** ([Guidelines](https://m3.material.io/components/text-fields/guidelines) · [Specs](https://m3.material.io/components/text-fields/specs)): `56px` min-height in **Filled** (`surface-container-highest`, `4px` top corners, `1px → 2px primary` bottom line) or **Outlined** (`1px outline → 2px primary`), with explicit inline error helper text. **Web autofill trap**: override browser `input:-webkit-autofill` backgrounds using `-webkit-box-shadow: 0 0 0 1000px var(--md-sys-color-surface-container-highest) inset;` and `-webkit-text-fill-color: var(--md-sys-color-on-surface);` so Chrome/Edge autofill never paints jarring pale-blue/lavender blocks.
-- **Switch** ([Guidelines](https://m3.material.io/components/switch/guidelines) · [Specs](https://m3.material.io/components/switch/specs)): `52×32px` track in a `48px` hit target, swelling the handle `16px → 24px → 28px` pressed via `spatial-fast` with explicit `4px` right margin (`inset-inline-start: 22px` inside `box-sizing: border-box` with `2px` border, pulling to `20px` at `28px`) and `16px` checkmark.
+- **Switches**. See [track and thumb states](switches.md).
 - **Checkbox & Radio button** ([Checkbox specs](https://m3.material.io/components/checkbox/specs) · [Radio specs](https://m3.material.io/components/radio-button/specs)): `18×18px` (`2px` corner) checkbox and `20×20px` radio inside `40px` state layers and `48×48px` hit targets (`role="radiogroup"` arrow keys).
 - **Date & Time pickers** ([Date pickers](https://m3.material.io/components/date-pickers/overview) · [Time pickers](https://m3.material.io/components/time-pickers/overview)): **Docked**, **Modal**, and **Modal input** date pickers plus dial or keyboard time inputs (`surface-container-high`, `28px` modal dialog, `primary` active day/clock highlight); pair accessible native/dialog inputs with M3E text fields and button-group format toggles.
 - **Chips, Tabs, Badges, Snackbars, Tooltips, Carousel, Dividers**: `32px` height / `8px` corner interactive Chips (`48px` hit target; [Specs](https://m3.material.io/components/chips/specs)); Primary (`48/64px`, `3px` `primary` pill indicator sliding with `spatial-fast`) & Secondary Tabs ([Specs](https://m3.material.io/components/tabs/specs)); `6px`/`16px` icon Badges ([Specs](https://m3.material.io/components/badges/specs)); `inverse-surface` / `inverse-on-surface` Snackbars animating via `@starting-style` ([Specs](https://m3.material.io/components/snackbar/specs)); `4px` `inverse-surface` Plain / `12px` `surface-container` Rich Tooltips ([Specs](https://m3.material.io/components/tooltips/specs)); `28px` Carousel tiles with `8px` gap + **Show all** access ([Specs](https://m3.material.io/components/carousel/specs)); `1px` `outline-variant` Dividers ([Specs](https://m3.material.io/components/divider/specs)).

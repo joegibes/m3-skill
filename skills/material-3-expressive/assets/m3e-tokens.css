@@ -61,7 +61,7 @@
 
   /* Typefaces */
   --md-ref-typeface-brand: "Google Sans Flex", "Roboto Flex", system-ui, -apple-system, sans-serif;
-  --md-ref-typeface-plain: "Google Sans Flex", "Roboto Flex", system-ui, -apple-system, sans-serif;
+  --md-ref-typeface-plain: "Roboto Flex", system-ui, -apple-system, sans-serif;
 
   /* 15 Baseline Type Roles + 15 Emphasized Weights */
   --md-sys-typescale-display-large-size: 3.5625rem;

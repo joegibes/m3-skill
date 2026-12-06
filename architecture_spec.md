@@ -4,14 +4,13 @@
 
 Read the [user request](user_request.md) for the original project requirements and the [research handoff](research_handoff.md) for sources and review history.
 
-> **Current Implemented State (v2 — Core + Web Complete):** The standalone installable skill in [`skills/material-3-expressive/`](skills/material-3-expressive/SKILL.md) has shipped in a lean, framework-agnostic **v2 architecture** verified across React, Next.js, Tailwind CSS v4, Vue, Svelte, and vanilla HTML/CSS/JS. Instead of static v1 HTML blueprints and `.m3e-*` BEM starter files, v2 provides:
-> - [`SKILL.md`](skills/material-3-expressive/SKILL.md) (plus Codex [`agents/openai.yaml`](skills/material-3-expressive/agents/openai.yaml)) covering M3E visual craft, concrete anti-slop guardrails (including zero duplicate selectors and borderless elevated cards), workflow, and decision routing;
-> - [`assets/m3e-tokens.css`](skills/material-3-expressive/assets/m3e-tokens.css) (53 `light-dark()` color roles, 30 type styles, spacing, 10-step corners, levels `0–5` elevation, state opacities including `12%` disabled container / `38%` content, and Google Web spatial/effects motion tokens);
-> - [`scripts/generate-theme.mjs`](skills/material-3-expressive/scripts/generate-theme.mjs) (`@material/material-color-utilities@0.4.0`, supporting `css` `light-dark()`, `tailwind` `@theme`, and `json` outputs, custom seed harmony, `2025` vs `2021` spec handling);
-> - Five comprehensive, natural-prose guides in [`references/`](skills/material-3-expressive/references/) synced with `m3.material.io` (covering finite-radius `calc(var(--_h) / 2)` Web overshoot-spring math to prevent `9999px` square-corner flicker, `@starting-style` + `allow-discrete` overlay motion, `+15%` standard button-group neighbor push, connected button-group checkmark animations, `tonal-spot` vs `expressive` `2025` surface chroma rules, `*-fixed` / `surface-dim` / `surface-bright` roles, dialog tonal separation, `:-webkit-autofill` fixes, Sliders, Search, and Date/Time Pickers);
-> - Automated verification via [`tests/validate-skill.mjs`](tests/validate-skill.mjs), [`tests/browser-check.py`](tests/browser-check.py), [`tests/check-m3e-page.py`](tests/check-m3e-page.py), and [`evals/quick-ab-eval.md`](evals/quick-ab-eval.md).
->
-> The native Android Jetpack Compose companion (`skills/material-3-compose/`) remains planned next. The original v1 architecture specification is preserved below for design provenance.
+## Implemented web package
+
+The [entrypoint](skills/material-3-expressive/SKILL.md) routes directly to app, editorial and existing UI work. The install includes ten local reference guides, pure [foundation tokens](skills/material-3-expressive/assets/m3e-tokens.css), [component CSS](skills/material-3-expressive/assets/m3e-components.css), a [settings flow](skills/material-3-expressive/assets/recipes/settings.html) and [collection controls](skills/material-3-expressive/assets/recipes/commands.html). Both examples open offline. The [setup script](skills/material-3-expressive/scripts/init-web.mjs) composes the assets with the existing theme generator.
+
+The [validation audit](tests/validation-audit.md) explains each packaging and browser gate. Chromium exercises both installed recipes at phone width, including state transitions and the computed surface and label colors. The original proposal below records historical layout, blueprint and release ideas. The native Compose companion is planned.
+
+## Original architecture proposal
 
 Build a Web skill that turns a Material 3 Expressive design brief into a working interface. On a phone, a person should be able to spot the main action or piece of information, use the control, and recognize the result in both light and dark mode. Ship a separate skill for native Android apps using Jetpack Compose after the Web release.
 

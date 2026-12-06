@@ -82,27 +82,28 @@ Made with Gemini 4 Neon with Antigravity :)
 - Choose controls by what they do. Use the appropriate Material component and check how its shape, color, and motion communicate presses, selections, and other state changes. Check that the interface reads well in both light and dark themes.
 - Open the result at the size people will use, try the main action, and check that the interface makes the outcome clear. Fix visible problems and check again. Apply this workflow to new interfaces and focused changes to existing ones.
 
-The skill uses the standard Agent Skills format. A concise [`SKILL.md`](skills/material-3-expressive/SKILL.md) entrypoint gives the agent a workflow and decision index so it opens only the guidance needed for the task, backed by framework-agnostic CSS foundation tokens (`assets/m3e-tokens.css`), five `m3.material.io`-aligned reference guides (`references/`), and an offline HCT brand theme generator (`scripts/generate-theme.mjs`).
+The [skill entrypoint](skills/material-3-expressive/SKILL.md) opens with three routes for interactive apps, editorial pages and existing interfaces or embeds. Its task table links directly to local specifications and runnable controls. Open the [settings recipe](skills/material-3-expressive/assets/recipes/settings.html) to adjust a value in a sheet, or [collection controls](skills/material-3-expressive/assets/recipes/commands.html) to try selection, commands and confirmation.
 
 ## Status
 
-- **Core + Web skill (`skills/material-3-expressive/`):** Built in a lean, framework-agnostic v2 architecture (`SKILL.md`, `agents/openai.yaml`, five distilled `m3.material.io`-aligned `references/` guides, pure foundation CSS tokens in `assets/m3e-tokens.css`, online-first `Google Sans Flex` / `Roboto Flex` / `Material Symbols Rounded`, and `scripts/generate-theme.mjs`). Covers React, Next.js, Tailwind CSS v4, Vue, Svelte, and vanilla HTML/CSS/JS across apps, editorial sites, dashboards, and embedded widgets.
+- **Web skill**. The package includes namespaced component CSS, framework-neutral tokens, ten focused references, two offline recipes and a bundled theme generator.
 - **Android Jetpack Compose companion (`skills/material-3-compose/`):** Planned next to cover native Android components and Material You device dynamic color.
 
 ## Install and use
 
-Install the standalone Core + Web skill package (`skills/material-3-expressive/`) into your coding agent's skills directory (for example via `npx skills add joegibes/m3-skill --skill material-3-expressive` or by copying `skills/material-3-expressive/` into `.agents/skills/` or your agent's global skills folder).
+Install the whole skill with `npx skills add joegibes/m3-skill --skill material-3-expressive`. For a project-local installation, copy the directory into the host's skills folder, for example `.agents/skills/material-3-expressive/`, `.cursor/skills/material-3-expressive/` or `.claude/skills/material-3-expressive/`. An orchestrator can instead give a builder the path to SKILL.md. That exercises the routed workflow directly. Test automatic selection separately by giving a fresh session the product brief after installation. [Agent Skills](https://agentskills.io/specification) · [CLI](https://skills.sh/docs/cli)
 
-To generate paired light and dark CSS (`light-dark()`) or Tailwind v4 `@theme` color tokens from a custom brand seed offline (requires Node.js 20+):
+From the directory containing your target HTML, run setup with Node 20+ using the path to your installation. It prints the relative stylesheet links in load order.
 
 ```bash
-node skills/material-3-expressive/scripts/generate-theme.mjs --seed "#00736B" --scheme expressive --out ./theme.css
-node skills/material-3-expressive/scripts/generate-theme.mjs --seed "#00736B" --format tailwind --out ./m3e-theme.css
+node "<skill-dir>/scripts/init-web.mjs" --profile app --seed "#00736B" --out-dir "./styles"
 ```
+
+App setup uses tonal-spot. Editorial setup uses expressive. For a scoped widget, Tailwind or JSON output, use the [lower-level generator](skills/material-3-expressive/scripts/generate-theme.mjs). Its default scheme remains expressive.
 
 ## Package and repository layout
 
-- `skills/material-3-expressive/` — Standalone installable skill (`SKILL.md`, `agents/openai.yaml`, 5 decision-oriented guides in `references/`, framework-agnostic foundation tokens in `assets/m3e-tokens.css`, zero-dependency `scripts/generate-theme.mjs` supporting `css`, `tailwind`, and `json`, and `LICENSES/`).
+- `skills/material-3-expressive/` — Standalone package with the router, guides, assets, scripts, Codex metadata and licenses.
 - `tools/theme-generator/` — Maintainer build workspace bundling `@material/material-color-utilities` into `scripts/generate-theme.mjs`.
 - `tests/` — Static skill/link/token/install checks (`tests/validate-skill.mjs`), Playwright token & tonal-stepping browser verification (`tests/browser-check.py`), and live page visual/font audit & screenshot capture (`tests/check-m3e-page.py`).
 - `docs/examples/` — Before/After showcase screenshots captured from real Gemini 4 Hydrogen High blind eval runs.
@@ -128,6 +129,16 @@ Audit and screenshot any generated web page at `360px` and `1280px` in light and
 ```bash
 uv run --with playwright python tests/check-m3e-page.py --file path/to/index.html --out-dir ./captures
 ```
+
+Run the settings interaction audit in both mobile themes. The serve root includes the sibling stylesheets.
+
+```bash
+uv run tests/check-m3e-page.py --file skills/material-3-expressive/assets/recipes/settings.html --serve-root skills/material-3-expressive --out-dir ./captures --settings-flow --fail-on-error
+```
+
+For another implementation of the same flow, pass `--settings-flow map.json`. Supply only the fields that differ, for example `{"tile":"#preferences","status":".summary","sheet":"#editor","off_text":"Disabled","on_text":"Enabled at {value}%"}`. Tile and sheet selectors are page-relative, status is inside the tile, controls are inside the sheet, and track parts are inside the slider. The [flow contract](tests/m3e_controls.py) lists the defaults. This test exercises an initially off setting, a 0–100 range with step 1, and a dismissible native sheet. Its screenshots capture the open sheet and updated card. General page audits work independently of this contract.
+
+The [validation audit](tests/validation-audit.md) records which checks come from the Agent Skills standard and which protect this package's design and runtime behavior.
 
 ## Project docs
 

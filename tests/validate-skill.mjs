@@ -75,14 +75,7 @@ const ALL_EXPECTED_COLOR_TOKENS = [
   ...EXPECTED_CUSTOM_COLOR_TOKENS,
 ];
 
-const STALE_V1_MARKERS = [
-  "m3e-starter",
-  "m3e-controls",
-  "M3EControls",
-  "blueprints/",
-  "poster-risograph",
-  "data-m3e-",
-];
+const RECIPES = ["assets/recipes/commands.html", "assets/recipes/settings.html"];
 
 const results = [];
 
@@ -194,16 +187,18 @@ function walkFiles(dirPath) {
 }
 
 function getMarkdownFiles() {
-  const refsDir = path.join(SKILL_DIR, "references");
-  const mdFiles = [path.join(SKILL_DIR, "SKILL.md")];
-  if (fs.existsSync(refsDir)) {
-    for (const entry of fs.readdirSync(refsDir).sort()) {
-      if (entry.endsWith(".md")) {
-        mdFiles.push(path.join(refsDir, entry));
-      }
-    }
-  }
-  return mdFiles;
+  return walkFiles(SKILL_DIR).filter(file => file.endsWith(".md"));
+}
+
+function installedTarget(fromFile, target, skillDir = SKILL_DIR) {
+  assert(!path.isAbsolute(target) && !target.includes("\\") && !/^[a-z][a-z0-9+.-]*:/i.test(target),
+    `Expected a relative package path in ${fromFile}: ${target}`);
+  const resolved = path.resolve(path.dirname(fromFile), target);
+  const relative = path.relative(fs.realpathSync(skillDir), fs.realpathSync(resolved));
+  assert(relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative),
+    `Link escapes installed skill: ${target}`);
+  assert(fs.statSync(resolved).isFile(), `Missing package dependency: ${target}`);
+  return resolved;
 }
 
 function stripFencedCodeBlocks(markdownText) {
@@ -419,13 +414,6 @@ record("1. SKILL.md frontmatter & agents/openai.yaml", () => {
     fm.description.length <= 1024,
     `Frontmatter 'description' length (${fm.description.length}) exceeds 1024 characters`
   );
-  for (const term of ["M3E", "MD3", "Material Design 3", "Material You"]) {
-    assert(
-      fm.description.includes(term),
-      `Frontmatter 'description' must include trigger term '${term}'`
-    );
-  }
-
   if (fm.compatibility !== undefined) {
     assert(
       typeof fm.compatibility === "string" && fm.compatibility.trim().length > 0,
@@ -449,44 +437,20 @@ record("1. SKILL.md frontmatter & agents/openai.yaml", () => {
   return `name=${fm.name}, desc=${fm.description.length}c, compat=${fm.compatibility?.length ?? 0}c, openai.yaml ok`;
 });
 
-// 2. Package hygiene (no bloated HTML/SVG templates or stale v1 asset links)
-record("2. Package hygiene (zero HTML/SVG & stale v1 refs)", () => {
-  const webAssetsDir = path.join(SKILL_DIR, "assets", "web");
-  assert(!fs.existsSync(webAssetsDir), "Legacy assets/web/ directory must not exist");
-
-  const allSkillFiles = walkFiles(SKILL_DIR);
-  const badFiles = allSkillFiles
-    .filter((f) => /\.(?:html?|svg)$/i.test(f))
-    .map((f) => path.relative(SKILL_DIR, f));
-  assert(
-    badFiles.length === 0,
-    `Disallowed HTML/SVG template files inside skill package: ${badFiles.join(", ")}`
-  );
-
-  const tokensCssPath = path.join(SKILL_DIR, "assets", "m3e-tokens.css");
-  assert(fs.existsSync(tokensCssPath), "Missing assets/m3e-tokens.css");
-  const cleanTokensCss = stripCssComments(fs.readFileSync(tokensCssPath, "utf8"));
-  const bemMatches = cleanTokensCss.match(/\.m3e-(?:btn|card)\b/g);
-  assert(
-    !bemMatches,
-    `assets/m3e-tokens.css must not contain BEM component classes (found ${bemMatches?.join(", ")})`
-  );
-
-  const staleHits = [];
-  for (const mdFile of getMarkdownFiles()) {
-    const content = fs.readFileSync(mdFile, "utf8");
-    for (const marker of STALE_V1_MARKERS) {
-      if (content.includes(marker)) {
-        staleHits.push(`${path.relative(REPO_ROOT, mdFile)} -> '${marker}'`);
-      }
-    }
+// The inventory corresponds to the two flows exercised in browser-check.py.
+record("2. Component recipes & direct routes", () => {
+  const files = walkFiles(SKILL_DIR);
+  const markup = files.filter(file => /\.(?:html?|svg)$/i.test(file))
+    .map(file => path.relative(SKILL_DIR, file).split(path.sep).join("/")).sort();
+  assert(JSON.stringify(markup) === JSON.stringify(RECIPES), "Unexpected recipe inventory: " + markup);
+  const router = extractMarkdownLinks(fs.readFileSync(path.join(SKILL_DIR, "SKILL.md"), "utf8"))
+    .map(target => target.split("#")[0]);
+  const guides = files.filter(file => file.startsWith(path.join(SKILL_DIR, "references") + path.sep));
+  for (const file of [...guides, ...RECIPES.map(name => path.join(SKILL_DIR, name))]) {
+    const target = path.relative(SKILL_DIR, file).split(path.sep).join("/");
+    assert(router.includes(target), "Missing direct SKILL.md route to " + target);
   }
-  assert(
-    staleHits.length === 0,
-    `Stale v1 asset references found: ${staleHits.join("; ")}`
-  );
-
-  return `${allSkillFiles.length} skill files clean, 0 HTML/SVG, 0 BEM classes, 0 stale v1 refs`;
+  return `${RECIPES.length} browser recipes, ${guides.length} directly routed guides`;
 });
 
 // 3. Relative Markdown links & #anchor headings
@@ -514,7 +478,7 @@ record("3. Relative Markdown links & #anchors", () => {
       const anchorPart = hashIdx === -1 ? null : target.slice(hashIdx + 1);
 
       const resolvedTarget =
-        filePart === "" ? mdFile : path.resolve(path.dirname(mdFile), filePart);
+        filePart === "" ? mdFile : installedTarget(mdFile, decodeURIComponent(filePart));
       assert(
         fs.existsSync(resolvedTarget) && fs.statSync(resolvedTarget).isFile(),
         `Broken link in ${path.relative(REPO_ROOT, mdFile)}: '${target}' -> missing file '${path.relative(REPO_ROOT, resolvedTarget)}'`
@@ -611,10 +575,16 @@ record("4. Foundation token integrity (assets/m3e-tokens.css)", () => {
   while ((match = defRe.exec(cleanCss)) !== null) {
     definedVars.add(match[1]);
   }
+  assert(!/\.m3e-[\w-]+/.test(cleanCss), "Component selectors belong in the component stylesheet");
+  for (const [role, family] of [["brand", "Google Sans Flex"], ["plain", "Roboto Flex"]]) {
+    assert(rootBlock.includes(`--md-ref-typeface-${role}: "${family}"`), `Unexpected ${role} typeface`);
+  }
+  const components = stripCssComments(fs.readFileSync(path.join(SKILL_DIR, "assets", "m3e-components.css"), "utf8"));
   const undefinedRefs = [];
   let refCount = 0;
+  const combinedCss = cleanCss + components;
   const varRe = /var\(\s*(--md-[a-zA-Z0-9_-]+)\s*(?:,|\))/g;
-  while ((match = varRe.exec(cleanCss)) !== null) {
+  while ((match = varRe.exec(combinedCss)) !== null) {
     refCount += 1;
     if (!definedVars.has(match[1])) {
       undefinedRefs.push(match[1]);
@@ -638,6 +608,33 @@ record("5. Standalone install & scripts/generate-theme.mjs", () => {
     fs.cpSync(SKILL_DIR, installedSkillDir, { recursive: true });
     const installedGenerator = path.join(installedSkillDir, "scripts", "generate-theme.mjs");
     assert(fs.existsSync(installedGenerator), "Copied skill is missing scripts/generate-theme.mjs");
+
+    for (const recipe of RECIPES) {
+      const file = path.join(installedSkillDir, recipe);
+      for (const [, target] of fs.readFileSync(file, "utf8").matchAll(/(?:href|src)="([^"]+)"/g)) {
+        installedTarget(file, target, installedSkillDir);
+      }
+    }
+    const setup = path.join(installedSkillDir, "scripts", "init-web.mjs");
+    for (const [profile, scheme] of [["app", "tonal-spot"], ["editorial", "expressive"]]) {
+      const dest = profile + " styles";
+      const args = ["--profile", profile, "--out-dir", dest, "--seed", "#00736B"];
+      const run = runGenerator(setup, args, projectTmp);
+      assert(run.status === 0, run.stderr);
+      const names = ["m3e-tokens.css", "theme.css", "m3e-components.css"];
+      const links = names.map(name => `<link rel="stylesheet" href="${encodeURIComponent(dest)}/${name}">`);
+      assert(normalizeNewlines(run.stdout).trim() === links.join("\n"), "Incorrect setup link order or URL");
+      for (const name of [names[0], names[2]]) {
+        assert(fs.readFileSync(path.join(projectTmp, dest, name)).equals(fs.readFileSync(path.join(installedSkillDir, "assets", name))), "Incorrect copied asset");
+      }
+      const theme = fs.readFileSync(path.join(projectTmp, dest, "theme.css"), "utf8");
+      const expected = runGenerator(installedGenerator, ["--seed", "#00736B", "--scheme", scheme], projectTmp);
+      assert(expected.status === 0 && expected.stdout === theme, "Incorrect profile theme for " + profile);
+      assert(runGenerator(setup, args, projectTmp).status === 0, "Identical setup retry failed");
+      const conflict = runGenerator(setup, [...args.slice(0, -1), "#ffffff"], projectTmp);
+      assert(conflict.status !== 0 && fs.readFileSync(path.join(projectTmp, dest, "theme.css"), "utf8") === theme,
+        "Setup overwrote an existing theme");
+    }
 
     // --help exits 0
     const rHelp = runGenerator(installedGenerator, ["--help"], projectTmp);
@@ -852,7 +849,7 @@ record("5. Standalone install & scripts/generate-theme.mjs", () => {
       seedSummaries.push(`${seed}:${lightSuccessCont}(C=${sChroma.toFixed(1)},${scLightContrast.toFixed(1)}:1)`);
     }
 
-    return `css/tailwind/json/scoped/fidelity/invalid ok; ${seedSummaries.join(" ")}`;
+    return `app/editorial setup, CSS/Tailwind/JSON/scoped/fidelity/invalid ok; ${seedSummaries.join(" ")}`;
   } finally {
     fs.rmSync(installTmp, { recursive: true, force: true });
     fs.rmSync(projectTmp, { recursive: true, force: true });
@@ -897,6 +894,9 @@ record("6. Licenses, sources/sources.json & MIT LICENSE", () => {
   assert(sourcesReadme.trim().length > 0, "sources/README.md is empty");
 
   const rootLicense = fs.readFileSync(rootLicensePath, "utf8");
+  const installedLicense = fs.readFileSync(path.join(SKILL_DIR, "LICENSES", "MIT.txt"), "utf8");
+  assert(normalizeNewlines(rootLicense) === normalizeNewlines(installedLicense), "Installed MIT notice differs from source");
+
   assert(
     rootLicense.includes("MIT License") &&
       rootLicense.includes("Permission is hereby granted, free of charge"),

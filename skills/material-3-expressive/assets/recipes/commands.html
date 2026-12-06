@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection controls</title>
+  <link rel="stylesheet" href="../m3e-tokens.css">
+  <link rel="stylesheet" href="../m3e-components.css">
+  <link rel="stylesheet" href="recipe.css">
+  <script src="commands.js" defer></script>
+</head>
+<body>
+  <header class="m3e-app-bar">
+    <strong>Collection</strong>
+    <button type="button" class="m3e-icon-button" id="appearance" aria-label="Change color theme" title="Change color theme">◐</button>
+  </header>
+  <main>
+    <h1>Items</h1>
+    <div class="m3e-standard-group" aria-label="Item commands" role="group">
+      <button type="button" class="m3e-button" id="add">Add item</button>
+      <button type="button" class="m3e-button" id="clear">Clear items</button>
+    </div>
+    <h2>Sort order</h2>
+    <div class="m3e-connected-group" role="radiogroup" aria-label="Sort order">
+      <label class="m3e-choice"><input type="radio" name="order" value="first" checked>First added</label>
+      <label class="m3e-choice"><input type="radio" name="order" value="last">Last added</label>
+    </div>
+    <h2>Filter</h2>
+    <button type="button" class="m3e-chip" aria-pressed="false" id="saved">Saved only</button>
+    <section id="items" aria-label="Items"></section>
+    <dialog class="m3e-dialog" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Clear all items?</h2>
+      <form method="dialog">
+        <button class="m3e-button" value="cancel" autofocus>Cancel</button>
+        <button class="m3e-button" value="clear">Clear items</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

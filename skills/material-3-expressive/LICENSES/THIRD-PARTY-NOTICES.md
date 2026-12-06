@@ -1,6 +1,6 @@
 # Third-Party Notices & Attribution
 
-This skill package (`material-3-expressive`) is distributed under the repository's **MIT License** (see the repository root `LICENSE`). Third-party software and specification attribution notices below apply to bundled dependencies and design references.
+This skill package (`material-3-expressive`) is distributed under the [MIT License](MIT.txt). Third-party software and specification attribution notices below apply to bundled dependencies and design references.
 
 ## Bundled Software
 

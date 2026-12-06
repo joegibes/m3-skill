@@ -1,165 +1,84 @@
 ---
 name: material-3-expressive
-description: >
-  Design and build authentic Material 3 Expressive (M3E / MD3 / Material Design 3 / Material You) web interfaces—including web apps, landing pages, dashboards, embedded widgets, and component updates in React, Next.js, Tailwind CSS, Vue, Svelte, or vanilla HTML/CSS/JS. Use when asked for Material Design 3, M3E components (split buttons, button groups, floating toolbars, wavy progress, loading indicators, sliders, search, pickers), HCT dynamic color palettes, or tonal surface theming. Skip for native Android Jetpack Compose, Flutter, or explicitly requested non-Material systems like shadcn/ui.
+description: Build or update Material 3 Expressive web interfaces, including interactive apps, editorial pages, dashboards and embedded controls. Use for M3E, MD3, Material Design 3 or Material You web requests. Native Compose and Flutter use their platform components.
 license: MIT
-compatibility: Works across React, Next.js, Tailwind v4, Vue, Svelte, and static HTML/CSS/JS. Loads Google Fonts (Google Sans Flex, Roboto Flex, Material Symbols Rounded) online with clean system fallbacks offline; optional Node.js 20+ runs scripts/generate-theme.mjs.
 ---
 
 # Material 3 Expressive for the Web
 
-Build Material 3 Expressive web interfaces with unmistakable typographic authority,
-stepped tonal surfaces, tactile shape tension, spring-driven choreography, complete
-interaction states, and clean native accessibility across React, Next.js, Tailwind CSS
-v4, Vue, Svelte, and static HTML/CSS/JS.
+| Start with the task | First decision | Open |
+| --- | --- | --- |
+| Control-heavy interactive app | Put current state and frequent actions in the first phone viewport. Map each change to one control. | [Settings flow](assets/recipes/settings.html) · [Commands and choices](references/commands-and-choices.md) |
+| Editorial or landing page | Choose the focal image, title and action from the brief. Check the crop and reading order at phone width. | [Layout and composition](references/layout-and-composition.md) · [Type, shape and motion](references/type-shape-and-motion.md) |
+| Existing UI or embed | Inspect the current component, theme and host width. Reuse working project controls. Scope any new styles to the surface you own. | [Web implementation](references/web-implementation.md) · [Color roles](references/color-and-surfaces.md) |
 
-## 1. Commit to the Material 3 Expressive aesthetic
+## Choose the interaction
 
-### Variable geometric typography and rounded icons (online-first)
+Read the relevant local specification and adapt its working markup and event handling.
+The examples open directly in a browser from the installed directory.
 
-- Load `Google Sans Flex` (`opsz,wght,ROND`), `Roboto Flex` (`GRAD,opsz,wdth,wght`),
-  and `Material Symbols Rounded` (`opsz,wght,FILL,GRAD`) from Google Fonts by default,
-  setting `font-optical-sizing: auto` and purposeful `ROND` (`0..100`) on display headings
-  so typography and rounded containers harmonize cleanly, falling back to system sans
-  when offline.
-- Drive unmistakable hierarchy with heavy emphasized display weights (`600–800`), tight
-  display tracking (`-0.02em` to `-0.04em`), `font-variant-numeric: tabular-nums` on
-  numbers and live timers, and sentence-case UI labels.
-- Do **not** default M3E pages to Georgia or Times serif unless the brief explicitly
-  requests serif editorial styling.
-- Stick to one icon family (**Material Symbols Rounded**), toggling `"FILL" 0` →
-  `"FILL" 1` on selected navigation items and active toggle icons.
+| Intent | Local specification | Runnable recipe |
+| --- | --- | --- |
+| Enable or disable a setting | [Switch states and sizes](references/switches.md) | [Switch in context](assets/recipes/settings.html) |
+| Adjust a bounded number | [Slider sizes, gaps and end stops](references/sliders.md) | [Value editor](assets/recipes/settings.html) |
+| Show status and edit an item | [Card variants and paired tile states](references/cards-and-tiles.md) | [Tile and model](assets/recipes/settings.html) · [State updates](assets/recipes/settings.js) |
+| Reveal secondary controls | [Modal bottom sheet](references/sheets-and-dialogs.md#modal-bottom-sheet) | [Bottom sheet](assets/recipes/settings.html) |
+| Ask for a decision | [Basic dialog](references/sheets-and-dialogs.md#basic-dialog) | [Clear confirmation](assets/recipes/commands.html) |
+| Run related commands | [Standard button group](references/commands-and-choices.md#standard-button-group) | [Command row](assets/recipes/commands.html) |
+| Retain a sort order or mode | [Connected button group](references/commands-and-choices.md#connected-button-group) | [Single selection](assets/recipes/commands.html) |
+| Filter a collection | [Chips](references/commands-and-choices.md#chips) | [Filter chip](assets/recipes/commands.html) |
+| Run a command or change appearance | [Common and icon buttons](references/commands-and-choices.md#common-and-icon-buttons) | [App actions](assets/recipes/commands.html) |
+| Keep screen identity and actions visible | [Top app bar](references/commands-and-choices.md#top-app-bar) | [Scrolling bar](assets/recipes/commands.html) |
+| Choose navigation, split actions, feedback or input | [Component sizes and states](references/components.md) | Adapt the corresponding framework or native control. |
 
-### True tonal surface tiers, scheme fit, and confident chromatic blocking
+## Set up a new surface
 
-- Replace heavy drop shadows and `1px` gray card borders with M3E's five stepped
-  `surface-container` roles (`lowest`, `low`, `default`, `high`, `highest`).
-- **Choose the scheme wisely**: Use `--scheme tonal-spot` when calm, near-neutral light
-  surfaces and dialogs are wanted—**especially on green, teal, or cyan brand seeds**
-  where `2025` `--scheme expressive` turns `surface` and `surface-container-high` dialogs
-  bright mint/aqua. Use `--scheme expressive` (CLI default) or `--scheme vibrant` for
-  bold rotated accents and tinted editorial blocks, and use `*-fixed` / `*-fixed-dim` or
-  `surface-dim` / `surface-bright` roles when cross-theme constancy or guaranteed relative
-  surface luminance is needed.
-- **Light vs. Dark elevation direction**:
-  - In light mode, `surface-container-lowest` (`#ffffff`) lifts cleanly with `level1`
-    above `surface`, while `low → highest` step subtly darker.
-  - In dark mode, elevated cards, panels, and dialogs **MUST step lighter** than the
-    outer canvas (`surface` outer shell → `surface-container-low` / `surface-container` /
-    `surface-container-high` panes). Never place darker `surface` panes inside a lighter
-    `surface-container` shell, and never use `#000000` `surface-container-lowest` inner
-    wells inside dark cards.
-- Spend `primary-container`, `secondary-container`, and contrasting `tertiary-container`
-  boldly on focal hero blocks, vibrant toolbars, and primary accents instead of
-  washed-out monochrome tints.
+With Node.js 20+, from the directory containing the target HTML, run the installed [web setup](scripts/init-web.mjs).
+Replace `<skill-dir>` with the directory containing this file.
 
-### Expressive shape tension, 35-shape silhouettes, and flicker-free button scale
+```sh
+node "<skill-dir>/scripts/init-web.mjs" --profile app --seed "#3B5BA9" --out-dir "./styles"
+```
 
-- Contrast generous outer containers (`24px`–`32px`, or `48px` hero stages) with crisp
-  `4px`–`8px` inner corners inside segmented lists and connected button groups.
-- **Static pills vs. morphing interactive controls**: Reserve `9999px`
-  (`--md-sys-shape-corner-full`) strictly for static, non-animating pills. For **any**
-  control that morphs `border-radius` on press, toggle, or selection, use exact finite
-  half-height (`calc(var(--_h) / 2)` — `16px` XS, `20px` S, `28px` M, `48px` L, `68px` XL;
-  never `border-radius: 50%` and **never animate `border-radius` to/from `9999px`**), so
-  Google's expressive overshoot spring produces smooth bounce instead of clamping negative
-  values into `0px` square-corner flicker.
-- Use purposeful **M3E 35-shape masks** (`arch`, `4/7/12-sided cookie`, `4-leaf clover`,
-  `soft burst` via `clipPathUnits="objectBoundingBox"`) on hero artwork, portraits,
-  avatars, or callout badges—never wrap dense paragraphs or data tables in abstract masks.
-- Apply M3E's exact button heights—**XS `32px`**, **S `40px` default** (`16px`
-  horizontal padding, not legacy `24px`), **M `56px`**, **L `96px`**, **XL `136px`**—at
-  **intrinsic label widths** (`inline-flex`), plus full interaction states (`8%` hover,
-  `10%` focus, `10%` pressed, `16%` dragged, `12%` disabled container / `38%` disabled
-  content).
+Use the supplied brand seed when present. The app profile uses tonal-spot for quieter
+operational surfaces. Editorial uses expressive for stronger accent rotation.
+Omit the seed to use #3B5BA9. The script prints these relative links for this example.
 
-### Spring physics and live Web choreography
+```html
+<link rel="stylesheet" href="styles/m3e-tokens.css">
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/m3e-components.css">
+```
 
-- Pair Google Web expressive curves (`spatial` overshoots on geometry/size/position;
-  `effects` settles smoothly on color/opacity/shadow; split-button chevron rotates
-  `180°` with crisp `standard` `350ms` motion).
-- Implement authentic M3E Web transitions rather than instant state jumps: smooth
-  finite-radius button corner morphs, **standard button-group `+15%` neighbor width
-  push**, **connected button-group smooth checkmark reveal** (width + opacity + scale,
-  never `display: none`), **`@starting-style` + `transition-behavior: allow-discrete`**
-  enter/exit transitions on dialogs/sheets/menus/snackbars, switch handle `16 → 24 →
-  28px` swelling, and lateral tab/navigation indicator motion.
-- Keep post-focus state changes unmistakable via persistent corner morphs, container
-  fills, `FILL 1` symbols, and synchronized ARIA attributes.
+The [foundation](assets/m3e-tokens.css) supplies type, shape, motion, elevation and stock colors.
+The generated theme overrides color roles. The [component CSS](assets/m3e-components.css)
+implements the recipe classes. Add product layout last. For an existing Material theme,
+map its tokens to the component roles. For an embed, scope foundation selectors and use
+the [theme generator](scripts/generate-theme.mjs) with a wrapper selector.
 
-## 2. Concrete anti-slop guardrails (check before shipping)
+## Compose the screen
 
-- **No eyebrow kickers or decorative metadata pill walls**:
-  - Start every section directly with `<h1>` or `<h2>`.
-  - Never stack non-interactive rounded pills (dates, venues, free entry, seat counts,
-    categories) under headlines or inside cards. Render non-interactive metadata as crisp,
-    quiet `on-surface-variant` typography, reserving chips and pills for interactive
-    controls or concise semantic status indicators.
-- **No duplicate controls mirroring the same state**:
-  - Never treat M3E components as a showcase checklist. Provide **one clear control per
-    user decision**—if selectable cards already choose an item, do not place a redundant
-    connected button group right above those cards.
-- **No conflicting actionable cards + nested toggle buttons (and no border-soup)**:
-  - Follow Material's Cards contract: either make the card itself the single accessible
-    selector with a non-interactive status mark inside, or make the card non-clickable
-    with an explicit inner action button—never nest a fighting toggle button inside an
-    already-clickable card.
-  - Prefer borderless elevated/tonal separation (`surface-container-lowest` + `level1` in
-    light mode, `surface-container` in dark mode) over `1px` gray card borders.
-- **No same-tier invisible controls inside overlays or panels**:
-  - Never place `surface-container-high` unselected buttons, chips, or search bars directly
-    on a `surface-container-high` dialog or `surface-container` panel. Step surface tiers
-    clearly (`secondary-container`, `surface-container-lowest`/`highest`, or `outlined`)
-    and override browser `:-webkit-autofill` backgrounds inside filled inputs.
-- **No prompt-leakage, `50/50` split-hero reflex, nested card cages, or duplicate nav CTAs**:
-  - Match the opening viewport to the product, place supplied artwork cleanly without a
-    second card frame, keep at most one primary CTA per focal section, and use quiet
-    low-emphasis header theme toggles (`standard` or `tonal`, never bright white fills in
-    dark mode).
+Use Google Sans Flex for display and Roboto Flex for everyday labels and values when available.
+In an app, give current values, units and status enough space before introducing display type.
+In editorial work, place the headline and action beside the content they describe.
+Use finite radii for spring shape changes and keep intrinsic sizing for standalone commands.
+Let connected groups fill their available row up to a useful maximum width.
 
-## 3. Workflow
+| Purpose | Background | Foreground |
+| --- | --- | --- |
+| Canvas, sheet, basic dialog | surface, surface-container-low, surface-container-high respectively | on-surface |
+| Primary command | primary | on-primary |
+| Active tile in the recipe | primary-container | on-primary-container |
+| Tonal choice, selected choice | secondary-container, secondary respectively | corresponding on-secondary-container, on-secondary |
 
-1. **Inspect context, stack, and content**:
-   - On an existing screen or reference, inspect the live view across target widths and
-     states to capture type hierarchy, surface stepping, and control emphasis while keeping
-     working framework code intact.
-   - On a new surface, tailor layout, hero vs. workspace opening, and color scheme
-     (`tonal-spot` / `expressive` / `vibrant` / `fidelity`) to the actual seed, subject,
-     and wording.
-2. **Generate tokens and load M3E foundations**:
-   - Include [m3e-tokens.css](assets/m3e-tokens.css) (or Tailwind v4 `@theme`), run
-     [scripts/generate-theme.mjs](scripts/generate-theme.mjs) for custom seeds, and load
-     `Google Sans Flex`, `Roboto Flex`, and `Material Symbols Rounded` in `<head>`.
-3. **Compose expressive layout and tonal surface hierarchy**:
-   - Apply M3E scaffold breakpoints, canonical layouts (`Feed`, `List-detail` resize
-     persistence, `Supporting pane`), Bento pacing, or `container-type: inline-size`
-     widgets while preserving clean light/dark tonal tiers and single-control clarity.
-4. **Implement authentic M3E controls and Web choreography**:
-   - Pick only the controls required for the task ([Buttons](references/components.md#buttons),
-     [Split buttons](references/components.md#split-buttons), [Standard](references/components.md#standard-button-groups)
-     and [Connected button groups](references/components.md#connected-button-groups),
-     toolbars, segmented lists, sliders, search, pickers, wavy progress, switches) with
-     finite-radius spring morphs, real transition choreography, and WAI-ARIA keyboard
-     contracts.
-5. **Render, interact, and visually audit every state**:
-   - Open the built UI at `360px` and `1280px` (or `280px`/`400px` embed slots) in light
-     mode, dark mode, keyboard navigation, and `prefers-reduced-motion: reduce`.
-   - **Actively exercise interactions**: open every `<dialog>`, menu, and sheet; press and
-     click buttons, toggles, and groups to verify smooth finite-radius bounce (zero `0px`
-     corner flicker), visible contrast inside `surface-container-high` dialogs, autofill-safe
-     inputs, and persistent ARIA/visual state; fix every defect before finishing, or report
-     explicitly if no browser tool is available.
+## Verify the rendered result
 
-## 4. Reference index
-
-| Decision | Open |
-| --- | --- |
-| Visual priority, no-duplication clarity, breakpoints, `List-detail` resize rules, Bento & embeds | [Layout and composition](references/layout-and-composition.md) |
-| Seed themes, `2025` scheme selection, `*-fixed` & add-on surface roles, overlay contrast separation | [Color and surfaces](references/color-and-surfaces.md) |
-| Variable fonts & content writing, finite-radius CSS overshoot fix, interaction states, Web spring choreography | [Type, shape and motion](references/type-shape-and-motion.md) |
-| All M3E components (`Sliders`, `Search`, `Pickers`, `Button groups`, `Cards`, `Dialogs`), specs & traps | [Components by purpose](references/components.md) |
-| React/Next/Tailwind/Static/Embed integration, targets, focus, contrast, autofill, RTL & live overlay audit | [Web implementation](references/web-implementation.md) |
-
-Foundation tokens: [m3e-tokens.css](assets/m3e-tokens.css) · Theme generator: [generate-theme.mjs](scripts/generate-theme.mjs).
-For native Android Jetpack Compose, use the `material-3-compose` skill if installed, or
-see [Material 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3).
+Open the screen at its intended phone or embed width and at desktop width.
+Perform the main task in light and dark themes. For a settings flow, open an off item,
+enable it, adjust its value, dismiss and reopen. Compare the tile, switch and value.
+Measure the handle, gaps and endpoint near the low and high ends of the slider.
+Inspect the computed text and background on the selected tile inside the actual shell.
+For a command row, press and release a command, then move focus from a selected choice.
+For an editorial page, check headline wrapping, subject crop and the primary action.
+For an embed, resize its host slot and check adjacent host controls.
+Record the states actually exercised and any rendered checks still outstanding.

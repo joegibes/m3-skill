@@ -15,7 +15,7 @@ Load **Google Sans Flex** (`--md-ref-typeface-brand`), **Roboto Flex** (`--md-re
 ```
 
 - **Variable-font axis rules and traps**:
-  - **`Google Sans Flex`** exposes `opsz, wght, wdth, slnt, ROND`—it has **no `GRAD` axis**. Never apply `font-variation-settings: "GRAD" ...` to `Google Sans Flex`. Enable `font-optical-sizing: auto;` and use `font-variation-settings: "ROND" 100;` (or `50–100`) intentionally on display headlines so letterform terminals harmonize with M3E's soft rounded geometry.
+  - Google describes six design axes for the Google Sans Flex family, including grade. The published Google Fonts file lists ROND, opsz, slnt, wdth and wght. The request above exposes only its requested axes. Use ROND on display type when loaded; apply GRAD only with a font file and request that support it. [Family design](https://design.google/library/google-sans-flex-font) · [Distributed font metadata](https://github.com/google/fonts/blob/main/ofl/googlesansflex/METADATA.pb)
   - **`Roboto Flex`** exposes `GRAD, opsz, wdth, wght, slnt` (supporting `GRAD -200..150` for subtle dark-mode optical grade tuning).
   - **Google Fonts CSS2 strips omitted axes** from the delivered `.woff2` binary—always keep every axis you animate or set inside the `<link>` query.
 - **Voice, script sizing, and UI writing** ([Content design](https://m3.material.io/foundations/content-design/overview)):

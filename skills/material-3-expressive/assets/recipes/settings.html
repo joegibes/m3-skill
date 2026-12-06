@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview settings</title>
+  <link rel="stylesheet" href="../m3e-tokens.css">
+  <link rel="stylesheet" href="../m3e-components.css">
+  <link rel="stylesheet" href="recipe.css">
+  <script src="settings.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Settings</h1>
+    <button type="button" class="m3e-card" id="tile" data-variant="elevated" aria-haspopup="dialog" aria-controls="settings">
+      <strong>Preview</strong>
+      <span id="status">Off</span>
+    </button>
+  </main>
+  <dialog class="m3e-sheet" id="settings" aria-labelledby="sheet-title">
+    <button type="button" class="m3e-sheet-grip" aria-label="Close settings"></button>
+    <h2 id="sheet-title">Preview settings</h2>
+    <label>
+      <span class="m3e-switch">
+        <input id="enabled" type="checkbox" role="switch">
+        <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+      </span>
+      Enable preview
+    </label>
+    <p><label for="level">Intensity</label> <output id="level-value" for="level"></output></p>
+    <div class="m3e-slider" data-size="xs">
+      <input id="level" type="range" min="0" max="100" step="1" value="35">
+      <div class="m3e-slider-rail" aria-hidden="true">
+        <span class="m3e-slider-active"></span>
+        <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+        <span class="m3e-slider-handle"></span>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

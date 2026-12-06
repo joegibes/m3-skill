@@ -1,0 +1,23 @@
+# Commands, choices and app bars
+
+Open the [working collection](../assets/recipes/commands.html) and its [event handlers](../assets/recipes/commands.js). It demonstrates each of the following roles using native elements. Use the full [button sizes and variants](components.md#buttons) when adapting the default small primitives.
+
+## Standard button group
+
+Group related commands such as Add and Clear. Allow room around each button. Default S buttons are 40dp high with 16dp inline padding, 20dp resting ends and 8dp pressed corners. At XS/S/M–XL use 18/12/8dp gaps. The pressed button can grow by about 15% while its immediate neighbors give up space. At an edge one neighbor absorbs the change. Respect minimum label width. Release restores the row. Handle keyboard and pointer press; disable width motion when reduced motion is requested. [Material button groups](https://m3.material.io/components/button-groups/specs)
+
+## Connected button group
+
+Use 2–5 joined segments for persistent single or multiple selection. The native radio group in the recipe retains one sort order and supports arrow navigation. Use pressed buttons or checkboxes for independent choices. Fill the available surface width and cap the whole row on wider screens. Standalone commands can keep intrinsic widths. Use 2dp gaps, finite pill outer ends, 8dp inner corners at S and a pill for selection. Preserve segment widths through selection. Use secondary-container/on-secondary-container at rest and secondary/on-secondary for the selected segment. Baseline segmented buttons are no longer recommended for Expressive designs. [Material group guidelines](https://m3.material.io/components/button-groups/guidelines)
+
+## Chips
+
+Assist chips launch contextual actions, filter chips constrain results, input chips represent entered items, and suggestion chips offer relevant next steps. A chip is 32dp tall with 8dp corners. The recipe's Saved only filter toggles aria-pressed and immediately updates the list. At rest use on-surface-variant with an outline-variant border; on selection use secondary-container/on-secondary-container. [Material chip specifications](https://m3.material.io/components/chips/specs)
+
+## Common and icon buttons
+
+A filled command uses primary/on-primary. Give a single action its intrinsic width. Use a tonal or standard icon button for a frequent compact action. At S the default icon button is 40×40dp with a 24dp icon. Narrow and wide variants measure 32 and 52dp across. Give an icon-only action a name. For an actual toggle, make its pressed state persistent after focus moves. [Buttons](https://m3.material.io/components/buttons/specs) · [Icon buttons](https://m3.material.io/components/icon-buttons/specs)
+
+## Top app bar
+
+Keep a compact 64dp app bar at the top of the scrolling surface. Start with surface/on-surface; after content scrolls underneath, use surface-container/on-surface. The recipe listens to document scroll. In a scrolling pane attach that listener to the pane and read its scrollTop instead. Put the title near the action it describes. [Material app bars](https://m3.material.io/components/app-bars/guidelines)

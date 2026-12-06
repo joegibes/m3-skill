@@ -9,9 +9,11 @@
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,7 +21,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
-from playwright.sync_api import Browser, BrowserContext, Locator, Page, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, Locator, Page, expect, sync_playwright
+
+from m3e_controls import exercise_settings, role, size
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = REPO_ROOT / "skills" / "material-3-expressive"
@@ -688,6 +692,138 @@ def verify_reduced_motion(browser: Browser, tmp_dir: Path) -> str:
     return f"All {len(MOTION_DURATION_TOKENS)} --md-sys-motion-duration-* tokens collapse to 0.01ms"
 
 
+def verify_settings(browser: Browser, install: Path) -> str:
+    for theme in ("light", "dark"):
+        with open_html_file(browser, install / "assets/recipes/settings.html", "settings",
+                            width=390, height=844, color_scheme=theme) as (_, session):
+            exercise_settings(session.page, all_sizes=True)
+    return "390×844, both themes; all five slider sizes, 6px gaps, endpoint, switch, sheet, retained value"
+
+
+def verify_commands(browser: Browser, install: Path) -> str:
+    for theme in ("light", "dark"):
+        with open_html_file(browser, install / "assets/recipes/commands.html", "commands",
+                            width=390, height=844, color_scheme=theme) as (_, session):
+            page = session.page
+            add = page.locator("#add")
+            clear = page.locator("#clear")
+            chip = page.locator(".m3e-chip")
+            bar = page.locator(".m3e-app-bar")
+            cards = page.locator("#items button")
+            group = page.locator(".m3e-connected-group")
+            choice = group.locator("label")
+            role(bar, "backgroundColor", "surface")
+            size(page.locator(".m3e-icon-button"), 40, 40)
+            expect(chip).to_have_css("height", "32px")
+            expect(chip).to_have_css("border-radius", "8px")
+            expect(add).to_have_css("height", "40px")
+            expect(page.locator(".m3e-standard-group")).to_have_css("gap", "12px")
+            expect(group).to_have_css("gap", "2px")
+            assert abs(group.bounding_box()["width"] - 358) < .51, "Group should span the mobile content row"
+            role(choice.first, "backgroundColor", "secondary")
+            original = add.bounding_box()["width"]
+            add.focus()
+            page.keyboard.down("Space")
+            try:
+                page.wait_for_function("(width) => document.querySelector('#add').getBoundingClientRect().width > width + 3", arg=original)
+                assert clear.bounding_box()["width"] < original
+            finally:
+                page.keyboard.up("Space")
+            expect(cards).to_have_count(3)
+            choice.last.click()
+            expect(cards.first).to_have_text("Item 3 · Save")
+            role(choice.last, "backgroundColor", "secondary")
+            role(choice.last, "color", "on-secondary")
+            role(choice.first, "backgroundColor", "secondary-container")
+            role(cards.first, "backgroundColor", "surface")
+            expect(cards.first).to_have_css("border-top-width", "1px")
+            role(cards.first, "borderTopColor", "outline-variant")
+            role(cards.nth(1), "backgroundColor", "surface-container-highest")
+            expect(cards.nth(1)).to_have_css("border-radius", "12px")
+            expect(cards.nth(1)).to_have_css("padding", "16px")
+            chip.click()
+            expect(cards).to_have_count(1)
+            role(cards.first, "backgroundColor", "primary-container")
+            role(cards.first, "color", "on-primary-container")
+            role(chip, "backgroundColor", "secondary-container")
+            page.locator("#appearance").click()
+            role(cards.first, "backgroundColor", "primary-container")
+            role(cards.first, "color", "on-primary-container")
+            role(choice.last, "backgroundColor", "secondary")
+            chip.click()
+            clear.click()
+            dialog = page.locator(".m3e-dialog")
+            role(dialog, "backgroundColor", "surface-container-high")
+            dialog.get_by_text("Cancel", exact=True).click()
+            expect(cards).to_have_count(3)
+            clear.click()
+            dialog.get_by_role("button", name="Clear items").click()
+            expect(cards).to_have_count(0)
+            add.click()
+            clear.click()
+            page.keyboard.press("Escape")
+            expect(cards).to_have_count(1)
+            for _ in range(14):
+                add.click()
+            page.evaluate("window.scrollTo(0, 100)")
+            expect(bar).to_have_attribute("data-scrolled", "true")
+            role(bar, "backgroundColor", "surface-container")
+    return "command/keyboard press, selection, chip, card variants, theme switch, confirmation and scrolled bar"
+
+
+def verify_control_regressions(browser: Browser, install: Path) -> str:
+    faults = [
+        (".m3e-slider-stop { opacity: 0 }", "Hidden"),
+        (".m3e-slider-rail { background: var(--md-sys-color-primary) }", "Painted active gap"),
+        ("html[data-theme=dark] main .m3e-card[data-active=true] { background: var(--md-sys-color-surface) }",
+         "expected primary-container"),
+    ]
+    for css, diagnostic in faults:
+        with open_html_file(browser, install / "assets/recipes/settings.html", "broken-controls",
+                            width=390, height=844, color_scheme="dark") as (_, session):
+            page = session.page
+            page.evaluate("document.documentElement.dataset.theme = 'dark'")
+            page.add_style_tag(content=css)
+            try:
+                exercise_settings(page)
+            except AssertionError as exc:
+                assert diagnostic in str(exc), f"Wrong failure: {exc}"
+            else:
+                raise AssertionError("Fault went undetected: " + css)
+    return "hidden endpoint, filled handle gap and overridden dark tile all rejected"
+
+
+def verify_page_checker(tmp_dir: Path) -> str:
+    # The page stays light outside its dark mobile shell. The nested label is
+    # deliberately unreadable in that shell, while the tile itself has good ink.
+    page_path = tmp_dir / "nested.html"
+    page_path.write_text('''<!doctype html><meta name="viewport" content="width=device-width">
+        <style>
+          body {background:white} main {background:#eee}
+          .item-tile {background:white;color:black;padding:24px}
+          @media (prefers-color-scheme:dark) and (max-width:420px) {
+            main {background:#111} .item-tile {background:#222;color:white}
+            .status {color:#232323}
+          }
+        </style>
+        <main><button class="item-tile is-active">Preview <span class="status">On</span></button>
+        <button style="height:40px">Save</button></main>''', encoding="utf-8")
+    report_path = tmp_dir / "nested-report.json"
+    run = subprocess.run([sys.executable, "-X", "utf8", str(REPO_ROOT / "tests/check-m3e-page.py"),
+                          "--file", str(page_path), "--out-dir", str(tmp_dir / "reports"),
+                          "--embed-selector", "main", "--settle-ms", "0", "--json-out", str(report_path),
+                          "--fail-on-error"], capture_output=True, encoding="utf-8")
+    assert run.returncode == 1 and report_path.exists(), f"Expected strict tile failure: {run.stdout} {run.stderr}"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert not any(report[key] for key in ("console_errors", "page_errors", "failed_requests"))
+    mobile = report["button_audit"]["mobile_360"]
+    assert [c["text"] for c in mobile["controls"]] == ["Save"], "Actionable tile counted as common button"
+    label = next(row for row in report["mobile_tiles"]["dark"] if row["text"] == "On")
+    assert label["active"] and label["foreground"] == "#232323" and label["background"] == "#222222", label
+    assert "Audit FAILED (--fail-on-error triggered)." in run.stderr
+    return "strict checker rejected nested dark tile label and classified only the standalone command as a button"
+
+
 def launch_chromium(playwright_ctx: Any) -> Browser:
     """Launch Playwright Chromium, falling back to any newer installed ms-playwright build."""
     try:
@@ -727,6 +863,8 @@ def launch_chromium(playwright_ctx: Any) -> Browser:
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="m3e-browser-check-") as tmp:
         tmp_dir = Path(tmp)
+        install = tmp_dir / ".agents" / "skills" / SKILL_DIR.name
+        shutil.copytree(SKILL_DIR, install)
         checks = [
             ("1. light-dark() 4 theme states", lambda b: verify_light_dark_states(b, tmp_dir)),
             ("2. Dark-mode tonal elevation", lambda b: verify_dark_tonal_elevation(b, tmp_dir)),
@@ -737,6 +875,10 @@ def main() -> int:
                 lambda b: verify_tailwind_and_host_isolation(b, tmp_dir),
             ),
             ("6. prefers-reduced-motion: reduce", lambda b: verify_reduced_motion(b, tmp_dir)),
+            ("7. Installed settings recipe", lambda b: verify_settings(b, install)),
+            ("8. Installed command recipe", lambda b: verify_commands(b, install)),
+            ("9. Control regression detection", lambda b: verify_control_regressions(b, install)),
+            ("10. Mobile shell page checker", lambda _: verify_page_checker(tmp_dir)),
         ]
 
         results: list[tuple[str, str, str]] = []
@@ -769,4 +911,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

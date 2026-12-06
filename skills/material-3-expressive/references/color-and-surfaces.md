@@ -6,7 +6,7 @@ Use this guide to pick a palette source and scheme, generate paired light and da
 
 1. **Existing project Material theme**: If the codebase already defines Material color roles or theme tokens, reuse those named roles rather than overwriting them.
 2. **Supplied brand color (*seed*)**: A **seed** is a single six-digit sRGB hex color (for example `#165B3D`) from which Material Color Utilities derives coordinated primary, secondary, tertiary, neutral, and container palettes. Generate **both** light and dark themes from the exact same seed, scheme, and spec version using [generate-theme.mjs](../scripts/generate-theme.mjs) so hues remain consistent across theme switches. Preserve exact brand colors inside supplied artwork or logos when required.
-3. **Default Material 3 Expressive palette**: When no brand seed is specified, start from the stock **`#3B5BA9`** (`expressive`, standard contrast, `2025` spec) palette defined with Baseline `light-dark(...)` in [m3e-tokens.css](../assets/m3e-tokens.css).
+3. **New project without a seed**. The app setup uses #3B5BA9 with tonal-spot for quieter surfaces. Editorial setup uses the same seed with expressive. The standalone token stylesheet contains the expressive palette.
 
 ## Choosing a scheme
 
@@ -19,6 +19,8 @@ Select the HCT color scheme that matches both the product's character and the se
 | **`vibrant`** | Maximizes accent chroma across primary, secondary, and tertiary palettes while tinting neutral surfaces (`97/90/88` tones in light mode). | Bold product launches, media players, and high-energy dashboards needing saturated accents everywhere. |
 | **`fidelity`** | Keeps primary containers close to the exact brand hex (`primary-container` stays near the seed itself). Note: resolves under **`2021` spec rules**—verify button contrast in both light and dark modes. | Brand-strict identities where `#165B3D` itself should anchor a deep hero stage or primary container. |
 | **`content`** / **`neutral`** | Extracts media-faithful palettes (`content`) or near-achromatic neutrals (`neutral`). | Album-art/photo-driven UIs or quiet utilitarian tools. |
+
+For seed `#00736B` at standard contrast, the bundled 2025 generator emits light surface-container-high `#e1eae8` for tonal-spot and `#bcf2f3` for expressive. With tonal-spot, primary-container changes from `#a8f0e7` to `#265b55` in dark mode, while primary-fixed changes from `#a8f0e7` to `#b7ede5`. Expressive yields a light-valued dark primary-container (`#a6faf0`) for this same seed. Inspect the actual generated pair before assigning a large active tile.
 
 ## Theme generation CLI
 
@@ -58,7 +60,7 @@ Material color roles work in strict foreground/background pairs ([Color roles](h
 | --- | --- | --- |
 | `primary` | `on-primary` | Filled primary CTA, checked switch track, active primary tab bar |
 | `primary-container` | `on-primary-container` | Chromatic hero banners, default FABs, vibrant toolbars, contained loading indicator |
-| `primary-fixed` / `primary-fixed-dim` | `on-primary-fixed` / `on-primary-fixed-variant` | **Theme-invariant fixed roles** (also `secondary-fixed*`, `tertiary-fixed*`) whose tones stay constant across light & dark themes—locked brand badges, FABs, and medallions that should not flip lightness on theme toggle |
+| `primary-fixed` / `primary-fixed-dim` | `on-primary-fixed` / `on-primary-fixed-variant` | Fixed roles retain a similar tone across themes. The stock 2025 primary-fixed is #aabfff in light and #acc0fb in dark. Container roles can change lightness substantially. Use the generated pair for each mode. |
 | `secondary` | `on-secondary` | Selected tonal/connected toggle buttons, focus ring (`--md-sys-focus-color`), active vertical navigation label |
 | `secondary-container` | `on-secondary-container` | Tonal buttons, unselected tonal button groups, active navigation pills, selected list rows, selected filter chips |
 | `tertiary` / `tertiary-container` | `on-tertiary` / `on-tertiary-container` | Contrasting editorial accents, vibrant menus, vibrant toolbar paired FAB |
@@ -79,7 +81,7 @@ Material color roles work in strict foreground/background pairs ([Color roles](h
 | Visual layer | Light mode role | Dark mode role (`2025` spec) |
 | --- | --- | --- |
 | **App shell / outer page canvas** | `surface` or `surface-container-low` | **`surface`** (darkest base layer) |
-| **Elevated cards, bottom/side sheets, menus** | `surface-container-lowest` (`#ffffff` + `level1`, borderless) | **`surface-container-low`** or **`surface-container`** (steps lighter than canvas) |
+| **Elevated cards and modal bottom sheets** | `surface-container-low` | `surface-container-low` |
 | **Navigation bars, standard toolbars, bento cards** | `surface-container` | **`surface-container`** (steps lighter) |
 | **Dialogs, hovered menu/list rows, search bars** | `surface-container-high` | **`surface-container-high`** (steps lighter still) |
 | **Filled cards, filled text fields, off switch track** | `surface-container-highest` | **`surface-container-highest`** (brightest neutral container) |
@@ -100,7 +102,7 @@ Material specifies `surface-container-high` as the background for basic dialogs 
 
 ## Outlines, scrims, and contrast checks
 
-- **Borderless tonal separation first**: Prefer `surface-container-lowest` + `level1` (light) and `surface-container` (dark) over `1px` card borders. Reserve `--md-sys-color-outline-variant` for explicit **Outlined cards**, dividers, outlined buttons, or outlined button groups—never add borders onto Elevated cards by default.
+- Use level 1 shadow on elevated cards and outline-variant on outlined cards. Keep the same variant roles across modes.
 - **`--md-sys-color-outline`**: Reserved for boundaries defining interactive targets needing `3:1` contrast (outlined text fields, unchecked switch tracks, radios, checkboxes).
 - **`--md-sys-color-scrim`**: Apply at `32%` opacity (`rgb(0 0 0 / 0.32)`) behind modal dialogs, modal sheets, and modal expanded navigation rails.
 - **Verify rendered contrast in both modes**: Measure actual rendered pixel colors in light and dark themes (`>= 4.5:1` for normal text; `>= 3.0:1` for large text and essential UI boundaries or states) ([Designing foundations](https://m3.material.io/foundations/designing) · [Color contrast](https://m3.material.io/foundations/designing/color-contrast) · [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)).

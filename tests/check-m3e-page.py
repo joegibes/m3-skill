@@ -25,6 +25,8 @@ from typing import Any, Iterator
 
 from playwright.sync_api import Browser, Page, sync_playwright
 
+from m3e_controls import SETTINGS_FLOW, exercise_settings
+
 M3E_GOOGLE_FONTS = (
     "Google Sans Flex",
     "Roboto Flex",
@@ -529,6 +531,10 @@ def audit_buttons(page: Page, viewport_width: int) -> dict[str, Any]:
               }
             }
 
+            const classes = String(el.className || '').split(/[ _-]/);
+            if (classes.some(c => ['tile', 'card', 'chip', 'grip', 'switch'].includes(c)) ||
+                el.matches('[role="switch"], [data-component="card"], [data-component="tile"]')) continue;
+
             // Exclude icon font glyphs when computing human-visible label length
             let visibleLabel = '';
             const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -549,6 +555,7 @@ def audit_buttons(page: Page, viewport_width: int) -> dict[str, Any]:
               role: el.getAttribute('role') || el.tagName.toLowerCase(),
               text: (visibleLabel || el.getAttribute('aria-label') || '').slice(0, 60),
               charLen: visibleLabel.length,
+              connected: !!el.closest('.m3e-connected-group,[role="radiogroup"]'),
               width: Math.round(rect.width * 10) / 10,
               height: Math.round(rect.height * 10) / 10,
               borderRadius: cs.borderRadius
@@ -583,6 +590,7 @@ def audit_buttons(page: Page, viewport_width: int) -> dict[str, Any]:
         if (
             0 < item["charLen"] < STRETCHED_LABEL_MAX_CHARS
             and w > STRETCHED_BUTTON_WIDTH_PX
+            and not item["connected"]
             and not is_full_bleed_mobile
         ):
             stretched_warnings.append(
@@ -601,6 +609,45 @@ def audit_buttons(page: Page, viewport_width: int) -> dict[str, Any]:
         "height_mismatches": height_warnings,
         "stretched_short_labels": stretched_warnings,
     }
+
+
+def audit_tiles(page: Page, scope: str | None, mode: str) -> list[dict[str, Any]]:
+    """Measure text where it is painted, including cards inside a nested phone shell."""
+    samples = page.evaluate("""selector => {
+      const root = selector ? document.querySelector(selector) : document;
+      if (!root) return [];
+      const cards = root.querySelectorAll('[class*="tile"],[class*="card"],[data-component="tile"],[data-component="card"]');
+      const rows = [];
+      for (const card of cards) {
+        if (!card.matches('button,a,[role=button],[role=radio],[aria-selected],[data-active],[tabindex]') &&
+            !card.hasAttribute('onclick')) continue;
+        const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = walker.nextNode())) {
+          const text = textNode.textContent.trim();
+          const el = textNode.parentElement;
+          if (!text || !el.checkVisibility({opacityProperty:true, visibilityProperty:true})) continue;
+          const chain = [];
+          for (let parent = el; parent; parent = parent.parentElement) {
+            chain.push(getComputedStyle(parent).backgroundColor);
+          }
+          const style = getComputedStyle(el);
+          const large = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontSize) >= 18.67 && Number(style.fontWeight) >= 700);
+          const active = card.matches('[data-active=true],[aria-selected=true],[aria-pressed=true],[aria-checked=true],[data-state=on]') ||
+            String(card.className).split(/[ _-]/).some(token => ['on','active','selected'].includes(token));
+          rows.push({card:card.id || card.className, text:text.slice(0,80), ink:style.color, chain, active,
+            minimum:large ? 3 : 4.5});
+        }
+      }
+      return rows;
+    }""", scope)
+    for row in samples:
+        canvas = (18., 18., 18.) if mode == "dark" else (255., 255., 255.)
+        bg = composite_chain(row.pop("chain"), canvas)
+        fg = alpha_composite(parse_css_color(row.pop("ink")), (*bg, 1.0))[:3]
+        low, high = sorted((relative_luminance(fg), relative_luminance(bg)))
+        row.update(foreground=rgb_to_hex(fg), background=rgb_to_hex(bg), contrast=round((high + .05) / (low + .05), 2))
+    return samples
 
 
 def audit_dark_surfaces(page: Page, embed_selector: str | None) -> dict[str, Any]:
@@ -623,7 +670,7 @@ def audit_dark_surfaces(page: Page, embed_selector: str | None) -> dict[str, Any
             'section', 'article', 'aside', 'nav', 'header', 'footer', 'dialog',
             '[class*="card"]', '[class*="panel"]', '[class*="surface"]',
             '[class*="container"]', '[class*="sheet"]', '[class*="toolbar"]',
-            '[class*="widget"]', '[class*="pane"]'
+            '[class*="widget"]', '[class*="pane"]', '[class*="tile"]'
           ];
           const seen = new Set();
           const containers = [];
@@ -767,6 +814,23 @@ def run_audit(args: argparse.Namespace) -> dict[str, Any]:
 
     def execute_against_url(target_url: str) -> dict[str, Any]:
         screenshots: dict[str, str] = {}
+        tiles = {}
+        flows = {}
+
+        def check_mobile(page: Page, theme: str) -> None:
+            tiles[theme] = audit_tiles(page, args.embed_selector, theme)
+            if args.settings_flow:
+                try:
+                    def observe(state: str) -> None:
+                        target = out_dir / f"{prefix}-360-{theme}-{state}.png"
+                        page.screenshot(path=str(target))
+                        screenshots[f"mobile_{theme}_{state}"] = str(target)
+                        if state == "active":
+                            tiles[theme + "_active"] = audit_tiles(page, args.embed_selector, theme)
+
+                    flows[theme] = {"result": exercise_settings(page, flow=args.settings_flow, observe=observe)}
+                except Exception as exc:
+                    flows[theme] = {"error": str(exc)}
         with sync_playwright() as p:
             browser = launch_chromium(p)
             try:
@@ -827,6 +891,7 @@ def run_audit(args: argparse.Namespace) -> dict[str, Any]:
                     screenshots["mobile_light"] = str(mob_light_shot)
                     overflow_360 = audit_overflow(page, "360x800", args.embed_selector)
                     buttons_360 = audit_buttons(page, 360)
+                    check_mobile(page, "light")
                 finally:
                     ctx.close()
 
@@ -835,11 +900,13 @@ def run_audit(args: argparse.Namespace) -> dict[str, Any]:
                     browser, target_url, 360, 800, "dark", recorder, "360-dark", args.settle_ms
                 )
                 try:
-                    if prefers_dark_worked is False:
+                    os_mobile_lum = measure_target_surface_lum(page, "dark", args.embed_selector)
+                    if os_mobile_lum.get("embed_lum", os_mobile_lum["body_lum"]) >= 0.25:
                         try_activate_dark_mode(page, args.embed_selector, args.settle_ms)
                     mob_dark_shot = out_dir / f"{prefix}-360-dark.png"
                     page.screenshot(path=str(mob_dark_shot), full_page=False)
                     screenshots["mobile_dark"] = str(mob_dark_shot)
+                    check_mobile(page, "dark")
                 finally:
                     ctx.close()
             finally:
@@ -860,6 +927,8 @@ def run_audit(args: argparse.Namespace) -> dict[str, Any]:
                 "desktop_1280": buttons_1280,
                 "mobile_360": buttons_360,
             },
+            "mobile_tiles": tiles,
+            "settings_flow": flows,
             "surface_lum": {
                 "light": light_lum,
                 "dark": dark_lum,
@@ -1017,7 +1086,7 @@ def main() -> int:
     parser.add_argument(
         "--fail-on-error",
         action="store_true",
-        help="Exit 1 if console errors, pageerrors, HTTP >= 400 / failed requests, or horizontal overflow occur",
+        help="Fail on runtime/network errors, horizontal overflow, missing requested embed, or low contrast on active tile text",
     )
     parser.add_argument(
         "--fail-on-font-miss",
@@ -1025,7 +1094,20 @@ def main() -> int:
         help="Exit 1 if none of Google Sans Flex, Roboto Flex, or Material Symbols Rounded loaded",
     )
 
+    parser.add_argument("--settings-flow", nargs="?", const="", metavar="MAP.json",
+                        help="Exercise the settings flow in both mobile themes, optionally remapping selectors and labels via JSON")
     args = parser.parse_args()
+    if args.settings_flow is not None:
+        overrides = {}
+        if args.settings_flow:
+            try:
+                overrides = json.loads(Path(args.settings_flow).read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                parser.error(str(exc))
+            if not isinstance(overrides, dict) or any(key not in SETTINGS_FLOW or not isinstance(value, str)
+                                                       for key, value in overrides.items()):
+                parser.error("Invalid settings flow map. Supported keys: " + ", ".join(SETTINGS_FLOW))
+        args.settings_flow = SETTINGS_FLOW | overrides
     report = run_audit(args)
     print_report(report)
 
@@ -1035,6 +1117,16 @@ def main() -> int:
         json_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     exit_code = 0
+    for theme, samples in report["mobile_tiles"].items():
+        print(f"Mobile tile labels ({theme}): {len(samples)}")
+        for row in samples:
+            print(f"  {row['card']} {row['text']}: {row['foreground']} on {row['background']} ({row['contrast']}:1)")
+    for theme, result in report["settings_flow"].items():
+        if "error" in result:
+            print(f"Settings flow FAILED ({theme}): {result['error']}", file=sys.stderr)
+            exit_code = 1
+        else:
+            print(f"Settings flow PASSED ({theme}): {result['result']}")
     if args.fail_on_error:
         ov1280 = report["overflow"]["desktop_1280"]
         ov360 = report["overflow"]["mobile_360"]
@@ -1049,6 +1141,8 @@ def main() -> int:
             or report["page_errors"]
             or report["failed_requests"]
             or has_overflow
+            or any(v.get("embed", {}).get("found") is False for v in (ov1280, ov360))
+            or any(row["active"] and row["contrast"] < row["minimum"] for rows in report["mobile_tiles"].values() for row in rows)
         ):
             print("Audit FAILED (--fail-on-error triggered).", file=sys.stderr)
             exit_code = 1
@@ -1061,4 +1155,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

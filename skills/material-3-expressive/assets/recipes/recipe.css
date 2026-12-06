@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  font: 1rem/1.5 var(--md-ref-typeface-plain);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+}
+main { max-width: 36rem; margin: auto; padding: 16px; }
+h1, h2 { font-family: var(--md-ref-typeface-brand); }
+.m3e-card { inline-size: 100%; margin-block: 12px; }
+.m3e-sheet label, .m3e-sheet output { vertical-align: middle; }
+.m3e-sheet h2 { margin-block-start: 0; }
+#level-value { font-variant-numeric: tabular-nums; }
