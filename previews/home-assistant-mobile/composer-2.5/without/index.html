@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Home — Smart Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0..200" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+<script src="../../../../preview-storage.js"></script>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="top-app-bar">
+      <div class="top-app-bar__leading">
+        <span class="greeting" id="greeting">Good evening</span>
+        <h1 class="home-title">Oak Street</h1>
+      </div>
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+        <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+      </button>
+    </header>
+
+    <section class="weather-chip" aria-label="Weather">
+      <span class="material-symbols-rounded weather-chip__icon">partly_cloudy_day</span>
+      <div class="weather-chip__text">
+        <span class="weather-chip__temp">68°</span>
+        <span class="weather-chip__detail">Partly cloudy · 4 devices on</span>
+      </div>
+    </section>
+
+    <section class="scenes" aria-label="Scenes">
+      <h2 class="section-label">Scenes</h2>
+      <div class="scene-row">
+        <button type="button" class="scene-pill" data-scene="movie">
+          <span class="material-symbols-rounded">movie</span>
+          Movie
+        </button>
+        <button type="button" class="scene-pill" data-scene="focus">
+          <span class="material-symbols-rounded">self_improvement</span>
+          Focus
+        </button>
+        <button type="button" class="scene-pill" data-scene="away">
+          <span class="material-symbols-rounded">directions_walk</span>
+          Away
+        </button>
+        <button type="button" class="scene-pill" data-scene="night">
+          <span class="material-symbols-rounded">bedtime</span>
+          Night
+        </button>
+      </div>
+    </section>
+
+    <section class="rooms" aria-label="Rooms">
+      <h2 class="section-label">Living room</h2>
+      <div class="entity-grid">
+        <button type="button" class="entity-card entity-card--hero" data-entity="light-living" data-type="light" aria-haspopup="dialog">
+          <div class="entity-card__glow"></div>
+          <span class="material-symbols-rounded entity-card__icon filled">lightbulb</span>
+          <span class="entity-card__name">Floor lamp</span>
+          <span class="entity-card__state" data-state-for="light-living">On · 72%</span>
+        </button>
+        <button type="button" class="entity-card" data-entity="thermostat" data-type="thermostat" aria-haspopup="dialog">
+          <span class="material-symbols-rounded entity-card__icon">thermostat</span>
+          <span class="entity-card__name">Thermostat</span>
+          <span class="entity-card__state" data-state-for="thermostat">Heat · 70°</span>
+        </button>
+        <button type="button" class="entity-card" data-entity="fan" data-type="fan" aria-haspopup="dialog">
+          <span class="material-symbols-rounded entity-card__icon">mode_fan</span>
+          <span class="entity-card__name">Ceiling fan</span>
+          <span class="entity-card__state" data-state-for="fan">Medium</span>
+        </button>
+        <button type="button" class="entity-card" data-entity="speaker" data-type="speaker" aria-haspopup="dialog">
+          <span class="material-symbols-rounded entity-card__icon">speaker</span>
+          <span class="entity-card__name">Sonos</span>
+          <span class="entity-card__state" data-state-for="speaker">Playing</span>
+        </button>
+      </div>
+
+      <h2 class="section-label">Bedroom</h2>
+      <div class="entity-grid entity-grid--compact">
+        <button type="button" class="entity-card entity-card--tall" data-entity="light-bedroom" data-type="light" aria-haspopup="dialog">
+          <span class="material-symbols-rounded entity-card__icon">bed</span>
+          <span class="entity-card__name">Bedside</span>
+          <span class="entity-card__state" data-state-for="light-bedroom">Off</span>
+        </button>
+        <button type="button" class="entity-card entity-card--tall" data-entity="lock" data-type="lock" aria-haspopup="dialog">
+          <span class="material-symbols-rounded entity-card__icon">lock</span>
+          <span class="entity-card__name">Front door</span>
+          <span class="entity-card__state" data-state-for="lock">Locked</span>
+        </button>
+        <button type="button" class="entity-card entity-card--tall" data-entity="light-kitchen" data-type="light" aria-haspopup="dialog">
+          <span class="material-symbols-rounded entity-card__icon">countertops</span>
+          <span class="entity-card__name">Kitchen</span>
+          <span class="entity-card__state" data-state-for="light-kitchen">On · 45%</span>
+        </button>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <button type="button" class="bottom-nav__item bottom-nav__item--active" aria-current="page">
+        <span class="material-symbols-rounded filled">home</span>
+        Home
+      </button>
+      <button type="button" class="bottom-nav__item">
+        <span class="material-symbols-rounded">dashboard</span>
+        Areas
+      </button>
+      <button type="button" class="bottom-nav__item">
+        <span class="material-symbols-rounded">history</span>
+        Activity
+      </button>
+    </nav>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <dialog class="sheet" id="controlSheet" aria-labelledby="sheetTitle">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <header class="sheet__header">
+      <button type="button" class="icon-btn sheet__close" id="sheetClose" aria-label="Close">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+      <div class="sheet__titles">
+        <h2 id="sheetTitle" class="sheet__title">Entity</h2>
+        <p class="sheet__subtitle" id="sheetSubtitle">Room</p>
+      </div>
+    </header>
+    <div class="sheet__body" id="sheetBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script defer src="./app.js"></script>
+<link rel="stylesheet" href="../../../../fonts/embedded.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="m3e-title-row">
+      <h1>Home</h1>
+      <button type="button" class="m3e-icon-button" id="appearance" aria-label="Switch to dark theme">
+        <span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section class="section" aria-labelledby="scenes-heading">
+      <h2 id="scenes-heading" class="section-heading">Scenes</h2>
+      <div class="m3e-standard-group scene-group" role="group" aria-labelledby="scenes-heading">
+        <button type="button" class="m3e-button scene-button" data-scene="morning" aria-pressed="false">
+          <span class="m3e-symbol" data-icon="wb_sunny" aria-hidden="true"></span>
+          <span>Morning</span>
+        </button>
+        <button type="button" class="m3e-button scene-button" data-scene="evening" aria-pressed="false">
+          <span class="m3e-symbol" data-icon="bedtime" aria-hidden="true"></span>
+          <span>Evening</span>
+        </button>
+        <button type="button" class="m3e-button scene-button" data-scene="away" aria-pressed="false">
+          <span class="m3e-symbol" data-icon="door_front" aria-hidden="true"></span>
+          <span>Away</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="climate-heading">
+      <h2 id="climate-heading" class="section-heading">Climate</h2>
+      <button type="button" class="m3e-card climate-card" id="tile-thermostat" data-entity="thermostat" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+        <div class="climate-header">
+          <span class="climate-title-wrap">
+            <span class="m3e-symbol" data-icon="thermostat" aria-hidden="true"></span>
+            <span class="m3e-card-title">Thermostat</span>
+          </span>
+          <span class="climate-mode-label" id="climate-mode-pill">Heat</span>
+        </div>
+        <div class="climate-readings">
+          <span class="climate-current" id="climate-current">71°F</span>
+          <dl class="climate-metrics">
+            <div>
+              <dt>Target</dt>
+              <dd id="climate-target">72°F</dd>
+            </div>
+            <div>
+              <dt>Humidity</dt>
+              <dd id="climate-humidity">44%</dd>
+            </div>
+          </dl>
+        </div>
+      </button>
+    </section>
+
+    <section class="section" aria-labelledby="lights-heading">
+      <h2 id="lights-heading" class="section-heading">Lights</h2>
+      <div class="entity-grid">
+        <button type="button" class="m3e-card entity-tile" id="tile-light-living" data-entity="light-living" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="lightbulb" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Living Room</span>
+          <span class="m3e-card-supporting" id="status-light-living">On · 75%</span>
+        </button>
+
+        <button type="button" class="m3e-card entity-tile" id="tile-light-kitchen" data-entity="light-kitchen" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="lightbulb" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Kitchen</span>
+          <span class="m3e-card-supporting" id="status-light-kitchen">On · 100%</span>
+        </button>
+
+        <button type="button" class="m3e-card entity-tile" id="tile-light-bedroom" data-entity="light-bedroom" data-variant="elevated" data-active="false" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="bedtime" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Bedroom</span>
+          <span class="m3e-card-supporting" id="status-light-bedroom">Off</span>
+        </button>
+
+        <button type="button" class="m3e-card entity-tile" id="tile-light-desk" data-entity="light-desk" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="desk" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Desk Lamp</span>
+          <span class="m3e-card-supporting" id="status-light-desk">On · 60%</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="household-heading">
+      <h2 id="household-heading" class="section-heading">Household</h2>
+      <div class="entity-grid">
+        <button type="button" class="m3e-card entity-tile" id="tile-lock-front" data-entity="lock-front" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="lock" id="icon-lock-front" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Front Door</span>
+          <span class="m3e-card-supporting" id="status-lock-front">Locked</span>
+        </button>
+
+        <button type="button" class="m3e-card entity-tile" id="tile-speaker-living" data-entity="speaker-living" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="volume_up" id="icon-speaker-living" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Speaker</span>
+          <span class="m3e-card-supporting" id="status-speaker-living">Playing · 45%</span>
+        </button>
+
+        <button type="button" class="m3e-card entity-tile" id="tile-blinds-living" data-entity="blinds-living" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="blinds" id="icon-blinds-living" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Blinds</span>
+          <span class="m3e-card-supporting" id="status-blinds-living">Open · 65%</span>
+        </button>
+
+        <button type="button" class="m3e-card entity-tile" id="tile-purifier-living" data-entity="purifier-living" data-variant="elevated" data-active="true" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="entity-tile-top">
+            <span class="m3e-symbol" data-icon="air" id="icon-purifier-living" aria-hidden="true"></span>
+          </span>
+          <span class="m3e-card-title">Air Purifier</span>
+          <span class="m3e-card-supporting" id="status-purifier-living">Auto · 8 µg/m³</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="m3e-sheet" id="entity-sheet" aria-labelledby="sheet-title">
+    <button type="button" class="m3e-sheet-grip" id="sheet-grip" aria-label="Close control sheet"></button>
+    <header class="sheet-header">
+      <span class="sheet-title-wrap">
+        <span class="m3e-symbol" id="sheet-icon" data-icon="lightbulb" aria-hidden="true"></span>
+        <h2 id="sheet-title">Entity</h2>
+      </span>
+      <button type="button" class="m3e-icon-button sheet-close" id="sheet-close" aria-label="Close">
+        <span class="m3e-symbol" data-icon="close" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Light Control Panel -->
+    <div class="sheet-panel" data-panel="light" hidden>
+      <label class="switch-row">
+        <span>Power</span>
+        <span class="m3e-switch">
+          <input id="light-power" type="checkbox" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+
+      <div class="control-block">
+        <div class="control-label-row">
+          <label for="light-brightness">Brightness</label>
+          <output id="light-brightness-out" for="light-brightness">75%</output>
+        </div>
+        <div class="m3e-slider" data-size="m">
+          <input id="light-brightness" type="range" min="1" max="100" step="1" value="75">
+          <div class="m3e-slider-rail" aria-hidden="true">
+            <span class="m3e-slider-active"></span>
+            <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+            <span class="m3e-slider-handle"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-label-row">
+          <label for="light-warmth">Color temperature</label>
+          <output id="light-warmth-out" for="light-warmth">2900K</output>
+        </div>
+        <div class="m3e-slider" data-size="s">
+          <input id="light-warmth" type="range" min="2200" max="6500" step="100" value="2900">
+          <div class="m3e-slider-rail" aria-hidden="true">
+            <span class="m3e-slider-active"></span>
+            <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+            <span class="m3e-slider-handle"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thermostat Control Panel -->
+    <div class="sheet-panel" data-panel="thermostat" hidden>
+      <div class="thermostat-dial">
+        <button type="button" class="m3e-icon-button" id="thermo-down" aria-label="Decrease target temperature">
+          <span class="m3e-symbol" data-icon="remove" aria-hidden="true"></span>
+        </button>
+        <div class="thermostat-dial-readout">
+          <output id="thermo-target-out" for="thermo-target">72°F</output>
+          <span class="thermostat-ambient" id="thermo-ambient-readout">Indoor 71°F · 44%</span>
+        </div>
+        <button type="button" class="m3e-icon-button" id="thermo-up" aria-label="Increase target temperature">
+          <span class="m3e-symbol" data-icon="add" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="control-block">
+        <div class="control-label-row">
+          <label for="thermo-target">Target temperature</label>
+          <output id="thermo-slider-out" for="thermo-target">72°F</output>
+        </div>
+        <div class="m3e-slider" data-size="l">
+          <input id="thermo-target" type="range" min="60" max="82" step="1" value="72">
+          <div class="m3e-slider-rail" aria-hidden="true">
+            <span class="m3e-slider-active"></span>
+            <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+            <span class="m3e-slider-handle"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <span class="control-group-label" id="thermo-mode-label">Mode</span>
+        <div class="m3e-connected-group" role="radiogroup" aria-labelledby="thermo-mode-label">
+          <label class="m3e-choice"><input type="radio" name="thermo-mode" value="heat">Heat</label>
+          <label class="m3e-choice"><input type="radio" name="thermo-mode" value="cool">Cool</label>
+          <label class="m3e-choice"><input type="radio" name="thermo-mode" value="auto">Auto</label>
+          <label class="m3e-choice"><input type="radio" name="thermo-mode" value="off">Off</label>
+        </div>
+      </div>
+
+      <label class="switch-row">
+        <span>Eco preset</span>
+        <span class="m3e-switch">
+          <input id="thermo-eco" type="checkbox" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Lock Control Panel -->
+    <div class="sheet-panel" data-panel="lock" hidden>
+      <label class="switch-row">
+        <span id="lock-state-label">Locked</span>
+        <span class="m3e-switch">
+          <input id="lock-locked" type="checkbox" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+
+      <label class="switch-row">
+        <span>Auto-lock after 5 min</span>
+        <span class="m3e-switch">
+          <input id="lock-autolock" type="checkbox" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Speaker Control Panel -->
+    <div class="sheet-panel" data-panel="speaker" hidden>
+      <div class="speaker-transport">
+        <button type="button" class="m3e-button" id="speaker-play">
+          <span class="m3e-symbol" id="speaker-play-icon" data-icon="pause" aria-hidden="true"></span>
+          <span id="speaker-play-text">Pause</span>
+        </button>
+      </div>
+
+      <div class="control-block">
+        <div class="control-label-row">
+          <label for="speaker-volume">Volume</label>
+          <output id="speaker-volume-out" for="speaker-volume">45%</output>
+        </div>
+        <div class="m3e-slider" data-size="m">
+          <input id="speaker-volume" type="range" min="0" max="100" step="1" value="45">
+          <div class="m3e-slider-rail" aria-hidden="true">
+            <span class="m3e-slider-active"></span>
+            <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+            <span class="m3e-slider-handle"></span>
+          </div>
+        </div>
+      </div>
+
+      <label class="switch-row">
+        <span>Mute</span>
+        <span class="m3e-switch">
+          <input id="speaker-mute" type="checkbox" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Blinds Control Panel -->
+    <div class="sheet-panel" data-panel="blinds" hidden>
+      <label class="switch-row">
+        <span id="blinds-state-label">Open</span>
+        <span class="m3e-switch">
+          <input id="blinds-open" type="checkbox" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+
+      <div class="control-block">
+        <div class="control-label-row">
+          <label for="blinds-position">Position</label>
+          <output id="blinds-position-out" for="blinds-position">65%</output>
+        </div>
+        <div class="m3e-slider" data-size="m">
+          <input id="blinds-position" type="range" min="0" max="100" step="1" value="65">
+          <div class="m3e-slider-rail" aria-hidden="true">
+            <span class="m3e-slider-active"></span>
+            <span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span>
+            <span class="m3e-slider-handle"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Air Purifier Control Panel -->
+    <div class="sheet-panel" data-panel="purifier" hidden>
+      <label class="switch-row">
+        <span>Power</span>
+        <span class="m3e-switch">
+          <input id="purifier-power" type="checkbox" role="switch">
+          <span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span>
+        </span>
+      </label>
+
+      <div class="control-block">
+        <span class="control-group-label" id="purifier-speed-label">Fan speed</span>
+        <div class="m3e-connected-group" role="radiogroup" aria-labelledby="purifier-speed-label">
+          <label class="m3e-choice"><input type="radio" name="purifier-speed" value="low">Low</label>
+          <label class="m3e-choice"><input type="radio" name="purifier-speed" value="auto">Auto</label>
+          <label class="m3e-choice"><input type="radio" name="purifier-speed" value="high">High</label>
+        </div>
+      </div>
+
+      <dl class="purifier-metrics">
+        <div>
+          <dt>PM2.5</dt>
+          <dd id="purifier-pm25">8 µg/m³</dd>
+        </div>
+        <div>
+          <dt>Filter</dt>
+          <dd>86%</dd>
+        </div>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>

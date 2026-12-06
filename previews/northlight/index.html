@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlight Coffee Roasters — Tasting flights</title>
+<link rel="stylesheet" href="./m3e-tokens.css"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./m3e-components.css"><link rel="stylesheet" href="./styles.css">
+<script defer src="./m3e-ui.js"></script><script defer src="./app.js"></script>
+<link rel="stylesheet" href="../../fonts/embedded.css">
+</head>
+<body><main class="page">
+<header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true">N</span><span>Northlight<br>coffee roasters</span></div><button type="button" id="appearance" class="m3e-icon-button" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
+<section class="hero"><div class="hero-copy"><h1>Seasonal<br>tasting flights<span class="period">.</span></h1><button type="button" class="m3e-button reserve" id="choose">Reserve a tasting flight <span class="m3e-symbol" data-icon="arrow_forward" aria-hidden="true"></span></button></div><div class="art" role="img" aria-label="Illustration of three cups of coffee viewed from above"><div class="art-inner"><span class="cup cup-one"></span><span class="cup cup-two"></span><span class="cup cup-three"></span></div></div></section>
+<fieldset class="options"><legend>Choose your flight</legend><div class="flight-grid">
+<label class="flight"><input type="radio" name="flight" value="Bright & lively" checked><span class="flight-top"><span class="flight-name">Bright &amp; lively</span><span class="check" aria-hidden="true"><span class="m3e-symbol" data-icon="check"></span></span></span><span class="notes">Citrus · stone fruit · floral</span><span class="flight-bottom"><span>Light roast</span><span>$18</span></span></label>
+<label class="flight"><input type="radio" name="flight" value="Sweet & balanced"><span class="flight-top"><span class="flight-name">Sweet &amp; balanced</span><span class="check" aria-hidden="true"><span class="m3e-symbol" data-icon="check"></span></span></span><span class="notes">Caramel · red apple · almond</span><span class="flight-bottom"><span>Medium roast</span><span>$18</span></span></label>
+<label class="flight"><input type="radio" name="flight" value="Deep & comforting"><span class="flight-top"><span class="flight-name">Deep &amp; comforting</span><span class="check" aria-hidden="true"><span class="m3e-symbol" data-icon="check"></span></span></span><span class="notes">Dark chocolate · hazelnut · spice</span><span class="flight-bottom"><span>Dark roast</span><span>$18</span></span></label>
+</div></fieldset>
+<dialog class="m3e-dialog" aria-labelledby="dialog-title"><form id="booking"><h2 id="dialog-title">Reserve a tasting flight</h2><p class="selected-flight">Flight: <strong id="selected-flight"></strong></p><label>Name<input name="name" required autocomplete="name"></label><label>Date<input name="date" type="date" required></label><label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><p class="demo-note">Demo only: no reservation will be sent.</p><div class="actions"><button class="m3e-button secondary" type="button" id="cancel">Cancel</button><button class="m3e-button" type="submit">Confirm</button></div></form></dialog><output id="confirmation" aria-live="polite"></output>
+</main></body></html>

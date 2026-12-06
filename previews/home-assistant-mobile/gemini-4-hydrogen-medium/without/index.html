@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Maple House · Smart Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+<script src="../../../../preview-storage.js"></script>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-shell" id="phoneShell">
+      <!-- Top App Bar -->
+      <header class="top-bar">
+        <div class="top-bar__title-group">
+          <div class="home-badge">
+            <span class="material-symbols-rounded home-badge__icon" aria-hidden="true">home_iot_device</span>
+            <span class="home-badge__text">Home Assistant</span>
+          </div>
+          <h1 class="top-bar__heading">Maple House</h1>
+          <p class="top-bar__subtitle" id="homeSummary">3 lights on · 21.5°C · Front door locked</p>
+        </div>
+        <div class="top-bar__actions">
+          <button
+            type="button"
+            class="icon-btn icon-btn--tonal"
+            id="themeToggle"
+            aria-label="Toggle light and dark theme"
+            title="Toggle light/dark mode"
+          >
+            <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Dashboard -->
+      <main class="dashboard" id="dashboard">
+        <!-- Room Filter Chips -->
+        <section class="chip-strip" aria-label="Filter by room">
+          <button type="button" class="filter-chip is-active" data-room="all">All</button>
+          <button type="button" class="filter-chip" data-room="Living Room">Living Room</button>
+          <button type="button" class="filter-chip" data-room="Kitchen">Kitchen</button>
+          <button type="button" class="filter-chip" data-room="Bedroom">Bedroom</button>
+          <button type="button" class="filter-chip" data-room="Entry">Entry</button>
+        </section>
+
+        <!-- Scenes Section -->
+        <section class="section" aria-labelledby="scenesHeading">
+          <div class="section__header">
+            <h2 class="section__title" id="scenesHeading">Scenes</h2>
+            <span class="section__meta" id="activeSceneLabel">Custom</span>
+          </div>
+          <div class="scenes-grid" id="scenesGrid"></div>
+        </section>
+
+        <!-- Climate Hero Card -->
+        <section class="section" aria-labelledby="climateHeading">
+          <div class="section__header">
+            <h2 class="section__title" id="climateHeading">Climate</h2>
+            <span class="section__meta">Nest Thermostat</span>
+          </div>
+          <div id="climateContainer"></div>
+        </section>
+
+        <!-- Lights Grid -->
+        <section class="section" aria-labelledby="lightsHeading">
+          <div class="section__header">
+            <h2 class="section__title" id="lightsHeading">Lights</h2>
+            <button type="button" class="text-btn" id="allLightsOffBtn">Turn all off</button>
+          </div>
+          <div class="entity-grid" id="lightsGrid"></div>
+        </section>
+
+        <!-- Household Entities -->
+        <section class="section" aria-labelledby="entitiesHeading">
+          <div class="section__header">
+            <h2 class="section__title" id="entitiesHeading">Devices &amp; Security</h2>
+            <span class="section__meta" id="devicesMeta">4 active</span>
+          </div>
+          <div class="entity-grid" id="devicesGrid"></div>
+        </section>
+      </main>
+
+      <!-- M3 Snackbar -->
+      <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+        <span class="snackbar__text" id="snackbarText"></span>
+      </div>
+
+      <!-- Entity Control Overlay (M3 Expressive Modal Bottom Sheet) -->
+      <div class="sheet-scrim" id="sheetScrim" aria-hidden="true"></div>
+      <section
+        class="control-sheet"
+        id="controlSheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheetTitle"
+        aria-hidden="true"
+      >
+        <div class="sheet-handle-bar">
+          <div class="sheet-handle"></div>
+        </div>
+        <div class="sheet-header">
+          <div class="sheet-header__identity">
+            <div class="sheet-avatar" id="sheetAvatar">
+              <span class="material-symbols-rounded" id="sheetIcon">lightbulb</span>
+            </div>
+            <div>
+              <h2 class="sheet-title" id="sheetTitle">Entity</h2>
+              <p class="sheet-subtitle" id="sheetSubtitle">Room · State</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="icon-btn icon-btn--surface"
+            id="sheetCloseBtn"
+            aria-label="Close control overlay"
+          >
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

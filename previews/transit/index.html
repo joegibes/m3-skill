@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Union Station departures</title>
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script defer src="./app.js"></script>
+<link rel="stylesheet" href="../../fonts/embedded.css">
+</head>
+<body>
+  <main class="board">
+    <header class="m3e-title-row"><h1>Union Station</h1><button type="button" id="appearance" class="m3e-icon-button" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
+    <section aria-labelledby="departures-title">
+      <div class="heading"><h2 id="departures-title">Departures</h2><span>Sample timetable</span></div>
+      <div class="m3e-connected-group modes" role="radiogroup" aria-label="Departure mode">
+        <label class="m3e-choice"><input type="radio" name="mode" value="rail" checked><span class="m3e-symbol" data-icon="train" aria-hidden="true"></span>Rail</label>
+        <label class="m3e-choice"><input type="radio" name="mode" value="bus"><span class="m3e-symbol" data-icon="directions_bus" aria-hidden="true"></span>Bus</label>
+      </div>
+      <div id="departures" class="departures" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

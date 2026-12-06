@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f6fd">
+  <title>At Home · Smart home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+<script src="../../../../preview-storage.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M9 14.6V6a3 3 0 0 1 6 0v8.6a5 5 0 1 1-6 0Z"/><path d="M12 10v7"/><circle cx="12" cy="18" r="1"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6c0-1.8-3-2.6-3-6a6 6 0 1 1 12 0c0 3.4-3 4.2-3 6Z"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M10.3 11a5.6 5.6 0 0 1-.1-6.8c2-2.8 5.2-.9 5.2 1.6 0 1.8-1 3.6-2.3 4.5m.9 1.8a5.6 5.6 0 0 1 5.9 3.2c1.4 3.2-1.8 5.1-4 3.8a6 6 0 0 1-3.3-5.1m-2.1-.3a5.6 5.6 0 0 1-5.8 3.5c-3.4-.4-3.4-4.1-1.2-5.4a6 6 0 0 1 6.5-.3"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14.5" r="3"/><path d="M12 7h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 7.5-2m-3.5 9v3"/></symbol>
+    <symbol id="i-movie" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="m10 9 5 2.5-5 2.5V9zm-2 12h8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9m-5-7a9 9 0 1 0 10 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  </svg>
+
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>At Home</div>
+      <button class="theme-button" id="theme-button" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="welcome">
+      <h1>Home sweet home<span>.</span></h1>
+      <p><span class="status-dot"></span><span id="home-status"></span></p>
+    </div>
+
+    <button class="climate entity" data-entity="climate" type="button">
+      <span class="climate-art" aria-hidden="true"><i class="orbit orbit-one"></i><i class="orbit orbit-two"></i><i class="orbit orbit-three"></i><i class="climate-sun"></i><i class="climate-hill"></i><i class="climate-house"></i><i class="climate-window"></i></span>
+      <span class="climate-copy">
+        <span class="climate-label"><svg class="icon" aria-hidden="true"><use href="#i-temp"/></svg> Thermostat</span>
+        <span class="climate-temperature">22<span>°</span></span>
+        <span id="climate-detail" class="climate-detail"></span>
+      </span>
+      <span class="climate-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </button>
+
+    <section class="devices" aria-labelledby="devices-title">
+      <h2 id="devices-title">Devices</h2>
+      <div class="room-filters" role="group" aria-label="Filter devices by room">
+        <button type="button" data-room="All" aria-pressed="true">All rooms</button>
+        <button type="button" data-room="Living" aria-pressed="false">Living</button>
+        <button type="button" data-room="Bedroom" aria-pressed="false">Bedroom</button>
+        <button type="button" data-room="Entry" aria-pressed="false">Entry</button>
+      </div>
+      <div id="device-grid" class="device-grid"></div>
+    </section>
+
+    <section class="scenes" aria-labelledby="scenes-title">
+      <h2 id="scenes-title">Scenes</h2>
+      <div class="scene-grid">
+        <button class="scene" type="button" data-scene="Morning" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>Morning</span></button>
+        <button class="scene" type="button" data-scene="Movie night" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-movie"/></svg><span>Movie night</span></button>
+        <button class="scene" type="button" data-scene="Goodnight" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span>Goodnight</span></button>
+      </div>
+      <span class="visually-hidden" role="status" id="scene-status"></span>
+    </section>
+  </main>
+
+  <dialog class="control-sheet" id="control-sheet" aria-labelledby="sheet-title">
+    <div class="grab-handle" aria-hidden="true"></div>
+    <header class="sheet-header">
+      <span class="sheet-icon" id="sheet-icon"></span>
+      <div><p id="sheet-room"></p><h2 id="sheet-title"></h2></div>
+      <button type="button" id="sheet-close" class="theme-button" aria-label="Close controls"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div id="sheet-controls" class="sheet-controls"></div>
+  </dialog>
+</body>
+</html>

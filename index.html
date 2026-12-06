@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All-in-One Interactive Previews</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./fonts/embedded.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script defer src="./demos-manifest.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1>All-in-One Interactive Previews</h1></div>
+    <button type="button" class="m3e-icon-button" id="appearance" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button>
+  </header>
+  <div class="layout">
+    <aside>
+      <label class="mobile-library picker"><span class="m3e-symbol" data-icon="view_carousel" aria-hidden="true"></span>
+        <select id="mobile-demo" aria-label="Choose a demo"></select><span class="caret" aria-hidden="true"></span></label>
+      <nav id="library" aria-label="Demo library"></nav>
+    </aside>
+    <main>
+      <div class="heading"><h2 id="title">Home Assistant Mobile</h2>
+        <div class="m3e-connected-group switches" id="modes" role="group" aria-label="Preview layout"></div></div>
+      <div class="toolbar">
+        <div class="model-pickers">
+        <label class="model picker" id="model-control"><span class="m3e-symbol" data-icon="neurology" aria-hidden="true"></span>
+          <select id="model" aria-label="Model"></select><span class="caret" aria-hidden="true"></span></label>
+        <label class="model picker" id="comparison-model-control" hidden><span class="m3e-symbol" data-icon="compare_arrows" aria-hidden="true"></span>
+          <select id="comparison-model" aria-label="Right preview model"></select><span class="caret" aria-hidden="true"></span></label>
+        </div>
+        <div class="m3e-connected-group switches" id="viewport" role="group" aria-label="Viewport"></div>
+      </div>
+      <div class="single-arms m3e-connected-group" id="arms" role="group" aria-label="Skill version" hidden></div>
+      <div class="panes" id="panes"></div><p role="status" id="status" hidden></p>
+    </main>
+  </div>
+  <template id="pane">
+    <section class="pane">
+      <header class="pane-header"><div class="pane-title">
+        <label class="arm-picker picker"><select aria-label="Skill version"></select><span class="caret" aria-hidden="true"></span></label>
+        <span class="dimension"></span></div>
+        <div class="actions"><button class="m3e-icon-button reload" aria-label="Reload preview" title="Reload preview"><span class="m3e-symbol" data-icon="refresh" aria-hidden="true"></span></button>
+        <a class="m3e-icon-button external" target="_blank" rel="noopener" aria-label="Open full screen in a new tab" title="Open full screen in a new tab"><span class="m3e-symbol" data-icon="open_in_new" aria-hidden="true"></span></a></div>
+      </header>
+      <div class="canvas"><div class="device"><iframe title="Live demo"></iframe></div></div>
+    </section>
+  </template>
+</body>
+</html>

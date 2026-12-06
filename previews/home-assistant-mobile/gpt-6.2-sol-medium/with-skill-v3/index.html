@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Home · Smart home dashboard</title>
+  <link rel="stylesheet" href="./m3e-tokens.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./m3e-components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./m3e-ui.js"></script>
+  <script defer src="./app.js"></script>
+<link rel="stylesheet" href="../../../../fonts/embedded.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="m3e-title-row heading">
+      <h1>Home</h1>
+      <button class="m3e-icon-button" type="button" id="appearance" aria-label="Switch to dark theme">
+        <span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="m3e-pane dashboard-pane">
+      <div class="group">
+        <button class="m3e-card climate" type="button" data-entity="climate" aria-haspopup="dialog" aria-controls="entity-sheet">
+          <span class="climate-details">
+            <span class="climate-icon"><span class="m3e-symbol" data-icon="thermostat" aria-hidden="true"></span></span>
+            <span class="m3e-card-title">Thermostat</span>
+            <span class="climate-target" id="climate-target"></span>
+            <span class="climate-status" id="climate-status"></span>
+          </span>
+          <span class="dial">
+            <span class="dial-track" aria-hidden="true"></span>
+            <span class="dial-ticks" aria-hidden="true"></span>
+            <span class="dial-marker" aria-hidden="true"></span>
+            <span class="dial-reading">
+              <span class="dial-value"><span id="temperature"></span><span class="dial-unit">°F</span></span>
+              <span class="dial-label">Indoors</span>
+            </span>
+          </span>
+          <span class="m3e-symbol climate-arrow" data-icon="chevron_right" aria-hidden="true"></span>
+        </button>
+
+        <section aria-labelledby="scenes-heading">
+          <h2 class="section-title" id="scenes-heading">Scenes</h2>
+          <div class="scene-grid">
+            <button class="m3e-card scene" type="button" data-entity="morning" aria-haspopup="dialog" aria-controls="entity-sheet">
+              <span class="m3e-symbol" data-icon="wb_twilight" aria-hidden="true"></span>
+              <span>Morning</span><span class="m3e-symbol scene-check" data-icon="check" aria-hidden="true"></span>
+            </button>
+            <button class="m3e-card scene" type="button" data-entity="unwind" aria-haspopup="dialog" aria-controls="entity-sheet">
+              <span class="m3e-symbol" data-icon="weekend" aria-hidden="true"></span>
+              <span>Unwind</span><span class="m3e-symbol scene-check" data-icon="check" aria-hidden="true"></span>
+            </button>
+            <button class="m3e-card scene" type="button" data-entity="goodnight" aria-haspopup="dialog" aria-controls="entity-sheet">
+              <span class="m3e-symbol" data-icon="bedtime" aria-hidden="true"></span>
+              <span>Goodnight</span><span class="m3e-symbol scene-check" data-icon="check" aria-hidden="true"></span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="group">
+        <section aria-labelledby="lights-heading">
+          <div class="section-heading">
+            <h2 class="section-title" id="lights-heading">Lights</h2>
+            <span class="light-count" id="light-count"></span>
+          </div>
+          <div class="light-grid" id="lights"></div>
+        </section>
+        <section aria-labelledby="household-heading">
+          <h2 class="section-title" id="household-heading">Household</h2>
+          <div class="m3e-row-group" id="household"></div>
+        </section>
+      </div>
+    </div>
+
+    <template id="light-card">
+      <button class="m3e-card light-card" type="button" data-active-role="tertiary" aria-haspopup="dialog" aria-controls="entity-sheet">
+        <span class="device-icon"><span class="m3e-symbol" aria-hidden="true"></span></span>
+        <span class="m3e-symbol card-arrow" data-icon="chevron_right" aria-hidden="true"></span>
+        <span class="m3e-card-title"></span>
+        <span class="m3e-card-supporting"></span>
+      </button>
+    </template>
+    <template id="household-row">
+      <button class="m3e-card m3e-action-row household-row" type="button" aria-haspopup="dialog" aria-controls="entity-sheet">
+        <span class="device-icon"><span class="m3e-symbol" aria-hidden="true"></span></span>
+        <span class="m3e-card-title"></span>
+        <span class="m3e-card-supporting"></span>
+        <span class="m3e-symbol" data-icon="chevron_right" aria-hidden="true"></span>
+      </button>
+    </template>
+
+    <dialog class="m3e-sheet entity-sheet" id="entity-sheet" aria-labelledby="entity-title">
+      <div class="sheet-header">
+        <span class="device-icon sheet-icon"><span class="m3e-symbol" id="entity-icon" aria-hidden="true"></span></span>
+        <h2 id="entity-title"></h2>
+        <button class="m3e-icon-button" id="close-sheet" aria-label="Close controls" type="button">
+          <span class="m3e-symbol" data-icon="close" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <label class="control-row power-control" id="power-control">
+        <span id="power-label">Power</span>
+        <span class="m3e-switch"><input type="checkbox" id="power" role="switch" aria-labelledby="power-label"><span class="m3e-switch-track" aria-hidden="true"><span class="m3e-switch-thumb"></span></span></span>
+      </label>
+
+      <div class="sheet-controls" id="light-controls">
+        <div class="range-control">
+          <div class="control-row"><label for="brightness">Brightness</label><output for="brightness" id="brightness-value"></output></div>
+          <input type="range" id="brightness" min="1" max="100" value="65" data-size="m">
+          <div class="range-ends" aria-hidden="true"><span class="m3e-symbol" data-icon="brightness_5"></span><span class="m3e-symbol" data-icon="light_mode"></span></div>
+        </div>
+        <div class="range-control warmth">
+          <div class="control-row"><label for="warmth">Color temperature</label><output for="warmth" id="warmth-value"></output></div>
+          <input type="range" id="warmth" min="2200" max="6500" step="100" value="2700" data-size="m">
+          <div class="range-ends" aria-hidden="true"><span>Warm</span><span>Cool</span></div>
+        </div>
+      </div>
+
+      <div class="sheet-controls" id="climate-controls">
+        <div class="temperature-control">
+          <div><label for="target">Target temperature</label><output for="target" id="target-value"></output></div>
+          <span class="current-reading" id="current-reading"></span>
+          <input type="range" id="target" min="55" max="85" value="72" data-size="m">
+          <div class="range-ends" aria-hidden="true"><span>55 °F</span><span>85 °F</span></div>
+        </div>
+        <fieldset class="control-choices">
+          <legend>Mode</legend>
+          <div class="m3e-connected-group">
+            <label class="m3e-choice"><input type="radio" name="mode" value="heat">Heat</label>
+            <label class="m3e-choice"><input type="radio" name="mode" value="cool">Cool</label>
+            <label class="m3e-choice"><input type="radio" name="mode" value="off">Off</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="sheet-controls" id="fan-controls">
+        <fieldset class="control-choices">
+          <legend>Speed</legend>
+          <div class="m3e-connected-group">
+            <label class="m3e-choice"><input type="radio" name="speed" value="Low">Low</label>
+            <label class="m3e-choice"><input type="radio" name="speed" value="Medium">Medium</label>
+            <label class="m3e-choice"><input type="radio" name="speed" value="High">High</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="sheet-controls" id="scene-controls">
+        <dl class="scene-summary" id="scene-summary"></dl>
+        <button class="m3e-button apply-scene" type="button" id="apply-scene">Activate scene</button>
+      </div>
+    </dialog>
+    <p class="visually-hidden" role="status" id="announcement"></p>
+  </main>
+</body>
+</html>

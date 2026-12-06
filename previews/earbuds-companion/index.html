@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earbuds</title><link rel="stylesheet" href="m3e-tokens.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="m3e-components.css"><link rel="stylesheet" href="styles.css"><script defer src="appearance.js"></script><script defer src="app.js"></script>
+</head>
+<body><main class="app">
+<header class="top"><h1>Earbuds</h1><button id="appearance" class="m3e-icon-button theme" type="button" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button></header>
+<section class="device" aria-label="Device battery levels">
+  <div class="device-head"><div><div class="connection"><span class="dot"></span>Connected</div><h2>Studio Buds</h2></div><div class="device-icon"><span class="m3e-symbol" data-icon="earbuds" aria-hidden="true"></span></div></div>
+  <div class="battery-grid">
+    <div class="battery"><span class="battery-name">Left</span><strong>92<span>%</span></strong><div class="battery-track"><span style="width:92%"></span></div></div>
+    <div class="battery"><span class="battery-name">Right</span><strong>88<span>%</span></strong><div class="battery-track"><span style="width:88%"></span></div></div>
+    <div class="battery"><span class="battery-name">Case</span><strong>64<span>%</span></strong><div class="battery-track"><span style="width:64%"></span></div></div>
+  </div>
+</section>
+<section class="noise" aria-labelledby="noise-title"><div class="noise-heading"><div><h2 id="noise-title">Noise control</h2><p id="mode-description">Reduce the sounds around you</p></div><span class="noise-icon"><span class="m3e-symbol" data-icon="headphones" aria-hidden="true"></span></span></div>
+<fieldset class="modes" aria-label="Noise control mode"><label><input type="radio" name="mode" value="Cancel" checked><span>Cancel</span></label><label><input type="radio" name="mode" value="Off"><span>Off</span></label><label><input type="radio" name="mode" value="Ambient"><span>Ambient</span></label></fieldset>
+<div class="intensity" id="intensity"><div class="intensity-head"><label for="level">Intensity</label><output id="level-value" for="level">70%</output></div><div class="m3e-slider" data-size="xs"><input id="level" type="range" min="0" max="100" step="1" value="70"><div class="m3e-slider-rail" aria-hidden="true"><span class="m3e-slider-active"></span><span class="m3e-slider-inactive"><span class="m3e-slider-stop"></span></span><span class="m3e-slider-handle"></span></div></div><div class="range-labels"><span>Less</span><span>More</span></div></div>
+</section><p class="footnote">Battery levels are shown for each earbud and the case.</p>
+</main></body></html>

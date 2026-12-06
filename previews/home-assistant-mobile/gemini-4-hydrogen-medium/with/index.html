@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedar House — Home Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:GRAD,opsz,wdth,wght@-200..150,8..144,25..151,100..1000&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=swap" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+</head>
+<body>
+  <div class="device-stage">
+    <div class="phone-shell" id="phone-shell">
+      <header class="top-app-bar" id="top-app-bar">
+        <div class="top-app-bar__title-group">
+          <div class="household-avatar" aria-hidden="true">
+            <svg class="clover-clip" viewBox="0 0 40 40" width="38" height="38">
+              <defs>
+                <clipPath id="m3e-clover-mask" clipPathUnits="objectBoundingBox">
+                  <path d="M0.5,0.03 C0.65,0.03,0.72,0.14,0.72,0.28 C0.86,0.28,0.97,0.35,0.97,0.5 C0.97,0.65,0.86,0.72,0.72,0.72 C0.72,0.86,0.65,0.97,0.5,0.97 C0.35,0.97,0.28,0.86,0.28,0.72 C0.14,0.72,0.03,0.65,0.03,0.5 C0.03,0.35,0.14,0.28,0.28,0.28 C0.28,0.14,0.35,0.03,0.5,0.03 Z" />
+                </clipPath>
+              </defs>
+              <rect width="40" height="40" clip-path="url(#m3e-clover-mask)" fill="var(--md-sys-color-primary-container)" />
+            </svg>
+            <span class="material-symbols-rounded household-avatar__icon">home</span>
+          </div>
+          <div>
+            <h1 class="app-title">Cedar House</h1>
+            <p class="app-subtitle" id="home-summary">3 lights on · 71°F inside</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn icon-btn--tonal"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light/dark mode"
+        >
+          <span class="material-symbols-rounded" id="theme-toggle-icon" aria-hidden="true">dark_mode</span>
+        </button>
+      </header>
+
+      <main class="dashboard-scroll" id="dashboard-scroll">
+        <!-- Room Filter (M3E Connected Button Group) -->
+        <section class="section-block" aria-label="Room filter">
+          <div class="connected-group" id="room-filter" role="radiogroup" aria-label="Filter entities by room">
+            <button type="button" class="connected-group__btn is-selected" role="radio" aria-checked="true" data-room="all">
+              <span class="connected-group__check" aria-hidden="true">
+                <span class="material-symbols-rounded">check</span>
+              </span>
+              <span>All</span>
+            </button>
+            <button type="button" class="connected-group__btn" role="radio" aria-checked="false" data-room="living">
+              <span class="connected-group__check" aria-hidden="true">
+                <span class="material-symbols-rounded">check</span>
+              </span>
+              <span>Living</span>
+            </button>
+            <button type="button" class="connected-group__btn" role="radio" aria-checked="false" data-room="bedroom">
+              <span class="connected-group__check" aria-hidden="true">
+                <span class="material-symbols-rounded">check</span>
+              </span>
+              <span>Bedroom</span>
+            </button>
+            <button type="button" class="connected-group__btn" role="radio" aria-checked="false" data-room="kitchen">
+              <span class="connected-group__check" aria-hidden="true">
+                <span class="material-symbols-rounded">check</span>
+              </span>
+              <span>Kitchen</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Scenes (M3E Standard Button Group with +15% neighbor push) -->
+        <section class="section-block" aria-labelledby="scenes-heading">
+          <h2 class="section-heading" id="scenes-heading">Scenes</h2>
+          <div class="scenes-group" id="scenes-group" role="group" aria-label="Quick home scenes">
+            <button type="button" class="scene-btn" data-scene="morning" aria-pressed="false">
+              <span class="material-symbols-rounded scene-btn__icon" aria-hidden="true">wb_sunny</span>
+              <span>Morning</span>
+            </button>
+            <button type="button" class="scene-btn" data-scene="focus" aria-pressed="false">
+              <span class="material-symbols-rounded scene-btn__icon" aria-hidden="true">bolt</span>
+              <span>Focus</span>
+            </button>
+            <button type="button" class="scene-btn" data-scene="movie" aria-pressed="false">
+              <span class="material-symbols-rounded scene-btn__icon" aria-hidden="true">movie</span>
+              <span>Movie</span>
+            </button>
+            <button type="button" class="scene-btn" data-scene="night" aria-pressed="false">
+              <span class="material-symbols-rounded scene-btn__icon" aria-hidden="true">bedtime</span>
+              <span>Night</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Focal Climate Card -->
+        <section class="section-block" aria-labelledby="climate-heading">
+          <h2 class="section-heading" id="climate-heading">Climate</h2>
+          <button type="button" class="climate-hero" id="climate-hero-btn" data-entity-id="thermostat-main">
+            <div class="climate-hero__top">
+              <div class="climate-hero__badge">
+                <span class="material-symbols-rounded is-filled" aria-hidden="true">thermostat</span>
+                <span id="hero-thermostat-mode">Heating to 72°</span>
+              </div>
+              <span class="climate-hero__humidity" id="hero-thermostat-humidity">42% RH</span>
+            </div>
+            <div class="climate-hero__main">
+              <div class="climate-hero__temp-wrap">
+                <span class="climate-hero__temp" id="hero-thermostat-current">71°</span>
+                <span class="climate-hero__name">Living Room Thermostat</span>
+              </div>
+              <div class="climate-hero__target-pill" aria-hidden="true">
+                <span class="climate-hero__target-label">Target</span>
+                <span class="climate-hero__target-val" id="hero-thermostat-target">72°</span>
+              </div>
+            </div>
+            <div class="climate-hero__bar" aria-hidden="true">
+              <div class="climate-hero__bar-fill" id="hero-thermostat-bar"></div>
+            </div>
+          </button>
+        </section>
+
+        <!-- Lights & Household Entities -->
+        <section class="section-block" aria-labelledby="entities-heading">
+          <div class="section-header-row">
+            <h2 class="section-heading" id="entities-heading">Devices</h2>
+            <span class="section-count" id="entities-count">7 devices</span>
+          </div>
+          <div class="entities-grid" id="entities-grid">
+            <!-- Rendered by app.js -->
+          </div>
+        </section>
+      </main>
+
+      <!-- M3E Snackbar -->
+      <div class="snackbar-host" aria-live="polite" aria-atomic="true">
+        <div class="snackbar" id="snackbar" hidden>
+          <span class="snackbar__text" id="snackbar-text"></span>
+          <button type="button" class="snackbar__action" id="snackbar-undo" hidden>Undo</button>
+        </div>
+      </div>
+
+      <!-- M3E Interactive Entity Control Overlay (Bottom Sheet Dialog) -->
+      <dialog class="entity-sheet" id="entity-sheet" aria-labelledby="sheet-title">
+        <div class="entity-sheet__surface">
+          <button type="button" class="sheet-drag-handle" id="sheet-drag-close" aria-label="Close control panel">
+            <span class="sheet-drag-handle__bar" aria-hidden="true"></span>
+          </button>
+
+          <div class="sheet-header">
+            <div class="sheet-header__identity">
+              <div class="sheet-header__icon-wrap" id="sheet-icon-wrap">
+                <span class="material-symbols-rounded is-filled" id="sheet-icon" aria-hidden="true">lightbulb</span>
+              </div>
+              <div>
+                <h2 class="sheet-title" id="sheet-title">Entity Name</h2>
+                <p class="sheet-subtitle" id="sheet-subtitle">Room · Status</p>
+              </div>
+            </div>
+            <button type="button" class="icon-btn icon-btn--standard" id="sheet-close-btn" aria-label="Close">
+              <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="sheet-body" id="sheet-body">
+            <!-- Dynamic entity controls rendered by app.js -->
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
