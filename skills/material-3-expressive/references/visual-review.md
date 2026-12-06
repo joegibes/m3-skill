@@ -12,7 +12,7 @@ uv run "<skill-dir>/scripts/capture-views.py" --file index.html --out "../review
 
 - Read the header, focal card and open sheet in order. Start each with its subject. Delete category eyebrows, subtitles and labels repeating an action or value. Keep the unit beside the reading it qualifies.
 - Trace the focal subject, active items, commands and neutral surfaces in each theme. Check which colors actually appear when the screen opens. A swatch in the theme file only helps when an element uses it.
-- Compare peers with long and short names. Check the first phone viewport and the desktop columns for wasted space, repeated box shapes and symbols that imply an unavailable action. Compare the weakest component to its Material example.
+- Compare peers with long and short names. On desktop, look at the bottom of both columns together. If one runs out halfway down, move a whole group or give the collection a shared row. Compare the weakest control to the upstream example and implementation printed by the initializer. Inspect the same state in each, such as a held switch or a slider at its endpoint.
 
 ## Refine and compare
 
@@ -22,7 +22,8 @@ Make at least one visible improvement from that inspection. Capture the same sta
 
 - Hold and release each kind of control. Inspect an intermediate frame for switch travel, a shape change or a state layer. The [motion sampler](../scripts/check-motion.py) can measure actual shapes, colors and positions.
 - Drag the actual slider to each endpoint. Close the editor and read the resulting value, status and group total. Test each side of any threshold before reporting an activity such as heating or recording.
-- Apply a preset and manually edit a value it controls. Reopen the editor and check the dashboard summary. A retained choice must agree with the stored settings.
+- Apply a preset, edit one of its values and restore that value. A control that claims to recognize matching settings must recognize them again. Compare values in the units exposed to the user. A one-shot command can simply show its effect on the affected items.
+- Follow every secondary setting through to its promised effect. For a sleep timer, start playback, set the timer, advance the browser clock to expiry and verify playback stops. Cancel it and verify playback continues past the original deadline. Keep secondary settings only when their effects work.
 - Watch overlays enter and exit. Start a pointer inside the sheet and release outside. The sheet should stay open. Dismiss from the scrim and repeat the main task after switching themes.
 
 Open the delivered app with its own assets. Link the two reviewed drafts and identify the visible change and the controls exercised.
