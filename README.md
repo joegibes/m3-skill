@@ -14,6 +14,10 @@ Made with Gemini 4 Neon with Antigravity :)
 
 **[Launch the live interactive showcase →](https://joegibes.github.io/m3-skill/)**
 
+<a href="https://joegibes.github.io/m3-skill/">
+  <img src="docs/examples/showcase.png" alt="Interactive Material 3 Expressive showcase comparing Without Skill and With Skill live previews side by side" width="560">
+</a>
+
 Explore and interact with the generated demos directly in your browser (hosted via GitHub Pages):
 
 - **Side-by-side comparisons:** Compare **Without Skill** vs. **With Skill** live in paired panes (with cross-model comparison where available), or switch to single-pane view.
@@ -115,7 +119,7 @@ Explore and interact with the generated demos directly in your browser (hosted v
 
 ## Examples
 
-These are first-pass sites from fresh sessions: Quick Settings and Transit Departures by Gemini 4 Hydrogen Medium, and Northlight Coffee Roasters by GPT-6.1 Terra. Each builder received a product brief and the skill path. The screenshots show the generated pages at 390 × 844.
+These are first-pass sites from fresh sessions: Quick Settings and Transit Departures by Gemini 4 Hydrogen Medium, and Northlight Coffee Roasters by GPT-6.1 Terra. Each builder received a product brief and the skill path. The screenshots show the generated pages at 390 × 844 — **[try all of them live in the interactive showcase →](https://joegibes.github.io/m3-skill/)**
 
 | Quick Settings | Northlight Coffee Roasters | Transit Departures |
 | --- | --- | --- |
