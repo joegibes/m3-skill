@@ -47,7 +47,7 @@ Use [Google’s color tooling](references/color-and-surfaces.md) for every new p
 uv run "<skill-dir>/scripts/compare-themes.py" --file index.html --seed "<source-hex>" --out "../review/color"
 ```
 
-Open the [comparison script’s](scripts/compare-themes.py) contact sheet. Compare the focal area, available commands, active items and idle items in both themes. Give primary, secondary and tertiary distinct jobs across a collection. When unrelated groups share the same fill, change the component assignments or the area of the accent. Install the chosen export as `theme.css`.
+View `../review/color/comparison.png` from the [comparison script](scripts/compare-themes.py). Compare the focal area, available commands, active items and idle items in both themes. Give primary, secondary and tertiary distinct jobs across a collection. When unrelated groups share the same fill, change the component assignments or the area of the accent. Install the chosen export as `theme.css`.
 
 ## 4. Inspect, refine and inspect again
 

@@ -36,7 +36,7 @@ Keep recurring meanings consistent across sections and themes. Inspect several a
 The [offline generator](../scripts/generate-theme.mjs) includes Google's `@material/material-color-utilities@0.4.0` and requires Node.js 20+. It can also emit an individual candidate for a scoped host or framework.
 
 ```sh
-node "<skill-dir>/scripts/generate-theme.mjs" --seed "<source hex>" --scheme "<selected scheme>" --format tailwind --out "./src/m3e-theme.css"
+node "<skill-dir>/scripts/generate-theme.mjs" --seed "<source hex>" --scheme "<selected scheme>" --spec "<selected spec>" --format tailwind --out "./src/m3e-theme.css"
 ```
 
 | Flag | Default | Accepted values and behavior |

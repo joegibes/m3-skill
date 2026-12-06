@@ -156,8 +156,9 @@ def main():
                 shutil.copyfile(item, destination / item.name)
     except (OSError, ValueError, Error) as exc:
         parser.exit(1, f"Theme comparison failed: {exc}\n")
-    print(f"Open {(destination / 'index.html').as_uri()}")
-    print("Choose a scheme and use its CSS file as the app's theme.css.")
+    print(f"Inspect {destination / 'comparison.png'} for all four candidates in light and dark.")
+    print(f"Open {(destination / 'index.html').as_uri()} for the corresponding CSS exports.")
+    print("Copy the chosen CSS file to the app's theme.css. Check the controls inside the open editor in both themes.")
 
 
 if __name__ == "__main__":
