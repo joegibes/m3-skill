@@ -25,6 +25,8 @@ Use the [slider anatomy](sliders.md) even when the control sits inside a wide ca
 
 ## Notification actions
 
+Group ordinary notifications on stepped surfaces. For an unread message, accent the sender or app symbol and clear that emphasis when the message is read. Inspect the whole stack in dark mode before giving a large notification an accent container. Some generated schemes keep that container just as bright in both themes.
+
 Android notifications can offer up to three contextual actions. Use only the actions implemented by this page. Tapping a notification can open its detail view. Avoid a second button with that same outcome. A direct reply reveals a text field inside the notification, moves focus to it, and adds the submitted text to the local conversation. Mark as read changes the read state. An action that promises to open a calendar must show the event. A toast saying a calendar opened leaves that action unfinished. [Android notification actions and direct reply](https://developer.android.com/develop/ui/views/notifications/build-notification) · [Android action layout](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/core/res/res/layout/notification_material_action.xml)
 
 The [runnable inline actions](../assets/recipes/inline-actions.html) use native buttons with a 48px minimum height, intrinsic widths, label-large 14px/20px medium text and a low-emphasis text treatment on the notification surface. Use the existing action row and real event handlers. The 48dp target comes from Android's notification layout; the text treatment is the kit's Material Web adaptation. For baseline Material components use md-text-button. Reserve chips for the chip intents in the component guide.

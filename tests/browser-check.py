@@ -983,13 +983,19 @@ def verify_dashboard(browser: Browser, install: Path, tmp_dir: Path) -> str:
 def verify_inline_actions(browser: Browser, install: Path) -> str:
     with open_html_file(browser, install / "assets/recipes/inline-actions.html", "updates") as (_, session):
         page = session.page
+        page.get_by_role("button", name="Mark as read").click()
+        assert page.locator("#message").get_attribute("data-read") == "true"
+        page.reload()
         page.get_by_role("button", name="Reply").click()
         page.get_by_role("textbox").fill("Reviewed")
         page.get_by_role("button", name="Send").click()
         assert page.locator("#sent").inner_text() == "You: Reviewed"
-        page.get_by_role("button", name="Mark as read").click()
         assert page.locator("#message").get_attribute("data-read") == "true"
         assert not page.locator("#read").is_visible()
+        page.get_by_role("button", name="Reply").click()
+        page.get_by_role("textbox").fill("Sent it")
+        page.get_by_role("button", name="Send").click()
+        assert page.locator("#sent p").all_text_contents() == ["You: Reviewed", "You: Sent it"]
         # A builder may put a font ligature inside an icon already drawn by the kit.
         icon = page.locator("#appearance .m3e-symbol")
         icon.evaluate("el => { el.dataset.icon = 'wifi'; el.textContent = 'wifi' }")

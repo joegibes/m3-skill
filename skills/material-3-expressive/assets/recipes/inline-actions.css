@@ -1,6 +1,12 @@
 .updates-pane #alerts { margin-block-end: 16px; }
-.message { padding: 20px; border-radius: 8px 20px 20px 20px; }
+.message {
+  padding: 20px;
+  border-radius: 8px 20px 20px 20px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
 .message h2 { margin: 0; font: 550 1.5rem/1.2 var(--md-ref-typeface-brand); }
+.message[data-read="false"] h2 { color: var(--md-sys-color-tertiary); font-weight: 700; }
 .message p { margin: 8px 0; }
 .message .m3e-notification-actions .m3e-button { color: inherit; }
 .message form:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

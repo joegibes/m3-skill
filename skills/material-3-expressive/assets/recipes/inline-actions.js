@@ -20,16 +20,22 @@ replyButton.addEventListener("click", () => {
   replyButton.ariaExpanded = String(!composer.hidden);
   if (!composer.hidden) composer.elements.reply.focus();
 });
-markRead.addEventListener("click", () => {
+function markMessageRead() {
   document.querySelector("#message").dataset.read = "true";
   markRead.hidden = true;
+}
+markRead.addEventListener("click", () => {
+  markMessageRead();
   replyButton.focus();
 });
 composer.addEventListener("submit", event => {
   event.preventDefault();
   const message = composer.elements.reply.value.trim();
   if (!message) { composer.elements.reply.focus(); return; }
-  document.querySelector("#sent").textContent = "You: " + message;
+  const reply = document.createElement("p");
+  reply.textContent = "You: " + message;
+  document.querySelector("#sent").append(reply);
+  markMessageRead();
   composer.reset();
   composer.hidden = true;
   replyButton.ariaExpanded = "false";

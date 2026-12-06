@@ -22,7 +22,7 @@
       <label for="volume">Volume</label> <output for="volume" id="volume-reading">60%</output>
       <input type="range" id="volume" value="60" data-size="s">
     </section>
-    <article class="m3e-role-surface message" data-role="tertiary" id="message">
+    <article class="message" data-read="false" id="message">
       <h2 class="m3e-card-title">Morgan</h2>
       <p>Can you review the latest draft?</p>
       <div class="m3e-notification-actions">
@@ -33,7 +33,7 @@
         <label>Reply <input name="reply" required></label>
         <button type="submit" class="m3e-button">Send</button>
       </form>
-      <output id="sent" aria-live="polite"></output>
+      <div id="sent" aria-live="polite"></div>
     </article>
   </div>
 </main></body>
