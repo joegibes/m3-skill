@@ -1,0 +1,1 @@
+.intensity { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 16px 24px; border-radius: var(--md-sys-shape-corner-lg); }

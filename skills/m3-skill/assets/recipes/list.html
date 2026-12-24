@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection</title>
+  <!-- kit -->
+</head>
+<body>
+  <header class="app-bar app-bar-sm">
+    <div class="app-bar-title-wrapper"><h1 class="app-bar-title">Collection</h1></div>
+    <div class="app-bar-trailing"><button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme"><span class="md-icon" aria-hidden="true">dark_mode</span></button></div>
+  </header>
+  <main class="collection">
+    <div class="btn-group btn-group-standard m3e-fill" role="group" aria-label="Item commands">
+      <button type="button" class="btn btn-filled btn-md" id="add"><span class="md-icon" aria-hidden="true">add</span>Add item</button>
+      <button type="button" class="btn btn-tonal btn-md" id="clear">Clear items</button>
+    </div>
+    <section>
+      <h2 id="sort-label">Sort order</h2>
+      <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-labelledby="sort-label">
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="order" value="first" checked>First added</label>
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="order" value="last">Last added</label>
+      </div>
+    </section>
+    <section>
+      <button type="button" class="chip" aria-pressed="false" id="saved">Saved only</button>
+      <ul class="list list-segmented" id="items" aria-label="Items"></ul>
+      <p id="empty" hidden>No items to show. Add one, or turn off Saved only.</p>
+    </section>
+  </main>
+  <dialog class="m3e-dialog" id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Clear all items?</h2>
+    <p>You can undo this right after.</p>
+    <form method="dialog" class="m3e-actions">
+      <button class="btn btn-text btn-sm" value="cancel" autofocus>Cancel</button>
+      <button class="btn btn-filled btn-sm" value="clear">Clear items</button>
+    </form>
+  </dialog>
+</body>
+</html>

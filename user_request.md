@@ -6,12 +6,12 @@ This brief consolidates the project's instructions from the start of the convers
 
 Build an Agent Skill that helps coding agents make polished, usable interfaces that follow Material 3 Expressive on their first attempt. This should improve what agents produce across tools such as Codex, Gemini, and Claude Code. It should work when I ask for an ordinary small app, page, site, or widget and expect the result to feel thoughtfully designed without having to direct every design decision.
 
-Use Material 3 Expressive as a design system. I want a clear visual hierarchy, the right component for the job, accurate shapes and transitions across states, and good light and dark modes. The interface should feel expressive and work well. On native Android, Material You should use the actual device palette where supported.
+Use Material 3 Expressive (as of late 2026) as a design system. I want a clear visual hierarchy, the right component for the job, accurate shapes and transitions across states, and good light and dark modes. The interface should feel expressive and work well. On native Android, Material You should use the actual device palette where supported.
 
 ## Platform scope
 
-- Start with core Material 3 Expressive guidance and Web implementation. Mobile Web is my main use case. Include apps, pages, sites, and compact or embedded widgets.
-- Follow with a focused Android Jetpack Compose companion for simple native apps. Keep Android out of the initial Web authoring work. The companion can point to a good existing Compose skill, including the one available in Antigravity, and link to official Android documentation for platform details.
+- Start with core Material 3 Expressive guidance (as of late 2026) and Web implementation. Mobile Web is my main use case. Include apps, pages, sites, and compact or embedded widgets.
+- In the future (NOT YET): Follow with a focused Android Jetpack Compose companion for simple native apps. Keep Android out of the initial Web authoring work. The companion can point to a good existing Compose skill, including the one available in Antigravity, and link to official Android documentation for platform details.
 - Leave Flutter outside this project. Wear OS and Android Auto can have their own skills later. The current project covers Web and native Android Compose.
 
 ## How the skill should guide an agent
@@ -27,14 +27,15 @@ The deliverable is the written, installable skill. Use a sample app only where i
 ## Research and evidence
 
 - Study the relevant official [Material 3 Expressive documentation](https://m3.material.io/) thoroughly. Prefer the site's clean, machine-readable content where available. Keep the useful material focused on the components, foundations, and platform details this skill needs. Avoid a bulk dump of unrelated documentation.
+- also refer to https://material-web.dev/ although that might be a bit outdated (search the web - there are other like forks of this with people taking over maintenance, and other libs and even agent skills; pls investigate).
 - Use Android Developers as targeted support for Compose APIs and link to the pages people need. The primary source corpus should be Material 3 Expressive documentation, without mirroring general Android docs.
-- The existing `$material-3` skill was initially a possible reference. It did not work for me and should not guide this skill.
-- Compare actual first-party design skills from Google, Anthropic, and OpenAI. Read their instructions directly. Use current Agent Skills guidance, the installed Codex skill-creator guide, and relevant GPT‑6.2 prompting guidance when evaluating how to write this skill. [OpenAI prompting guidance](https://developers.openai.com/api/docs/guides/latest-model#gpt-6.2-astra-prompting-best-practices)
+- Any other installed material 3 skills besides `m3-skill` (the one we're working on) were initially possible references. They did not work for me and should not guide this skill!!
+- Compare actual first-party design / frontend skills from Google, Anthropic, and OpenAI. Read their instructions directly. Use current Agent Skills guidance, the installed Codex skill-creator guide, and/or the installed Claude Code skill-creator guide or Antigravity skill-creator guides.
 - Keep the scraped corpus local for now. This repository is public. Curated notes, source links, and a map of the local research are useful in the repository.
 
 ## How to review and develop it
 
-Evaluate the architecture as a plan for writing a useful skill. Check whether an agent can discover the right guidance, apply authentic M3 Expressive principles, and make good first-pass design decisions. The initial review should prioritize major design and architecture problems and flag likely inaccuracies. When revising the proposal, go deeper and give specific, actionable feedback. Deliver a detailed, buildable spec and critically review it against the sources. Keep token-by-token and API audits for implementation unless an error changes the architecture.
+Evaluate the architecture as a plan for writing a useful skill. Check whether an agent can discover the right guidance, apply authentic, modern, late-2026 M3 Expressive principles, and make good first-pass design decisions. The initial review should prioritize major design and architecture problems and flag likely inaccuracies. When revising the proposal, go deeper and give specific, actionable feedback. Deliver a detailed, buildable spec and critically review it against the sources. Keep token-by-token and API audits for implementation unless an error changes the architecture.
 
 Use plain language alongside precise design terms. Make the reasoning and changes understandable without requiring someone to read progress messages or other agents' shorthand. Preserve what already works, make reasonable reversible decisions within scope, and verify the completed deliverable.
 

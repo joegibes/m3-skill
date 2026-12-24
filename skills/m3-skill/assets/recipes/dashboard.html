@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio mixer</title>
+  <!-- kit -->
+</head>
+<body>
+  <main class="mixer">
+    <header class="m3e-title-row"><h1>Audio mixer</h1><button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme"><span class="md-icon" aria-hidden="true">dark_mode</span></button></header>
+    <div class="m3e-pane mixer-pane">
+      <div class="mix-controls">
+        <section class="mix-reading m3e-role-surface" aria-labelledby="peak-label">
+          <h2 id="peak-label">Highest channel gain</h2>
+          <p class="m3e-focal-value"><span id="peak"></span> <small id="unit">dB</small></p>
+          <p id="peak-source"></p>
+        </section>
+        <section aria-labelledby="preset-heading">
+          <h2 id="preset-heading">Apply mix</h2>
+          <div id="presets" class="btn-group btn-group-standard m3e-fill"></div>
+        </section>
+      </div>
+      <section aria-labelledby="channel-heading">
+        <h2 id="channel-heading">Channels</h2>
+        <ul id="channels" class="list list-segmented"></ul>
+        <template id="channel-row"><li><button type="button" class="list-item" aria-haspopup="dialog">
+          <span class="list-item-leading"><span class="channel-icon md-icon" aria-hidden="true"></span></span>
+          <span class="list-item-content"></span>
+          <span class="list-item-trailing"><span class="list-item-trailing-text"></span><span class="md-icon" aria-hidden="true">chevron_right</span></span>
+        </button></li></template>
+      </section>
+    </div>
+  </main>
+  <dialog id="channel-sheet" class="m3e-sheet" data-scrim-dismiss aria-labelledby="channel-name">
+    <form method="dialog"><button class="m3e-sheet-grip" aria-label="Close channel controls"></button></form>
+    <h2 id="channel-name"></h2>
+    <label class="row">Channel enabled <input type="checkbox" class="switch" id="enabled" role="switch"></label>
+    <div class="row"><label for="gain">Gain</label><output id="gain-value" for="gain"></output></div>
+    <input type="range" id="gain" min="-60" max="0" step="1" data-size="sm">
+  </dialog>
+</body>
+</html>

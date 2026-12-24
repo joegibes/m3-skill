@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-body-lg);
+}
+main { max-width: 36rem; margin: auto; padding: 16px; }
+main h2 { margin: 0 0 8px; font: var(--md-sys-typescale-title-md); }
+output { font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 48px; }

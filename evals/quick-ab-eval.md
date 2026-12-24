@@ -1,6 +1,6 @@
 # Quick Single-Page A/B Eval (With-Skill vs. Without-Skill)
 
-Use this lightweight playbook when you want a fast visual comparison of what a fresh coding agent builds **without** `skills/material-3-expressive/` versus **with** the skill in context—before running the full benchmark suite in [`briefs.json`](briefs.json).
+Use this lightweight playbook when you want a fast visual comparison of what a fresh coding agent builds **without** `skills/m3-skill/` versus **with** the skill in context—before running the full benchmark suite in [`briefs.json`](briefs.json).
 
 ## Setup and Model Configuration
 
@@ -29,13 +29,13 @@ Prompt given identically to both runners:
 - Do not modify tracked repository files.
 ```
 
-### Runner B (With `material-3-expressive` Skill)
+### Runner B (With `m3-skill` Skill)
 
 ```text
 <exact prompt above>
 
-You have the material-3-expressive skill installed at skills/material-3-expressive/SKILL.md.
-- Read SKILL.md first and follow its workflow, visual direction, anti-slop guardrails, assets/m3e-tokens.css, scripts/generate-theme.mjs, and references/*.md as needed.
+You have the m3-skill skill installed at skills/m3-skill/SKILL.md.
+- Read SKILL.md first and follow its workflow, opening references/*.md as needed.
 - Build strictly inside tests/.eval-runs/<run-slug>/with-skill/.
 - Also render PNGs into tests/.eval-runs/<run-slug>/with-skill/pngs/ by running:
   uv run --offline --with playwright python tests/check-m3e-page.py --file tests/.eval-runs/<run-slug>/with-skill/index.html --out-dir tests/.eval-runs/<run-slug>/with-skill/pngs --prefix with

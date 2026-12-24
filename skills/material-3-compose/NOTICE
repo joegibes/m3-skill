@@ -1,0 +1,17 @@
+material-3-compose
+Copyright 2026 joegibes
+
+This skill is licensed under the Apache License, Version 2.0.
+A copy of that license is in the LICENSE file in this directory.
+
+This package contains original Apache-2.0 documentation, checklists, and
+Compose implementation guidance referencing the public APIs of Jetpack
+Compose Material 3 (androidx.compose.material3), Material 3 Adaptive
+(androidx.compose.material3.adaptive), AndroidX Graphics Shapes
+(androidx.graphics.shapes), and Jetpack Glance (androidx.glance).
+
+No upstream Google source code or copyrighted documentation is redistributed
+in this notice scope, and this repository does not claim or grant any right
+to use Google trademarks—including Android, Jetpack Compose, Material,
+Material Design, Material You, or Glance—except as required for reasonable
+and customary technical reference.

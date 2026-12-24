@@ -9,7 +9,7 @@ const outfile = path.resolve(
   '..',
   '..',
   'skills',
-  'material-3-expressive',
+  'm3-skill',
   'scripts',
   'generate-theme.mjs'
 );

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview settings</title>
+  <!-- kit -->
+</head>
+<body>
+  <main>
+    <header class="m3e-title-row"><h1>Preview settings</h1><button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme"><span class="md-icon" aria-hidden="true">dark_mode</span></button></header>
+    <div class="m3e-pane">
+      <div class="m3e-role-surface intensity" data-role="tertiary">
+        <span id="intensity-label">Intensity</span>
+        <strong class="m3e-focal-value" id="current-intensity">35%</strong>
+      </div>
+      <div class="btn-group btn-group-standard m3e-fill" role="group" aria-labelledby="intensity-label">
+        <button class="btn btn-tonal btn-md" type="button" data-level="35">Low</button>
+        <button class="btn btn-tonal btn-md" type="button" data-level="65">Medium</button>
+        <button class="btn btn-tonal btn-md" type="button" data-level="100">High</button>
+      </div>
+      <ul class="list list-segmented">
+        <li><button type="button" class="list-item" id="open" aria-haspopup="dialog">
+          <span class="list-item-leading"><span class="md-icon" aria-hidden="true">visibility</span></span>
+          <span class="list-item-content">Preview<span class="list-item-supporting-text" id="status">Off</span></span>
+          <span class="list-item-trailing"><span class="md-icon" aria-hidden="true">chevron_right</span></span>
+        </button></li>
+        <li><button type="button" class="list-item" id="reset">
+          <span class="list-item-leading"><span class="md-icon" aria-hidden="true">restart_alt</span></span>
+          <span class="list-item-content">Restore defaults</span>
+        </button></li>
+      </ul>
+    </div>
+  </main>
+  <dialog class="m3e-sheet" id="settings" data-scrim-dismiss aria-labelledby="sheet-title">
+    <form method="dialog"><button class="m3e-sheet-grip" aria-label="Close settings"></button></form>
+    <h2 id="sheet-title">Preview</h2>
+    <label class="row">Show preview <input id="enabled" type="checkbox" class="switch" role="switch"></label>
+    <div class="row"><label for="level">Intensity</label><output id="level-value" for="level"></output></div>
+    <input id="level" type="range" min="0" max="100" value="35">
+  </dialog>
+</body>
+</html>

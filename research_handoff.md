@@ -1,6 +1,8 @@
 # Material 3 Expressive research handoff
 
-Start with the [project brief](user_request.md) and the [current architecture](architecture_spec.md). This file records the official sources, review findings, and local research inventory. **Status update (December 2026):** The standalone **Core + Web** skill (`skills/material-3-expressive/` v2) is implemented, synced against `m3.material.io` (including Interaction States, Content Design, Web spring/overshoot mechanics, Sliders, Search, and Date/Time Pickers), and validated (`tests/validate-skill.mjs`, `tests/browser-check.py`, `tests/check-m3e-page.py`, plus Gemini 4 Hydrogen High A/B visual evals); the native Android Jetpack Compose companion (`skills/material-3-compose/`) remains planned next.
+> **Historical.** Describes an earlier version of the skill; file names and defaults here are out of date. See the [README](README.md) and [sources](sources/README.md) for the current state.
+
+Start with the [project brief](user_request.md) and the [current architecture](architecture_spec.md). This file records the official sources, review findings, and local research inventory. **Status update (December 2026):** The standalone **Core + Web** skill (`skills/m3-skill/` v2) is implemented, synced against `m3.material.io` (including Interaction States, Content Design, Web spring/overshoot mechanics, Sliders, Search, and Date/Time Pickers), and validated (`tests/validate-skill.mjs`, `tests/browser-check.py`, `tests/check-m3e-page.py`, plus Gemini 4 Hydrogen High A/B visual evals); the native Android Jetpack Compose companion (`skills/material-3-compose/`) remains planned next.
 
 ## Where to check a design decision
 

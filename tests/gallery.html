@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit gallery</title>
+  <!-- Occasional visual check of every bundled component. Open it after a kit update. -->
+  <link rel="stylesheet" href="../skills/m3-skill/assets/fonts/type.css">
+  <link rel="stylesheet" href="../skills/m3-skill/assets/material-web.css">
+  <link rel="stylesheet" href="../skills/m3-skill/assets/m3e.css">
+  <link rel="stylesheet" href="../skills/m3-skill/assets/shapes.css">
+  <script defer src="../skills/m3-skill/assets/m3e.js"></script>
+  <style>
+    body { margin: 0; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-body-md); }
+    main { max-width: 1200px; margin: auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+    section { align-content: start; min-width: 0; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    h2 { margin: 0; font: var(--md-sys-typescale-title-md); }
+    .shapes { display: grid; grid-template-columns: repeat(auto-fill, 40px); gap: 8px; }
+    .shapes i { width: 40px; height: 40px; background: var(--md-sys-color-tertiary); }
+  </style>
+</head>
+<body>
+<header class="app-bar app-bar-sm" style="position:sticky;top:0;z-index:5">
+  <div class="app-bar-leading"><button class="icon-btn icon-btn-standard icon-btn-sm" aria-label="Menu" data-tooltip="Menu"><span class="md-icon">menu</span></button></div>
+  <div class="app-bar-title-wrapper"><h1 class="app-bar-title">Kit gallery</h1></div>
+  <div class="app-bar-trailing"><button class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Theme"><span class="md-icon">dark_mode</span></button></div>
+</header>
+<main>
+  <section class="m3e-pane"><h2>Buttons</h2>
+    <div class="row"><button class="btn btn-filled btn-sm">Filled</button><button class="btn btn-tonal btn-sm">Tonal</button><button class="btn btn-elevated btn-sm">Elevated</button><button class="btn btn-outlined btn-sm">Outlined</button><button class="btn btn-text btn-sm">Text</button><button class="btn btn-filled btn-sm" disabled>Disabled</button></div>
+    <div class="row"><button class="btn btn-filled btn-xs">XS</button><button class="btn btn-filled btn-sm"><span class="md-icon">add</span>Small</button><button class="btn btn-filled btn-md">Medium</button></div>
+    <div class="row"><button class="btn btn-filled btn-sm" aria-pressed="false" id="toggle">Off</button><button class="btn btn-filled btn-sm" aria-pressed="true">On</button><button class="btn btn-tonal btn-sm" aria-pressed="true">Tonal on</button><button class="btn btn-outlined btn-sm" aria-pressed="true">Outlined on</button></div>
+  </section>
+  <section class="m3e-pane"><h2>Icon buttons, FAB, split button</h2>
+    <div class="row"><button class="icon-btn icon-btn-filled icon-btn-sm" aria-label="a"><span class="md-icon">edit</span></button><button class="icon-btn icon-btn-tonal icon-btn-sm" aria-label="a"><span class="md-icon">edit</span></button><button class="icon-btn icon-btn-outlined icon-btn-sm" aria-label="a"><span class="md-icon">edit</span></button><button class="icon-btn icon-btn-standard icon-btn-sm" aria-pressed="true" aria-label="a"><span class="md-icon">favorite</span></button><button class="icon-btn icon-btn-tonal icon-btn-md icon-btn-wide" aria-label="a"><span class="md-icon">play_arrow</span></button></div>
+    <div class="row"><button class="fab fab-primary-container" aria-label="a"><span class="md-icon">add</span></button><button class="fab fab-tertiary-container"><span class="md-icon">edit</span>Compose</button><button class="fab fab-md fab-primary" aria-label="a"><span class="md-icon">add</span></button></div>
+    <div class="split-btn"><button class="btn btn-filled btn-sm">Send</button><button class="btn btn-filled btn-sm" popovertarget="menu" aria-label="More send options"></button></div>
+    <div class="menu" id="menu" popover role="menu"><button class="menu-item" role="menuitem"><span class="menu-item-content">Schedule send</span></button><button class="menu-item" role="menuitem"><span class="menu-item-content">Save draft</span></button></div>
+  </section>
+  <section class="m3e-pane"><h2>Button groups</h2>
+    <div class="btn-group btn-group-standard"><button class="btn btn-tonal btn-sm" id="push">Bold</button><button class="btn btn-tonal btn-sm">Italic</button><button class="btn btn-tonal btn-sm">Strike</button></div>
+    <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-label="View"><label class="btn btn-tonal btn-sm"><input type="radio" name="view" checked>Day</label><label class="btn btn-tonal btn-sm"><input type="radio" name="view">Week</label><label class="btn btn-tonal btn-sm"><input type="radio" name="view">Month</label></div>
+    <div class="btn-group btn-group-connected"><button class="btn btn-filled btn-md" aria-pressed="true" aria-label="Left"><span class="md-icon">format_align_left</span></button><button class="btn btn-filled btn-md" aria-pressed="false" aria-label="Center"><span class="md-icon">format_align_center</span></button><button class="btn btn-filled btn-md" aria-pressed="false" aria-label="Right"><span class="md-icon">format_align_right</span></button></div>
+  </section>
+  <section class="m3e-pane"><h2>Selection</h2>
+    <div class="row"><input type="checkbox" role="switch" class="switch" aria-label="a"><input type="checkbox" role="switch" class="switch" checked aria-label="a" id="switch"><input type="checkbox" role="switch" class="switch" checked disabled aria-label="a"><input type="checkbox" class="checkbox" checked aria-label="a"><input type="checkbox" class="checkbox" aria-label="a"><input type="radio" class="radio" name="r" checked aria-label="a"><input type="radio" class="radio" name="r" aria-label="a"></div>
+    <div class="row"><button class="chip" aria-pressed="false">Saved</button><button class="chip chip-with-leading-icon" aria-pressed="true"><span class="md-icon">check</span>Nearby</button><button class="chip chip-elevated">Assist</button><span class="badge badge-large">12</span><span class="badge"></span></div>
+    <input type="range" aria-label="a" value="30" id="range"><input type="range" aria-label="a" value="60" data-size="md"><input type="range" aria-label="a" value="70" data-centered data-size="sm"><input type="range" aria-label="a" value="40" disabled>
+  </section>
+  <section class="m3e-pane"><h2>List</h2>
+    <ul class="list list-segmented">
+      <li><button class="list-item"><span class="list-item-leading"><span class="md-icon">wifi</span></span><span class="list-item-content">Network<span class="list-item-supporting-text">Home</span></span><span class="list-item-trailing"><span class="md-icon">chevron_right</span></span></button></li>
+      <li><button class="list-item checked"><span class="list-item-leading"><span class="md-icon">bluetooth</span></span><span class="list-item-content">Selected</span></button></li>
+      <li><label class="list-item"><span class="list-item-content">Airplane mode</span><span class="list-item-trailing"><input type="checkbox" role="switch" class="switch"></span></label></li>
+    </ul>
+  </section>
+  <section class="m3e-pane"><h2>Cards and tiles</h2>
+    <div class="card card-filled" style="padding:16px">Filled card</div><div class="card card-outlined" style="padding:16px"><button class="card-btn" aria-label="Open"></button>Outlined, interactive</div><div class="card card-elevated" style="padding:16px">Elevated card</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="m3e-tile" aria-pressed="true"><b>Sound</b><span>On</span></button><button class="m3e-tile" aria-pressed="false"><b>Focus</b><span>Off</span></button></div>
+  </section>
+  <section class="m3e-pane"><h2>Fields</h2>
+    <label class="m3e-field"><input placeholder=" "><span>Name</span></label><label class="m3e-field"><input placeholder=" " value="joe@" aria-invalid="true"><span>Email</span><small>Enter a full address</small></label>
+    <label class="m3e-field" data-variant="outlined" style="--m3e-field-surface:var(--md-sys-color-surface-container)"><input placeholder=" " value="Outlined"><span>City</span></label>
+    <label class="m3e-field"><select><option>Celsius<option>Fahrenheit</select><span>Units</span></label>
+    <label class="m3e-search"><span class="md-icon">search</span><input type="search" placeholder="Search settings" aria-label="Search"></label>
+  </section>
+  <section class="m3e-pane"><h2>Progress and shapes</h2>
+    <div class="m3e-progress" role="progressbar" aria-label="a" aria-valuenow="40" style="--value:40"></div><div class="m3e-progress" data-wavy role="progressbar" aria-label="a" aria-valuenow="60" style="--value:60"></div><div class="m3e-progress" data-size="thick" role="progressbar" aria-label="a" aria-valuenow="25" style="--value:25"></div>
+    <div class="row"><span class="m3e-loading" role="progressbar" aria-label="Loading"></span><span class="m3e-loading" data-contained role="progressbar" aria-label="Loading"></span></div>
+    <div class="shapes" id="shapes"></div>
+  </section>
+  <section class="m3e-pane"><h2>Tabs, dialogs, snackbar</h2>
+    <div class="tabs" role="tablist" aria-label="Trip"><button class="tab" role="tab" aria-selected="true" aria-controls="p1"><span class="md-icon">flight</span><span class="tab-label">Flights</span></button><button class="tab" role="tab" aria-selected="false" aria-controls="p2"><span class="md-icon">hotel</span><span class="tab-label">Hotels</span></button></div>
+    <div id="p1" role="tabpanel">Flights panel</div><div id="p2" role="tabpanel" hidden>Hotels panel</div>
+    <div class="row"><button class="btn btn-tonal btn-sm" onclick="sheet.showModal()" id="open-sheet">Sheet</button><button class="btn btn-tonal btn-sm" onclick="dialog.showModal()" id="open-dialog">Dialog</button><button class="btn btn-tonal btn-sm" onclick="side.showModal()">Side sheet</button><button class="btn btn-tonal btn-sm" onclick="M3E.snackbar('Item deleted',{action:'Undo'})" id="open-snack">Snackbar</button></div>
+  </section>
+  <section class="m3e-pane"><h2>Navigation and toolbar</h2>
+    <nav class="nav-bar nav-bar-vertical" aria-label="Main"><a class="nav-bar-item nav-bar-item-active" aria-current="page" href="#"><span class="nav-bar-item-content"><span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon">home</span></span></span><span class="nav-bar-item-label">Home</span></span></a><a class="nav-bar-item" href="#"><span class="nav-bar-item-content"><span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon">search</span></span><span class="nav-bar-item-badge">3</span></span><span class="nav-bar-item-label">Search</span></span></a><a class="nav-bar-item" href="#"><span class="nav-bar-item-content"><span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon">person</span></span></span><span class="nav-bar-item-label">Profile</span></span></a></nav>
+    <div class="toolbar toolbar-vibrant toolbar-horizontal" role="toolbar" aria-label="Edit"><button class="icon-btn icon-btn-standard icon-btn-sm" aria-label="Undo"><span class="md-icon">undo</span></button><button class="icon-btn icon-btn-standard icon-btn-sm" aria-pressed="true" aria-label="Bold"><span class="md-icon">format_bold</span></button><button class="icon-btn icon-btn-standard icon-btn-sm" aria-label="Redo"><span class="md-icon">redo</span></button></div>
+    <nav class="nav-rail nav-rail-align-top nav-rail-vertical" aria-label="Rail" style="height:260px"><div class="nav-rail-items"><a class="nav-rail-item nav-rail-item-vertical nav-rail-item-active" aria-current="page" href="#"><span class="nav-rail-item-content"><span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon">home</span></span></span><span class="nav-rail-item-label">Home</span></span></a><a class="nav-rail-item nav-rail-item-vertical" href="#"><span class="nav-rail-item-content"><span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon">inbox</span></span></span><span class="nav-rail-item-label">Inbox</span></span></a></div></nav>
+  </section>
+  <dialog class="m3e-sheet" id="sheet" data-scrim-dismiss aria-labelledby="st"><form method="dialog"><button class="m3e-sheet-grip" aria-label="Close"></button></form><h2 id="st">Bottom sheet</h2><input type="range" aria-label="a" value="50"></dialog>
+  <dialog class="m3e-side-sheet" id="side" data-scrim-dismiss aria-labelledby="sst"><h2 id="sst">Filters</h2></dialog>
+  <dialog class="m3e-dialog" id="dialog" aria-labelledby="dt"><h2 id="dt">Clear all items?</h2><p>This removes 4 items from this device.</p><form method="dialog" class="m3e-actions"><button class="btn btn-text btn-sm">Cancel</button><button class="btn btn-filled btn-sm" value="clear">Clear items</button></form></dialog>
+</main>
+<script>
+  for (const name of 'circle square slanted arch fan arrow semi-circle oval pill triangle diamond clam-shell pentagon gem sunny very-sunny cookie-4-sided cookie-6-sided cookie-7-sided cookie-9-sided cookie-12-sided ghostish clover-4-leaf clover-8-leaf burst soft-burst boom soft-boom flower puffy puffy-diamond pixel-circle pixel-triangle bun heart'.split(' ')) {
+    const i = document.createElement('i'); i.title = name; i.style.clipPath = `var(--m3e-shape-${name})`; shapes.append(i);
+  }
+</script>
+</body>
+</html>

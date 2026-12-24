@@ -1,0 +1,5 @@
+.app-bar { position: sticky; inset-block-start: 0; z-index: 1; }
+.collection { display: grid; gap: 32px; }
+.collection .chip { margin-block-end: 12px; }
+/* The list sits straight on the page, so its rows need a fill of their own. */
+#items .list-item { --container-color: var(--md-sys-color-surface-container); }

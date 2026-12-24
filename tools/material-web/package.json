@@ -1,0 +1,13 @@
+{
+  "name": "m3-skill-material-web-builder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@material/web": "2.5.1-nightly.86a9ab8.0",
+    "esbuild": "^0.28.2",
+    "material-shapes-ts": "0.3.0"
+  }
+}

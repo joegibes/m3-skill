@@ -173,37 +173,38 @@ First-pass sites from fresh sessions at `390 × 844` — **[try them live in the
 npx skills add joegibes/m3-skill
 ```
 
-Or copy `skills/material-3-expressive/` into `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`. No manual setup is required — just ask your agent to build a Material 3 Expressive page.
+Or copy `skills/m3-skill/` (Web) or `skills/material-3-compose/` (Android Jetpack Compose) into `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`. No manual setup is required — just ask your agent to build a Material 3 Expressive interface.
 
 ## How it works
 
-The skill is a **`~1.75 MB` self-contained package** with no MCP server and no heavy runtime dependencies. [SKILL.md](skills/material-3-expressive/SKILL.md) routes the agent through four steps:
+The skill is a self-contained package (about 1.9 MB, mostly fonts) with no MCP server and no install or build step. [SKILL.md](skills/m3-skill/SKILL.md) is short; the agent opens a guide only when the task needs it.
 
-1. **Detect the target workspace (`init-web.mjs --detect`) and pick component delivery:**
-   - **Blank folder / vanilla HTML (default, zero config):** Installs framework-neutral M3E tokens (`m3e-tokens.css`), modular Light-DOM component CSS (`assets/components/` — pass `--components cards,switches,sliders,sheets` to include only what the screen uses), a tiny interaction helper (`m3e-ui.js`), 6 offline starters, and local fonts (`Google Sans Flex`, `Roboto Flex`, `Material Symbols Rounded`). Works offline with no build step.
-   - **React + Tailwind v4:** Emits a Tailwind v4 `@theme` block (`generate-theme.mjs --format tailwind`) and installs Light-DOM TSX components from the static shadcn registry at [`https://joegibes.github.io/m3-skill/r/`](docs/r/registry.json) (`npx shadcn@latest add https://joegibes.github.io/m3-skill/r/m3e-theme.json ...`, compatible with the official `shadcn` MCP). See [`docs/llms.txt`](docs/llms.txt).
-   - **Existing framework repos:** Only reads [external-libraries.md](skills/material-3-expressive/references/external-libraries.md) if `--detect` finds `@m3e/web`, `@material/web`, Beer CSS, Svelte, Angular, or Vue.
-2. **Generate and compare Google HCT color schemes:** Bundles `@material/material-color-utilities` in `generate-theme.mjs` for offline light/dark role tokens (`light-dark()`), and runs `compare-themes.py` on the working page so `primary`, `secondary`, and `tertiary` have distinct jobs.
-3. **Static lint and contrast check:** Runs `lint-m3e.mjs` to catch hardcoded hex/rgb colors, animated `9999px` pill radii, `transition: all`, icon buttons missing `aria-label`, and WCAG AA contrast failures.
-4. **Visual review and refinement:** Runs `capture-views.py` to inspect phone and desktop views in light, dark, and open-overlay states, fix visual issues, and re-verify.
+1. **Look at the project first.** `init-web.mjs --detect` reports the stack, so an existing app keeps its own framework and components.
+2. **Set up the kit.** `init-web.mjs --seed "#3B5BA9"` copies Google's own component CSS from [Material Web](https://material-web.dev/) (the Expressive `labs/gb` styles, pinned to a tested nightly), plus a small layer for what Google hasn't published there yet: sheets, fields, tiles, progress, the 35 shapes, springs and page transitions. Add `--starter app|dashboard|settings|list|landing` to begin from a working page, or `--cdn` to load Google's CSS and fonts from a CDN instead of local copies.
+3. **Make a theme from one color.** `generate-theme.mjs` uses Google's color library for matching light and dark roles. The default is `tonal-spot` with the 2025 color spec, the standard Material You look, so a blue seed gives a blue app. `compare-themes.py` shows the alternatives on the real page.
+4. **Check the result.** `lint-m3e.mjs` finds unknown tokens and classes, fixed colors, missing labels and low contrast. `capture-views.py` takes phone and desktop screenshots in light and dark, and `check-motion.py` checks movement and reduced motion.
 
-## Repo layout & verification
+## Repo layout
 
-- `skills/material-3-expressive/` — Installable skill (`SKILL.md`, 15 guides, modular CSS in `assets/components/`, 6 starters, fonts/icons, scripts).
-- `docs/r/` & `docs/llms.txt` — Static shadcn registry (`registry.json` + 8 Light-DOM React/Tailwind v4 components) and LLM index.
-- `docs/examples/` — Published demo apps and side-by-side comparison screenshots ([index](docs/examples/README.md)).
-- `tools/theme-generator/`, `tests/`, `evals/`, `sources/` — Theme generator build, validation suite, blind A/B evals, and spec provenance.
+- `skills/m3-skill/`: the Web skill (`SKILL.md`, 9 guides, kit, 5 starters, fonts, scripts).
+- `skills/material-3-compose/`: the Android Jetpack Compose companion skill.
+- `tools/material-web/`: rebuilds the kit from Google's npm package ([how to update](tools/material-web/README.md)). `tools/theme-generator/` rebuilds the theme script.
+- `docs/examples/`: published demo apps and comparison screenshots ([index](docs/examples/README.md)).
+- `tests/`, `evals/`, `sources/`: a quick sense check, blind A/B evals, and where the facts come from.
 
 ```bash
-node tests/validate-skill.mjs
-uv run --with playwright python tests/browser-check.py
+node tests/check.mjs        # links, guide snippets and every starter, in a few seconds
 ```
+
+Open `tests/gallery.html` in a browser to see every component on one page.
 
 ## Roadmap
 
-- Refine M3E color roles and tonal palettes, expand `docs/r/` React + Tailwind v4 components, build the Android Jetpack Compose companion (`skills/material-3-compose/`), and ongoing polish *(usage-limited on $20 plans!)*.
+**Up next:**
+- Standalone Gradle-verified Android Compose sample project.
+- Wear OS and XR expressive component guidance.
 
 ---
 
-Docs: [User requirements](user_request.md) · [Architecture spec](architecture_spec.md) · [Research handoff](research_handoff.md) · [Validation audit](tests/validation-audit.md)  
+Docs: [User requirements](user_request.md) · [Sources](sources/README.md) · Older notes: [architecture spec](architecture_spec.md), [research handoff](research_handoff.md)  
 Licensed under [Apache-2.0](LICENSE). Derivative of [Material Web](https://material-web.dev/) ([NOTICE](NOTICE)).

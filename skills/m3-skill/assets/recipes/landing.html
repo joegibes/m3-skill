@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio print editions</title>
+  <!-- kit -->
+</head>
+<body>
+  <main class="editions">
+    <header class="m3e-title-row"><span class="studio">Field Studio</span><button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme"><span class="md-icon" aria-hidden="true">dark_mode</span></button></header>
+    <section class="spread m3e-role-surface">
+      <div><h1>Seasonal print editions</h1><button type="button" class="btn btn-filled btn-lg" id="choose">Reserve a print</button></div>
+      <div class="print" role="img" aria-label="Geometric print of two overlapping hills"></div>
+    </section>
+    <fieldset class="options"><legend>Edition</legend>
+      <label class="card card-outlined"><input type="radio" class="radio" name="edition" value="Hills" checked> Hills</label>
+      <label class="card card-outlined"><input type="radio" class="radio" name="edition" value="Harbor"> Harbor</label>
+      <label class="card card-outlined"><input type="radio" class="radio" name="edition" value="Grove"> Grove</label>
+    </fieldset>
+  </main>
+  <dialog class="m3e-dialog" id="reserve" aria-labelledby="reserve-title">
+    <h2 id="reserve-title">Reserve a print</h2>
+    <p>Edition: <strong id="edition"></strong></p>
+    <form method="dialog" class="m3e-actions">
+      <button class="btn btn-text btn-sm" value="cancel">Cancel</button>
+      <button class="btn btn-filled btn-sm" value="save">Reserve</button>
+    </form>
+  </dialog>
+</body>
+</html>

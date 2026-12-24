@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "skill": "material-3-expressive",
+  "skill": "m3-skill",
   "release_scope": "core-and-web",
   "snapshot": {
     "material_site_build": "2026-11-19_06-20-01",
@@ -15,21 +15,21 @@
       "url": "https://m3.material.io/blog/building-with-m3-expressive",
       "source_updated": "2026-07-16T07:47:43.807Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/layout-and-composition.md"]
+      "used_in": ["references/layout.md"]
     },
     {
       "id": "m3e-google-research",
       "title": "Expressive Material Design user research",
       "url": "https://design.google/library/expressive-material-design-google-research",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/layout-and-composition.md"]
+      "used_in": ["references/layout.md"]
     },
     {
       "id": "m3-io26",
       "title": "What's new at Google I/O 2026",
       "url": "https://m3.material.io/blog/whats-new-at-io26",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/layout-and-composition.md"]
+      "used_in": ["references/layout.md"]
     },
     {
       "id": "layout-scaffold",
@@ -37,7 +37,7 @@
       "url": "https://m3.material.io/foundations/layout/scaffold/overview",
       "source_updated": "2026-07-17T05:27:27.930Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/layout-and-composition.md"]
+      "used_in": ["references/layout.md"]
     },
     {
       "id": "layout-breakpoints",
@@ -45,7 +45,7 @@
       "url": "https://m3.material.io/foundations/layout/breakpoints",
       "source_updated": "2026-11-17T21:08:25.668Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/layout-and-composition.md"]
+      "used_in": ["references/layout.md"]
     },
     {
       "id": "layout-canonical",
@@ -54,7 +54,7 @@
       "related_urls": ["https://m3.material.io/foundations/layout/canonical-examples/list-detail"],
       "source_updated": "2026-07-17T04:57:39.159Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/layout-and-composition.md"]
+      "used_in": ["references/layout.md"]
     },
     {
       "id": "layout-rtl",
@@ -62,21 +62,21 @@
       "url": "https://m3.material.io/foundations/layout/bidirectionality-rtl",
       "source_updated": "2026-08-05T08:56:11.377Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/web-implementation.md"]
+      "used_in": ["references/behavior.md"]
     },
     {
       "id": "interaction-states",
       "title": "Interaction states",
       "url": "https://m3.material.io/foundations/interaction/states",
       "retrieved_date": "2026-12-04",
-      "used_in": ["references/type-shape-and-motion.md", "references/components.md"]
+      "used_in": ["references/motion.md", "references/components.md"]
     },
     {
       "id": "content-design",
       "title": "Content design overview",
       "url": "https://m3.material.io/foundations/content-design/overview",
       "retrieved_date": "2026-12-04",
-      "used_in": ["references/type-shape-and-motion.md"]
+      "used_in": ["references/motion.md"]
     },
     {
       "id": "foundations-designing",
@@ -84,14 +84,14 @@
       "url": "https://m3.material.io/foundations/designing",
       "related_urls": ["https://m3.material.io/foundations/designing/color-contrast"],
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/color-and-surfaces.md", "references/web-implementation.md"]
+      "used_in": ["references/color.md", "references/behavior.md"]
     },
     {
       "id": "styles-spacing",
       "title": "Spacing",
       "url": "https://m3.material.io/styles/spacing/overview",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/layout-and-composition.md"]
+      "used_in": ["references/layout.md"]
     },
     {
       "id": "styles-color-roles",
@@ -100,7 +100,7 @@
       "related_urls": ["https://m3.material.io/styles/color/choosing-a-scheme"],
       "source_updated": "2026-07-27T13:48:22.900Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/color-and-surfaces.md"]
+      "used_in": ["references/color.md"]
     },
     {
       "id": "styles-elevation",
@@ -108,7 +108,7 @@
       "url": "https://m3.material.io/styles/elevation",
       "source_updated": "2026-07-17T05:03:59.318Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/color-and-surfaces.md", "references/components.md"]
+      "used_in": ["references/color.md", "references/components.md"]
     },
     {
       "id": "styles-typography",
@@ -116,7 +116,7 @@
       "url": "https://m3.material.io/styles/typography/overview",
       "source_updated": "2026-08-28T15:09:40.768Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/type-shape-and-motion.md"]
+      "used_in": ["references/motion.md"]
     },
     {
       "id": "styles-icons",
@@ -125,7 +125,7 @@
       "related_urls": ["https://developers.google.com/fonts/docs/material_symbols"],
       "source_updated": "2026-07-17T05:07:23.551Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/type-shape-and-motion.md"]
+      "used_in": ["references/motion.md"]
     },
     {
       "id": "styles-shape",
@@ -134,7 +134,7 @@
       "related_urls": ["https://github.com/nicbou/material-shapes-ts"],
       "source_updated": "2026-07-17T05:28:54.725Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/type-shape-and-motion.md"]
+      "used_in": ["references/motion.md"]
     },
     {
       "id": "styles-motion",
@@ -143,7 +143,7 @@
       "related_urls": ["https://m3.material.io/styles/motion/transitions"],
       "source_updated": "2026-07-17T05:25:55.367Z",
       "retrieved_date": "2026-11-19",
-      "used_in": ["references/type-shape-and-motion.md"]
+      "used_in": ["references/motion.md"]
     }
   ],
   "components": [
@@ -604,35 +604,47 @@
       "version": "0.4.0",
       "license": "Apache-2.0",
       "source_url": "https://github.com/material-foundation/material-color-utilities/tree/main/typescript",
-      "notice_path": "skills/material-3-expressive/LICENSES/material-color-utilities-APACHE-2.0.txt",
-      "bundled_into": "skills/material-3-expressive/scripts/generate-theme.mjs",
+      "notice_path": "skills/m3-skill/LICENSES/material-color-utilities-APACHE-2.0.txt",
+      "bundled_into": "skills/m3-skill/scripts/generate-theme.mjs",
       "build_tool": "esbuild@0.28.2 via tools/theme-generator/build.mjs (tested on Node v23.10.0, target node20)"
     },
     {
-      "name": "m3e-tokens.css",
-      "path": "skills/material-3-expressive/assets/m3e-tokens.css",
+      "name": "@material/web",
+      "version": "2.5.1-nightly.86a9ab8.0",
       "license": "Apache-2.0",
-      "origin": "Framework-agnostic Material 3 Expressive CSS foundation tokens (colors using light-dark(), 30 type roles, spacing, 10-step corners, elevation, state opacities, and Google Web motion curves)."
+      "source_url": "https://github.com/material-components/material-web",
+      "bundled_into": "skills/m3-skill/assets/material-web.css, m3e.css, m3e.js",
+      "build_tool": "tools/material-web/build.mjs"
+    },
+    {
+      "name": "lit",
+      "license": "BSD-3-Clause",
+      "source_url": "https://github.com/lit/lit",
+      "notice_path": "skills/m3-skill/LICENSES/lit-BSD-3-Clause.txt",
+      "bundled_into": "skills/m3-skill/assets/m3e.js"
+    },
+    {
+      "name": "material-shapes-ts",
+      "version": "0.3.0",
+      "license": "Apache-2.0",
+      "source_url": "https://www.npmjs.com/package/material-shapes-ts",
+      "bundled_into": "skills/m3-skill/assets/shapes.css, m3e.css"
     },
     {
       "name": "agents/openai.yaml",
-      "path": "skills/material-3-expressive/agents/openai.yaml",
+      "path": "skills/m3-skill/agents/openai.yaml",
       "license": "Apache-2.0",
       "origin": "OpenAI Codex skill UI and invocation policy metadata."
     },
     {
       "name": "Google Fonts variable typefaces and symbols",
-      "urls": [
-        "https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&display=swap",
-        "https://fonts.googleapis.com/css2?family=Roboto+Flex:GRAD,opsz,wdth,wght@-200..150,8..144,25..151,100..1000&display=swap",
-        "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=swap"
-      ],
+      "urls": ["https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,1..1000,0..100&display=swap", "https://fonts.googleapis.com/css2?family=Roboto+Flex:GRAD,opsz,wdth,wght@-200..150,8..144,25..151,100..1000&display=swap", "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=swap"],
       "verified_date": "2026-12-04",
       "notes": "All three CSS2 stylesheet URLs verified returning HTTP 200 live."
     },
     {
       "name": "THIRD-PARTY-NOTICES.md",
-      "path": "skills/material-3-expressive/LICENSES/THIRD-PARTY-NOTICES.md",
+      "path": "skills/m3-skill/LICENSES/THIRD-PARTY-NOTICES.md",
       "license": "Apache-2.0",
       "origin": "Package attribution and third-party license summary."
     }

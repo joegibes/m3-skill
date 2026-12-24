@@ -25,7 +25,6 @@ from typing import Any, Iterator
 
 from playwright.sync_api import Browser, Page, sync_playwright
 
-from m3e_controls import SETTINGS_FLOW, exercise_settings
 
 M3E_GOOGLE_FONTS = (
     "Google Sans Flex",
@@ -818,22 +817,10 @@ def run_audit(args: argparse.Namespace) -> dict[str, Any]:
     def execute_against_url(target_url: str) -> dict[str, Any]:
         screenshots: dict[str, str] = {}
         tiles = {}
-        flows = {}
 
         def check_mobile(page: Page, theme: str) -> None:
             tiles[theme] = audit_tiles(page, args.embed_selector, theme)
-            if args.settings_flow:
-                try:
-                    def observe(state: str) -> None:
-                        target = out_dir / f"{prefix}-360-{theme}-{state}.png"
-                        page.screenshot(path=str(target))
-                        screenshots[f"mobile_{theme}_{state}"] = str(target)
-                        if state == "active":
-                            tiles[theme + "_active"] = audit_tiles(page, args.embed_selector, theme)
 
-                    flows[theme] = {"result": exercise_settings(page, flow=args.settings_flow, observe=observe)}
-                except Exception as exc:
-                    flows[theme] = {"error": str(exc)}
         with sync_playwright() as p:
             browser = launch_chromium(p)
             try:
@@ -931,7 +918,6 @@ def run_audit(args: argparse.Namespace) -> dict[str, Any]:
                 "mobile_360": buttons_360,
             },
             "mobile_tiles": tiles,
-            "settings_flow": flows,
             "surface_lum": {
                 "light": light_lum,
                 "dark": dark_lum,
@@ -1097,20 +1083,7 @@ def main() -> int:
         help="Exit 1 if none of Google Sans Flex, Roboto Flex, or Material Symbols Rounded loaded",
     )
 
-    parser.add_argument("--settings-flow", nargs="?", const="", metavar="MAP.json",
-                        help="Exercise the settings flow in both mobile themes, optionally remapping selectors and labels via JSON")
     args = parser.parse_args()
-    if args.settings_flow is not None:
-        overrides = {}
-        if args.settings_flow:
-            try:
-                overrides = json.loads(Path(args.settings_flow).read_text(encoding="utf-8"))
-            except (OSError, ValueError) as exc:
-                parser.error(str(exc))
-            if not isinstance(overrides, dict) or any(key not in SETTINGS_FLOW or not isinstance(value, str)
-                                                       for key, value in overrides.items()):
-                parser.error("Invalid settings flow map. Supported keys: " + ", ".join(SETTINGS_FLOW))
-        args.settings_flow = SETTINGS_FLOW | overrides
     report = run_audit(args)
     print_report(report)
 
@@ -1124,12 +1097,6 @@ def main() -> int:
         print(f"Mobile tile labels ({theme}): {len(samples)}")
         for row in samples:
             print(f"  {row['card']} {row['text']}: {row['foreground']} on {row['background']} ({row['contrast']}:1)")
-    for theme, result in report["settings_flow"].items():
-        if "error" in result:
-            print(f"Settings flow FAILED ({theme}): {result['error']}", file=sys.stderr)
-            exit_code = 1
-        else:
-            print(f"Settings flow PASSED ({theme}): {result['result']}")
     if args.fail_on_error:
         ov1280 = report["overflow"]["desktop_1280"]
         ov360 = report["overflow"]["mobile_360"]

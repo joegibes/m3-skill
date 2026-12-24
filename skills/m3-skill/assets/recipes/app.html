@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages</title>
+  <!-- kit -->
+</head>
+<body>
+  <div class="m3e-shell">
+    <nav class="nav-rail nav-rail-vertical nav-rail-align-top" aria-label="Main">
+      <div class="nav-rail-items">
+        <a class="nav-rail-item nav-rail-item-vertical" href="#inbox"><span class="nav-rail-item-content"><span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">inbox</span></span></span><span class="nav-rail-item-label">Inbox</span></span></a>
+        <a class="nav-rail-item nav-rail-item-vertical" href="#starred"><span class="nav-rail-item-content"><span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">star</span></span></span><span class="nav-rail-item-label">Starred</span></span></a>
+        <a class="nav-rail-item nav-rail-item-vertical" href="#sent"><span class="nav-rail-item-content"><span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">send</span></span></span><span class="nav-rail-item-label">Sent</span></span></a>
+      </div>
+    </nav>
+    <main>
+      <div class="m3e-view panes">
+        <section class="list-pane" aria-labelledby="view-title">
+          <header class="m3e-title-row"><h1 id="view-title">Inbox</h1><button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme"><span class="md-icon" aria-hidden="true">dark_mode</span></button></header>
+          <label class="m3e-search"><span class="md-icon" aria-hidden="true">search</span><input type="search" id="search" placeholder="Search messages" aria-label="Search messages"></label>
+          <ul class="list list-segmented" id="messages"></ul>
+          <p id="empty" hidden>No messages here.</p>
+        </section>
+        <article class="m3e-pane detail-pane" id="detail" tabindex="-1" aria-labelledby="subject">
+          <header class="detail-head">
+            <button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="back" aria-label="Back to list"><span class="md-icon" aria-hidden="true">arrow_back</span></button>
+            <h2 id="subject"></h2>
+            <button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="star" aria-label="Starred" aria-pressed="false"><span class="md-icon" aria-hidden="true">star</span></button>
+          </header>
+          <p id="body"></p>
+          <div id="replies" aria-live="polite"></div>
+          <form id="composer">
+            <label class="m3e-field"><textarea name="reply" placeholder=" " required></textarea><span>Reply</span></label>
+            <button class="btn btn-filled btn-sm">Send reply</button>
+          </form>
+        </article>
+      </div>
+    </main>
+    <nav class="nav-bar nav-bar-vertical" aria-label="Main">
+      <a class="nav-bar-item" href="#inbox"><span class="nav-bar-item-content"><span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">inbox</span></span></span><span class="nav-bar-item-label">Inbox</span></span></a>
+      <a class="nav-bar-item" href="#starred"><span class="nav-bar-item-content"><span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">star</span></span></span><span class="nav-bar-item-label">Starred</span></span></a>
+      <a class="nav-bar-item" href="#sent"><span class="nav-bar-item-content"><span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">send</span></span></span><span class="nav-bar-item-label">Sent</span></span></a>
+    </nav>
+  </div>
+</body>
+</html>

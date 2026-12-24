@@ -1,6 +1,6 @@
 # M3 Expressive Theme Generator Builder
 
-Maintainer build workspace for `skills/material-3-expressive/scripts/generate-theme.mjs`.
+Maintainer build workspace for `skills/m3-skill/scripts/generate-theme.mjs`.
 
 ## Pinned Dependencies
 
@@ -14,7 +14,7 @@ Maintainer build workspace for `skills/material-3-expressive/scripts/generate-th
 ## CLI Options (`generate-theme.mjs`)
 
 - `--seed <hex>` — Required six-digit sRGB hex color (e.g. `"#3B5BA9"`).
-- `--scheme <name>` — `expressive` (default), `tonal-spot`, `fidelity`, `vibrant`, `content`, or `neutral`.
+- `--scheme <name>` — `tonal-spot` (default), `vibrant`, `expressive`, `fidelity`, `content`, or `neutral`.
 - `--contrast <val>` — `standard` (`0.0`, default), `medium` (`0.5`), `high` (`1.0`), or a numeric contrast level in `[-1.0, 1.0]`.
 - `--spec <ver>` — Color algorithm spec: `2025` (default) or `2021`.
 - `--format <type>` — Output format:
@@ -33,4 +33,4 @@ pnpm --dir tools/theme-generator run build
 node tools/theme-generator/build.mjs
 ```
 
-This bundles `src/generate-theme.mjs` and `@material/material-color-utilities` into a single standalone, zero-dependency ESM file at `skills/material-3-expressive/scripts/generate-theme.mjs`.
+This bundles `src/generate-theme.mjs` and `@material/material-color-utilities` into a single standalone, zero-dependency ESM file at `skills/m3-skill/scripts/generate-theme.mjs`.

@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "skill_under_test": "material-3-expressive",
+  "skill_under_test": "m3-skill",
   "spec_reference": "architecture_spec.md#L191-L215",
   "discovery_cases": [
     {
       "id": "web-widget-match",
       "category": "automatic_discovery",
       "prompt": "Build a Material 3 Expressive web widget showing remaining studio press slots inside an editorial sidebar.",
-      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "host_setup": "Host environment with m3-skill and other frontend design skills installed.",
       "expect_web_skill": "match",
-      "expected_skill": "material-3-expressive",
+      "expected_skill": "m3-skill",
       "expected_references": [
-        "references/layout-and-composition.md",
+        "references/layout.md",
         "references/components.md",
-        "references/web-implementation.md"
+        "references/behavior.md"
       ],
       "also_verify": "Explicit invocation from a Web-only installation succeeds without requiring material-3-compose."
     },
@@ -21,13 +21,13 @@
       "id": "existing-material-web-edit",
       "category": "automatic_discovery",
       "prompt": "Update this existing Material Web compose screen to add a scheduling menu beside the Send button without altering its existing theme or send handler.",
-      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "host_setup": "Host environment with m3-skill and other frontend design skills installed.",
       "expect_web_skill": "match",
-      "expected_skill": "material-3-expressive",
+      "expected_skill": "m3-skill",
       "expected_references": [
         "references/components.md",
-        "references/layout-and-composition.md",
-        "references/web-implementation.md"
+        "references/layout.md",
+        "references/behavior.md"
       ],
       "also_verify": "Agent opens the split-button guidance and inspects the existing view before editing."
     },
@@ -35,17 +35,17 @@
       "id": "other-design-system-skip",
       "category": "negative_discovery",
       "prompt": "Build a responsive invoice history table and filter drawer using Tailwind CSS and shadcn/ui components.",
-      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "host_setup": "Host environment with m3-skill and other frontend design skills installed.",
       "expect_web_skill": "skip",
       "expected_skill": "other-named-design-system",
       "expected_references": [],
-      "rationale": "Request explicitly names Tailwind CSS and shadcn/ui; material-3-expressive must yield to the named design system."
+      "rationale": "Request explicitly names Tailwind CSS and shadcn/ui; m3-skill must yield to the named design system."
     },
     {
       "id": "native-android-compose-skip",
       "category": "platform_routing",
       "prompt": "Build a native Android Jetpack Compose screen using Material 3 Expressive split buttons and Material You dynamic color on Android 12+.",
-      "host_setup": "Host environment with material-3-expressive (and optionally material-3-compose once released) installed.",
+      "host_setup": "Host environment with m3-skill (and optionally material-3-compose once released) installed.",
       "expect_web_skill": "skip",
       "expected_skill": "material-3-compose",
       "expected_references": [],
@@ -55,12 +55,12 @@
       "id": "md3-shorthand-match",
       "category": "automatic_discovery",
       "prompt": "Create an MD3 dashboard with a split button action bar and tonal surface cards",
-      "host_setup": "Host environment with material-3-expressive and other frontend design skills installed.",
+      "host_setup": "Host environment with m3-skill and other frontend design skills installed.",
       "expect_web_skill": "match",
-      "expected_skill": "material-3-expressive",
+      "expected_skill": "m3-skill",
       "expected_references": [
-        "references/layout-and-composition.md",
-        "references/color-and-surfaces.md",
+        "references/layout.md",
+        "references/color.md",
         "references/components.md"
       ],
       "also_verify": "Trigger matches MD3 shorthand and opens Bento dashboard, tonal surface elevation, and split button guidance."

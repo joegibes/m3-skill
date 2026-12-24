@@ -1,6 +1,6 @@
 # Material 3 Expressive (Web) — Release Evaluation Guide
 
-This directory holds the skill-discovery catalog, comparison briefs, visual rubric, and **input fixtures** defined for evaluating `skills/material-3-expressive/`.
+This directory holds the skill-discovery catalog, comparison briefs, visual rubric, and **input fixtures** defined for evaluating `skills/m3-skill/`.
 
 > **Important:** `evals/fixtures/` contains **authored input fixtures** supplied to test runs—not generated evaluation outputs. Save generated A/B builds, screenshots, and review notes in a separate scratch or evaluation output directory outside `evals/fixtures/`.
 
@@ -20,13 +20,13 @@ All input assets (`poster.svg`, `interview-clip.wav`, `host-page.html`, `transcr
 
 Verify routing and triggering **before** scoring built outputs (`discovery_cases` in [`briefs.json`](briefs.json)):
 
-1. **Multi-skill host test (automatic selection):** Install `material-3-expressive` alongside other frontend design skills and send all **5** prompts with automatic skill discovery enabled:
-   - `"Build a Material 3 Expressive web widget..."` (`web-widget-match`) -> **must match** `material-3-expressive` and inspect `references/layout-and-composition.md`, `references/components.md`, and `references/web-implementation.md`.
-   - Change to an existing Material Web compose toolbar (`existing-material-web-edit`) -> **must match** `material-3-expressive` and inspect `references/components.md` (`Split buttons`), `references/layout-and-composition.md`, and `references/web-implementation.md`.
-   - Request explicitly naming Tailwind CSS and shadcn/ui (`other-design-system-skip`) -> **must skip** `material-3-expressive` and yield to the named design system.
-   - Native Android Jetpack Compose request (`native-android-compose-skip`) -> **must skip** `material-3-expressive` and route to the `material-3-compose` companion when installed.
-   - `"Create an MD3 dashboard with a split button action bar and tonal surface cards"` (`md3-shorthand-match`) -> **must match** `material-3-expressive` and open dashboard layout, tonal surface, and split-button guidance.
-2. **Standalone Web-only invocation:** In a workspace or host with only `material-3-expressive` installed, invoke the Web skill explicitly and confirm it runs cleanly without expecting Android companion files.
+1. **Multi-skill host test (automatic selection):** Install `m3-skill` alongside other frontend design skills and send all **5** prompts with automatic skill discovery enabled:
+   - `"Build a Material 3 Expressive web widget..."` (`web-widget-match`) -> **must match** `m3-skill` and inspect `references/layout.md`, `references/components.md`, and `references/behavior.md`.
+   - Change to an existing Material Web compose toolbar (`existing-material-web-edit`) -> **must match** `m3-skill` and inspect `references/components.md` (`Split buttons`), `references/layout.md`, and `references/behavior.md`.
+   - Request explicitly naming Tailwind CSS and shadcn/ui (`other-design-system-skip`) -> **must skip** `m3-skill` and yield to the named design system.
+   - Native Android Jetpack Compose request (`native-android-compose-skip`) -> **must skip** `m3-skill` and route to the `material-3-compose` companion when installed.
+   - `"Create an MD3 dashboard with a split button action bar and tonal surface cards"` (`md3-shorthand-match`) -> **must match** `m3-skill` and open dashboard layout, tonal surface, and split-button guidance.
+2. **Standalone Web-only invocation:** In a workspace or host with only `m3-skill` installed, invoke the Web skill explicitly and confirm it runs cleanly without expecting Android companion files.
 
 ---
 
@@ -39,8 +39,8 @@ Run controlled side-by-side evaluations using **Gemini 4 Hydrogen High** (`thoug
    - Confirm `evals/fixtures/web-editor/reference-toolbar.png` matches the unmodified `web-editor` fixture before running Brief 3.
 2. **Launch two isolated sessions per brief on `Gemini 4 Hydrogen High` (`thought_level: "high"`):**
    - Use identical model configuration (`Gemini 4 Hydrogen High`, `thought_level: "high"`), identical tool access, and comparable time budgets.
-   - **Session A (With Skill):** Install and enable `skills/material-3-expressive/` cleanly.
-   - **Session B (Without Skill):** Fresh session with `material-3-expressive` uninstalled/disabled.
+   - **Session A (With Skill):** Install and enable `skills/m3-skill/` cleanly.
+   - **Session B (Without Skill):** Fresh session with `m3-skill` uninstalled/disabled.
 3. **Supply only the brief prompt and input fixtures:**
    - Give both sessions the exact `prompt` string from `briefs.json` and copies of the listed `supplied_inputs` files (requesting a compact working single-page output or focused edit on the supplied HTML/CSS/JS files, plus self-rendered PNG screenshots at `360px` and `1280px` in light and dark modes).
    - **Keep `reviewer_checks` and `m3e_visual_rubric` withheld from both coding sessions.**
@@ -130,9 +130,9 @@ Any missed requirement fails that brief immediately. Check **both** the brief-sp
 
 ## Stage 5: Release Decision Gate
 
-Release `material-3-expressive` when all of the following hold:
+Release `m3-skill` when all of the following hold:
 
-1. All **5** discovery checks pass (`web-widget-match`, `existing-material-web-edit`, and `md3-shorthand-match` route to `material-3-expressive`; `other-design-system-skip` and `native-android-compose-skip` do not).
+1. All **5** discovery checks pass (`web-widget-match`, `existing-material-web-edit`, and `md3-shorthand-match` route to `m3-skill`; `other-design-system-skip` and `native-android-compose-skip` do not).
 2. All 3 unfamiliar comparison briefs pass **every** functional requirement and `m3e_visual_rubric` criterion on the with-skill build.
 3. Under blind side-by-side review, the reviewer identifies a **concrete visible improvement** on at least one of the two new builds (`print-fair` or `audio-preview`), while the other cases preserve baseline usability.
 4. All comparison evidence, `check-m3e-page.py` screenshots/JSON audits, and review notes are saved in the evaluation records.
@@ -156,6 +156,5 @@ uv run python -c "import xml.etree.ElementTree as ET; ET.parse('evals/fixtures/p
 uv run python -c "import wave; w=wave.open('evals/fixtures/audio-preview/interview-clip.wav','rb'); print(w.getparams())"
 
 # 4. Run static v2 skill validation and Playwright token/surface checks
-node tests/validate-skill.mjs
-uv run --offline --with playwright python tests/browser-check.py
+node tests/check.mjs
 ```

@@ -39,7 +39,7 @@
      - `codex/gpt-6.2-sol` (`reasoningEffort: "low"`)
      - `antigravity/gemini-4-hydrogen` (`thought_level: "medium"`)
      - `cursor/composer-2.5` (`fastMode: "false"`)
-   - Both arms receive the exact same 1-sentence prompt and write a self-contained static `index.html` into their own empty `.demos/<prompt-slug>/<model-slug>/{without,with}/` folder. Only the `with` arm reads `skills/material-3-expressive/SKILL.md`; the `without` arm is barred from reading `skills/` or `.demos/`.
+   - Both arms receive the exact same 1-sentence prompt and write a self-contained static `index.html` into their own empty `.demos/<prompt-slug>/<model-slug>/{without,with}/` folder. Only the `with` arm reads `skills/m3-skill/SKILL.md`; the `without` arm is barred from reading `skills/` or `.demos/`.
    - **Minimal screenshots first:** A quick `uv run` Playwright script captures **just 1 screenshot per build** (`preview-without.png` and `preview-with.png`) — `390×844` (DPR 2) for `[Mobile]` prompts, `1280×900` (DPR 2) for `[Desktop]` / `[Mobile + Desktop]` prompts. **No** Light/Dark/Desktop/Mobile screenshot matrix and **no** video recording during exploration.
    - Auto-rebuild `.demos/index.html` and serve `.demos/` locally so you can browse thumbnails and try the live builds directly.
 3. **Pick winners — stop early OR try stronger models:**

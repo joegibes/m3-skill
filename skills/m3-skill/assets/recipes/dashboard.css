@@ -1,0 +1,15 @@
+.mixer { max-width: 60rem; }
+.mixer-pane { gap: 24px; align-items: start; }
+.mix-controls { display: grid; gap: 24px; }
+.mix-reading { padding: 20px 24px; border-radius: var(--md-sys-shape-corner-lg); }
+.mix-reading p { margin: 0; }
+.mix-reading small { font: var(--md-sys-typescale-title-lg); letter-spacing: 0; }
+.mix-reading #peak-source { min-block-size: 24px; }
+.list-item-trailing-text { font-variant-numeric: tabular-nums; }
+/* A live channel gets a tertiary badge, so state does not depend on the reading alone. */
+.channel-icon { --md-icon-size: 24px; box-sizing: content-box; padding: 8px; border-radius: 12px; background: var(--md-sys-color-surface-container-highest); }
+[data-enabled="true"] .channel-icon { --md-icon-fill: 1; --md-icon-color: var(--md-sys-color-on-tertiary-container); background: var(--md-sys-color-tertiary-container); }
+@media (min-width: 840px) {
+  .mixer { padding: 24px; }
+  .mixer-pane { grid-template-columns: 1fr 1fr; }
+}

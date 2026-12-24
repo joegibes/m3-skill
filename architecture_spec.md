@@ -1,14 +1,18 @@
 # Material 3 Expressive design skill
 
+> **Historical.** Describes an earlier version of the skill; file names and defaults here are out of date. See the [README](README.md) and [sources](sources/README.md) for the current state.
+
 **Architecture spec & implemented v2 status · December 2026 · for maintainers**
 
 Read the [user request](user_request.md) for the original project requirements and the [research handoff](research_handoff.md) for sources and review history.
 
-## Implemented web package
+## Implemented packages
 
-The [entrypoint](skills/material-3-expressive/SKILL.md) routes directly to app, editorial and existing UI work. The install includes thirteen local reference guides, pure [foundation tokens](skills/material-3-expressive/assets/m3e-tokens.css), [component CSS](skills/material-3-expressive/assets/m3e-components.css), a [settings flow](skills/material-3-expressive/assets/recipes/settings.html) and [collection controls](skills/material-3-expressive/assets/recipes/commands.html). Those recipes and the [Material Web form](skills/material-3-expressive/assets/recipes/material-web.html) open offline. The [Material Web guide](skills/material-3-expressive/references/material-web.md) indexes the pinned upstream documentation, diagrams, and component code. The [setup script](skills/material-3-expressive/scripts/init-web.mjs) composes the assets with the existing theme generator.
+The Web [entrypoint](skills/m3-skill/SKILL.md) routes directly to app, editorial and existing UI work with 15 local reference guides, modular component CSS partials (`assets/components/`), pure [foundation tokens](skills/m3-skill/assets/m3e-tokens.css), six offline recipes, local fonts/icons, a detect-first [setup script](skills/m3-skill/scripts/init-web.mjs), and a static [linter](skills/m3-skill/scripts/lint-m3e.mjs). The static shadcn registry in `docs/r/` ships 14 Light-DOM React + Tailwind CSS v4 components alongside `docs/llms.txt`.
 
-The [validation audit](tests/validation-audit.md) explains each packaging and browser gate. Chromium exercises both installed recipes at phone width, including state transitions and the computed surface and label colors. The original proposal below records historical layout, blueprint and release ideas. The native Compose companion is planned.
+The native Android Jetpack Compose companion skill is now implemented in [skills/material-3-compose/](skills/material-3-compose/SKILL.md) with five reference guides covering `MaterialExpressiveTheme`, Material You dynamic color, `MotionScheme` spring physics, `RoundedPolygon`/`Morph` shapes, expressive components (1.4+/1.5.0 reference baseline), adaptive scaffolds, edge-to-edge layout, accessibility, and Compose UI testing.
+
+The [validation audit](tests/validation-audit.md) explains each packaging and browser gate. `tests/validate-skill.mjs` verifies both skills, internal Markdown links, theme generation, strict linting of all 14 `docs/r/` items, and `evals/briefs.json` platform routing. Chromium exercises installed recipes at phone width, including state transitions and computed surface/label colors. The original proposal below records historical layout, blueprint and release ideas.
 
 ## Original architecture proposal
 
@@ -20,11 +24,11 @@ The Web release needs a `SKILL.md`, five references, a starter stylesheet, a the
 
 ## The instructions an agent receives
 
-Write the following block to `skills/material-3-expressive/SKILL.md`. Its instructions address the coding agent building a user's interface. Its file links are relative to that installed skill. The sections after the block tell the skill author what to build and test.
+Write the following block to `skills/m3-skill/SKILL.md`. Its instructions address the coding agent building a user's interface. Its file links are relative to that installed skill. The sections after the block tell the skill author what to build and test.
 
 ```markdown
 ---
-name: material-3-expressive
+name: m3-skill
 description: Use when building or updating a Material 3 Expressive web interface, including mobile web apps, editorial sites, dashboards, embedded widgets, and individual controls in an existing Material project.
 ---
 
@@ -60,11 +64,11 @@ For a focused edit, open the reference for that decision. Follow its Google Guid
 
 ## Package and source ownership
 
-Create the following files in the repository. Install the `skills/material-3-expressive` directory as a unit. Store the tools used to build and evaluate it at the repository root.
+Create the following files in the repository. Install the `skills/m3-skill` directory as a unit. Store the tools used to build and evaluate it at the repository root.
 
 ```text
 skills/
-  material-3-expressive/                    # first release, installs alone
+  m3-skill/                    # first release, installs alone
     SKILL.md
     references/
       layout-and-composition.md
@@ -159,7 +163,7 @@ Pair each foreground with the background it was designed for, such as `on-primar
 
 **Build the theme generator.** Pin Google's TypeScript Material Color Utilities to a release or revision, then bundle the code and its notices into the installed Node tool. Keep its source, dependency lockfile and build instructions in `tools/`. The user can run this version offline without installing dependencies in their Web project. Record the Node versions the maintainer tested.
 
-Run the command from the application project. For a project install in `.agents/skills`, an example is `node ".agents/skills/material-3-expressive/scripts/generate-theme.mjs" --seed "#00736B" --scheme tonal-spot --out "./theme.css"`. For a user-wide install, resolve the script relative to the loaded `SKILL.md` and keep the output in the project. Load the generated CSS after the starter.
+Run the command from the application project. For a project install in `.agents/skills`, an example is `node ".agents/skills/m3-skill/scripts/generate-theme.mjs" --seed "#00736B" --scheme tonal-spot --out "./theme.css"`. For a user-wide install, resolve the script relative to the loaded `SKILL.md` and keep the output in the project. Load the generated CSS after the starter.
 
 Accept a six-digit sRGB seed and an output path. Validate the input and resolve all roles used by the starter before replacing the output file. Emit light and dark rules with the same selectors, variables and precedence as the stock themes. Include the seed, scheme, contrast setting, library revision and color algorithm version in a CSS comment. Running the same input twice should produce identical CSS. If Node is unavailable, use the project's paired theme generator or a supplied complete pair. If neither exists, use the stock pair for the preview and tell the user that the brand colors still need generation. [Google's TypeScript implementation](https://github.com/material-foundation/material-color-utilities/tree/main/typescript)
 

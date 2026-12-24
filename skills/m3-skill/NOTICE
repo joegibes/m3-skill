@@ -1,0 +1,62 @@
+m3-skill
+Copyright 2026 joegibes
+
+This package is a derivative work of Material Web (@material/web) and is
+distributed under the Apache License, Version 2.0. A copy of that license
+is in LICENSE and in LICENSES/APACHE-2.0.txt.
+
+Material Web
+https://material-web.dev/
+https://github.com/material-components/material-web
+
+Copyright 2018-2023 Google, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+The Material Web portions are from @material/web version
+2.5.1-nightly.86a9ab8.0
+(https://github.com/material-components/material-web), Copyright Google LLC,
+Apache License 2.0.
+
+Modifications to those portions: assets/material-web.css joins
+the published labs/gb component stylesheets with comments removed;
+assets/m3e.css contains the slider stylesheet limited to inputs
+inside .slider; assets/m3e.js bundles the published component
+behavior with additional page helpers and minifies it. The build is in
+tools/material-web of https://github.com/joegibes/m3-skill.
+
+This package does not grant any right to use Google trademarks, including
+Material, Material Design, and Material Web, except as required for
+reasonable and customary attribution of the original work.
+
+Other components keep their own licenses:
+
+- @material/material-color-utilities 0.4.0, Apache License 2.0.
+  See LICENSES/material-color-utilities-APACHE-2.0.txt.
+
+- lit, BSD 3-Clause License, bundled into assets/m3e.js.
+  See LICENSES/lit-BSD-3-Clause.txt.
+
+- Material shape geometry in assets/shapes.css and m3e.css, from
+  AndroidX MaterialShapes through material-shapes-ts 0.3.0, Apache
+  License 2.0.
+
+- Material Symbols Rounded, Apache License 2.0
+  (https://github.com/google/material-design-icons).
+
+- Google Sans Flex and Roboto Flex, SIL Open Font License 1.1.
+  These font files are not covered by the Apache License.
+  See assets/fonts/googlesansflex-OFL.txt and assets/fonts/robotoflex-OFL.txt.
+
+The color role diagrams in assets/figures are unmodified, from the
+Material Web documentation, Apache License 2.0.

@@ -1,0 +1,16 @@
+.editions { max-width: 66rem; padding: 12px clamp(16px, 4vw, 48px) 48px; }
+.studio { font: var(--md-sys-typescale-emphasized-title-lg); }
+.spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(16px, 4vw, 48px); padding: clamp(24px, 5vw, 64px); border-radius: var(--md-sys-shape-corner-xl); }
+.spread h1 { margin: 0 0 24px; text-wrap: balance; font: 600 clamp(2.25rem, 5vw, 4.25rem)/1.04 var(--md-ref-typeface-brand); letter-spacing: -.03em; }
+.print { position: relative; aspect-ratio: 1; overflow: clip; background: var(--md-sys-color-tertiary-container); clip-path: var(--m3e-shape-cookie-4-sided); }
+.print::before, .print::after { content: ""; position: absolute; border-radius: 50%; width: 105%; height: 115%; }
+.print::before { top: 34%; left: -42%; background: var(--md-sys-color-primary); }
+.print::after { top: 55%; left: 28%; background: var(--md-sys-color-tertiary); }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 8px; margin: 32px 0 0; padding: 0; border: 0; }
+.options legend { padding: 0 0 12px; font: var(--md-sys-typescale-title-lg); }
+.options .card { flex-direction: row; display: flex; align-items: center; gap: 4px; padding: 8px 16px 8px 8px; cursor: pointer; transition: border-radius var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial); }
+.options .card:has(:checked) { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; border-radius: var(--md-sys-shape-corner-xl); }
+@media (max-width: 599px) {
+  .spread { grid-template-columns: 1fr; }
+  .print { aspect-ratio: 3/2; clip-path: none; border-radius: var(--md-sys-shape-corner-lg); }
+}

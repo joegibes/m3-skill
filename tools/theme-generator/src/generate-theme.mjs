@@ -95,7 +95,7 @@ Generate paired light and dark Material 3 color tokens from a single seed color.
 
 Options:
   --seed <hex>       Required six-digit sRGB hex color (e.g. "#00736B").
-  --scheme <name>    expressive (default) | tonal-spot | fidelity | vibrant | content | neutral
+  --scheme <name>    tonal-spot (default) | vibrant | expressive | fidelity | content | neutral
   --contrast <val>   standard (0.0, default) | medium (0.5) | high (1.0) | number in [-1.0, 1.0]
   --spec <ver>       Color algorithm spec: 2025 (default) | 2021
   --format <type>    Output format: css (default) | tailwind | json
@@ -114,7 +114,7 @@ function fail(message) {
 function parseArgs(argv) {
   const opts = {
     seed: null,
-    scheme: 'expressive',
+    scheme: 'tonal-spot',
     contrastRaw: 'standard',
     contrastLevel: 0.0,
     spec: '2025',
