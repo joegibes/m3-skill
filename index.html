@@ -3,55 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All-in-One Interactive Previews</title>
+  <title>Material 3 Expressive skill: without and with</title>
+  <meta name="description" content="The same app prompt, built by AI models without and with the Material 3 Expressive skill. Try both side by side.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./m3e-tokens.css">
-  <link rel="stylesheet" href="./theme.css">
-  <link rel="stylesheet" href="./m3e-components.css">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./fonts/embedded.css">
-  <script defer src="./m3e-ui.js"></script>
-  <script defer src="./demos-manifest.js"></script>
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="fonts/type.css">
+  <link rel="stylesheet" href="material-web.css">
+  <link rel="stylesheet" href="m3e.css">
+  <link rel="stylesheet" href="shapes.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="m3e.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="mast">
-    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <h1>All-in-One Interactive Previews</h1></div>
-    <button type="button" class="m3e-icon-button" id="appearance" aria-label="Switch to dark theme"><span class="m3e-symbol" data-icon="dark_mode" aria-hidden="true"></span></button>
-  </header>
-  <div class="layout">
-    <aside>
-      <label class="mobile-library picker"><span class="m3e-symbol" data-icon="view_carousel" aria-hidden="true"></span>
-        <select id="mobile-demo" aria-label="Choose a demo"></select><span class="caret" aria-hidden="true"></span></label>
-      <nav id="library" aria-label="Demo library"></nav>
-    </aside>
-    <main>
-      <div class="heading"><h2 id="title">Home Assistant Mobile</h2>
-        <div class="m3e-connected-group switches" id="modes" role="group" aria-label="Preview layout"></div></div>
-      <div class="toolbar">
-        <div class="model-pickers">
-        <label class="model picker" id="model-control"><span class="m3e-symbol" data-icon="neurology" aria-hidden="true"></span>
-          <select id="model" aria-label="Model"></select><span class="caret" aria-hidden="true"></span></label>
-        <label class="model picker" id="comparison-model-control" hidden><span class="m3e-symbol" data-icon="compare_arrows" aria-hidden="true"></span>
-          <select id="comparison-model" aria-label="Right preview model"></select><span class="caret" aria-hidden="true"></span></label>
-        </div>
-        <div class="m3e-connected-group switches" id="viewport" role="group" aria-label="Viewport"></div>
+  <main>
+    <header class="m3e-title-row">
+      <h1>Material 3 Expressive skill</h1>
+      <button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme"><span class="md-icon" aria-hidden="true">dark_mode</span></button>
+    </header>
+    <p class="intro">One prompt, built without and with the skill. Both apps are live, so try them. <a href="https://github.com/joegibes/m3-skill">Get the skill on GitHub</a></p>
+    <blockquote>“Build a Material 3 Expressive smart home app for lights, thermostat, cameras, and door locks. It is a web app used mostly on a phone, and it should also work on a desktop screen.”</blockquote>
+
+    <form class="controls" autocomplete="off">
+      <div class="btn-group btn-group-connected" role="radiogroup" aria-label="Model">
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="model" value="gemini-helium" checked>Gemini Helium</label>
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="model" value="claude-sonnet-5-6">Claude Sonnet 5.6</label>
       </div>
-      <div class="single-arms m3e-connected-group" id="arms" role="group" aria-label="Skill version" hidden></div>
-      <div class="panes" id="panes"></div><p role="status" id="status" hidden></p>
-    </main>
-  </div>
-  <template id="pane">
-    <section class="pane">
-      <header class="pane-header"><div class="pane-title">
-        <label class="arm-picker picker"><select aria-label="Skill version"></select><span class="caret" aria-hidden="true"></span></label>
-        <span class="dimension"></span></div>
-        <div class="actions"><button class="m3e-icon-button reload" aria-label="Reload preview" title="Reload preview"><span class="m3e-symbol" data-icon="refresh" aria-hidden="true"></span></button>
-        <a class="m3e-icon-button external" target="_blank" rel="noopener" aria-label="Open full screen in a new tab" title="Open full screen in a new tab"><span class="m3e-symbol" data-icon="open_in_new" aria-hidden="true"></span></a></div>
-      </header>
-      <div class="canvas"><div class="device"><iframe title="Live demo"></iframe></div></div>
-    </section>
-  </template>
+      <div class="btn-group btn-group-connected" id="sizes" role="radiogroup" aria-label="Screen size">
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="size" value="phone" checked>Phone</label>
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="size" value="desktop">Desktop</label>
+      </div>
+      <div class="btn-group btn-group-connected" id="arms" role="radiogroup" aria-label="Shown app">
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="arm" value="without">Without skill</label>
+        <label class="btn btn-tonal btn-sm"><input type="radio" name="arm" value="with" checked>With skill</label>
+      </div>
+    </form>
+
+    <div class="panes">
+      <section data-arm="without" aria-labelledby="without-title">
+        <header><h2 id="without-title">Without skill</h2><a class="btn btn-text btn-sm" target="_blank" rel="noopener" aria-label="Open the app without the skill in a new tab">Open</a></header>
+        <div class="screen"><iframe title="Smart home app built without the skill"></iframe></div>
+      </section>
+      <section data-arm="with" aria-labelledby="with-title">
+        <header><h2 id="with-title">With skill</h2><a class="btn btn-text btn-sm" target="_blank" rel="noopener" aria-label="Open the app with the skill in a new tab">Open</a></header>
+        <div class="screen"><iframe title="Smart home app built with the skill"></iframe></div>
+      </section>
+    </div>
+    <p class="note">One run per model and side, with no design fixes afterwards. Gemini Helium ran at high effort and Claude Sonnet 5.6 at medium.</p>
+  </main>
 </body>
 </html>

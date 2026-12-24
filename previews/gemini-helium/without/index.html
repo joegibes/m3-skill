@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="terracotta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F2" id="meta-theme-color" />
+  <title>Home — Smart Home Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme & palette early to prevent flash of unthemed content
+    (function () {
+      try {
+        var raw = localStorage.getItem('hearth_home_state_v1');
+        if (raw) {
+          var s = JSON.parse(raw);
+          if (s && s.prefs) {
+            if (s.prefs.theme === 'dark' || s.prefs.theme === 'light') {
+              document.documentElement.setAttribute('data-theme', s.prefs.theme);
+            }
+            if (s.prefs.palette) {
+              document.documentElement.setAttribute('data-palette', s.prefs.palette);
+            }
+            if (s.prefs.reduceMotion) {
+              document.documentElement.setAttribute('data-motion', 'reduced');
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Expressive Navigation Rail -->
+    <nav class="nav-rail" aria-label="Main navigation">
+      <div class="rail-brand">
+        <button class="brand-badge" id="rail-brand-btn" title="Maple House" aria-label="Home overview">
+          <span class="brand-logo" id="rail-brand-icon"></span>
+        </button>
+      </div>
+      <div class="rail-items" id="rail-nav-items"></div>
+      <div class="rail-footer">
+        <button class="icon-btn tonal" id="rail-theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+        <button class="icon-btn" id="rail-settings-btn" aria-label="Appearance and settings" title="Appearance and settings"></button>
+      </div>
+    </nav>
+
+    <!-- Main Scrollable Region -->
+    <div class="app-main">
+      <!-- Expressive Top App Bar -->
+      <header class="top-bar" id="top-bar">
+        <div class="top-bar-left">
+          <button class="home-pill" id="home-selector-btn" aria-haspopup="dialog" aria-label="Home location and status">
+            <span class="home-pill-dot" aria-hidden="true"></span>
+            <span id="home-name-label">Maple House</span>
+            <span class="home-pill-chevron" id="home-pill-chevron"></span>
+          </button>
+          <span class="top-bar-subtitle" id="top-bar-subtitle">Thursday, Dec 24</span>
+        </div>
+        <div class="top-bar-actions">
+          <button class="icon-btn" id="top-theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+          <button class="icon-btn tonal" id="top-settings-btn" aria-label="Appearance and settings" title="Appearance and settings"></button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main class="view-container" id="view-container" tabindex="-1">
+        <!-- Populated dynamically by app.js -->
+      </main>
+    </div>
+
+    <!-- Mobile Expressive Floating Pill Navigation Bar -->
+    <nav class="floating-nav" aria-label="Bottom navigation" id="floating-nav">
+      <div class="floating-nav-pill" id="bottom-nav-items"></div>
+    </nav>
+  </div>
+
+  <!-- Expressive Snackbar / Toast Region -->
+  <div class="snackbar-host" aria-live="polite" aria-atomic="true">
+    <div class="snackbar" id="snackbar" role="status">
+      <span class="snackbar-icon" id="snackbar-icon"></span>
+      <span class="snackbar-text" id="snackbar-text"></span>
+      <button class="snackbar-action" id="snackbar-action" hidden></button>
+    </div>
+  </div>
+
+  <!-- Reusable Bottom Sheet / Modal Dialog -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+    <div class="sheet-surface" id="sheet-surface" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-handle-wrap" aria-hidden="true">
+        <div class="sheet-handle"></div>
+      </div>
+      <div class="sheet-header">
+        <div class="sheet-header-text">
+          <h2 class="sheet-title" id="sheet-title">Details</h2>
+          <p class="sheet-subtitle" id="sheet-subtitle" hidden></p>
+        </div>
+        <button class="icon-btn tonal" id="sheet-close-btn" aria-label="Close dialog"></button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Camera Viewer Dialog -->
+  <div class="camera-modal-backdrop" id="camera-modal-backdrop" hidden>
+    <div class="camera-modal" id="camera-modal" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title">
+      <!-- Populated dynamically by app.js -->
+    </div>
+  </div>
+
+  <!-- Classic deferred scripts so opening index.html directly via file:// always works -->
+  <script src="icons.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="cameras.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

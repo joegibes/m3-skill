@@ -1,0 +1,73 @@
+/*
+ * Material 3 Expressive generated theme tokens
+ * Seed: #246A63
+ * Scheme: tonal-spot
+ * Contrast: standard (0.0)
+ * Color algorithm spec: 2025
+ * Generator: @material/material-color-utilities@0.4.0 (tested on Node v23.10.0)
+ */
+
+:root {
+  color-scheme: light dark;
+  --md-sys-color-primary: light-dark(#1e6a63, #9cd1c9);
+  --md-sys-color-on-primary: light-dark(#e2fffa, #0f4843);
+  --md-sys-color-primary-container: light-dark(#a8f0e6, #265b55);
+  --md-sys-color-on-primary-container: light-dark(#045c55, #b8eee6);
+  --md-sys-color-primary-fixed: light-dark(#a8f0e6, #b7ede5);
+  --md-sys-color-primary-fixed-dim: light-dark(#9be2d8, #a9dfd7);
+  --md-sys-color-on-primary-fixed: light-dark(#004842, #0e4742);
+  --md-sys-color-on-primary-fixed-variant: light-dark(#18665f, #30645e);
+  --md-sys-color-secondary: light-dark(#4a6460, #b1ccc7);
+  --md-sys-color-on-secondary: light-dark(#e2fffa, #2c4541);
+  --md-sys-color-secondary-container: light-dark(#cce8e3, #27403d);
+  --md-sys-color-on-secondary-container: light-dark(#3d5653, #a9c5c0);
+  --md-sys-color-secondary-fixed: light-dark(#cce8e3, #cce8e3);
+  --md-sys-color-secondary-fixed-dim: light-dark(#bedad5, #bedad5);
+  --md-sys-color-on-secondary-fixed: light-dark(#2b4441, #2b4441);
+  --md-sys-color-on-secondary-fixed-variant: light-dark(#47605d, #47605d);
+  --md-sys-color-tertiary: light-dark(#356579, #d9f2ff);
+  --md-sys-color-on-tertiary: light-dark(#f3faff, #2d5e72);
+  --md-sys-color-tertiary-container: light-dark(#b6e7fe, #b6e7fe);
+  --md-sys-color-on-tertiary-container: light-dark(#245669, #245669);
+  --md-sys-color-tertiary-fixed: light-dark(#b6e7fe, #b6e7fe);
+  --md-sys-color-tertiary-fixed-dim: light-dark(#a9d9f0, #a9d9f0);
+  --md-sys-color-on-tertiary-fixed: light-dark(#094356, #094356);
+  --md-sys-color-on-tertiary-fixed-variant: light-dark(#2f6073, #2f6073);
+  --md-sys-color-error: light-dark(#a83836, #fa746f);
+  --md-sys-color-on-error: light-dark(#fff7f6, #490006);
+  --md-sys-color-error-container: light-dark(#fa746f, #871f21);
+  --md-sys-color-on-error-container: light-dark(#6e0a12, #ff9993);
+  --md-sys-color-surface: light-dark(#f6faf8, #0a0f0e);
+  --md-sys-color-surface-dim: light-dark(#d1dcda, #0a0f0e);
+  --md-sys-color-surface-bright: light-dark(#f6faf8, #242e2c);
+  --md-sys-color-surface-container-lowest: light-dark(#ffffff, #000000);
+  --md-sys-color-surface-container-low: light-dark(#eef5f3, #0e1514);
+  --md-sys-color-surface-container: light-dark(#e7f0ed, #131b1a);
+  --md-sys-color-surface-container-high: light-dark(#e1eae8, #192120);
+  --md-sys-color-surface-container-highest: light-dark(#d9e5e2, #1d2826);
+  --md-sys-color-on-surface: light-dark(#2a3433, #dce8e5);
+  --md-sys-color-on-surface-variant: light-dark(#56615f, #a2adab);
+  --md-sys-color-outline: light-dark(#727d7b, #6d7875);
+  --md-sys-color-outline-variant: light-dark(#a9b4b2, #3f4a48);
+  --md-sys-color-inverse-surface: light-dark(#0a0f0e, #f6faf8);
+  --md-sys-color-inverse-on-surface: light-dark(#999e9c, #515655);
+  --md-sys-color-inverse-primary: light-dark(#b6fef4, #346862);
+  --md-sys-color-scrim: light-dark(#000000, #000000);
+  --md-sys-color-shadow: light-dark(#000000, #000000);
+  --md-custom-color-success: light-dark(#006c4f, #7bd8b3);
+  --md-custom-color-on-success: light-dark(#ffffff, #003828);
+  --md-custom-color-success-container: light-dark(#b8eed5, #1c4f3d);
+  --md-custom-color-on-success-container: light-dark(#002116, #b8eed5);
+  --md-custom-color-warning: light-dark(#775a00, #ecc15b);
+  --md-custom-color-on-warning: light-dark(#ffffff, #3f2e00);
+  --md-custom-color-warning-container: light-dark(#ffdf9b, #58440e);
+  --md-custom-color-on-warning-container: light-dark(#251a00, #ffdf9b);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

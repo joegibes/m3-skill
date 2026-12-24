@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — Smart Home</title>
+  <link rel="stylesheet" href="fonts/type.css">
+  <link rel="stylesheet" href="material-web.css">
+  <link rel="stylesheet" href="m3e.css">
+  <link rel="stylesheet" href="shapes.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="m3e.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="m3e-shell">
+    <nav class="nav-rail nav-rail-vertical nav-rail-align-top" aria-label="Main">
+      <div class="nav-rail-items">
+        <a class="nav-rail-item nav-rail-item-vertical" href="#home">
+          <span class="nav-rail-item-content">
+            <span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">home</span></span></span>
+            <span class="nav-rail-item-label">Home</span>
+          </span>
+        </a>
+        <a class="nav-rail-item nav-rail-item-vertical" href="#lights">
+          <span class="nav-rail-item-content">
+            <span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">lightbulb</span></span></span>
+            <span class="nav-rail-item-label">Lights</span>
+          </span>
+        </a>
+        <a class="nav-rail-item nav-rail-item-vertical" href="#climate">
+          <span class="nav-rail-item-content">
+            <span class="nav-rail-item-indicator"><span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">thermostat</span></span></span>
+            <span class="nav-rail-item-label">Climate</span>
+          </span>
+        </a>
+        <a class="nav-rail-item nav-rail-item-vertical" href="#cameras">
+          <span class="nav-rail-item-content">
+            <span class="nav-rail-item-indicator">
+              <span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">videocam</span></span>
+              <span class="nav-rail-item-badge nav-rail-item-badge-dot" id="nav-badge-cams-rail" hidden></span>
+            </span>
+            <span class="nav-rail-item-label">Cameras</span>
+          </span>
+        </a>
+        <a class="nav-rail-item nav-rail-item-vertical" href="#locks">
+          <span class="nav-rail-item-content">
+            <span class="nav-rail-item-indicator">
+              <span class="nav-rail-item-icon"><span class="md-icon" aria-hidden="true">lock</span></span>
+              <span class="nav-rail-item-badge" id="nav-badge-locks-rail" hidden></span>
+            </span>
+            <span class="nav-rail-item-label">Locks</span>
+          </span>
+        </a>
+      </div>
+    </nav>
+
+    <main id="main-scroll">
+      <div class="canvas">
+        <header class="m3e-title-row top-bar">
+          <div class="title-group">
+            <h1 id="view-title" tabindex="-1">Home</h1>
+            <span class="live-chip" id="header-clock" aria-label="Current time"></span>
+          </div>
+          <div class="top-bar-actions">
+            <button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme" data-tooltip="Switch theme">
+              <span class="md-icon" aria-hidden="true">dark_mode</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="m3e-view" id="view-root">
+          <!-- HOME OVERVIEW -->
+          <section id="view-home" class="view-section" aria-label="Home overview">
+            <div class="home-grid">
+              <div class="stack-lg">
+                <article class="hero-climate m3e-role-surface" aria-labelledby="home-climate-heading">
+                  <div class="hero-climate-top">
+                    <div class="hero-climate-copy">
+                      <h2 id="home-climate-heading" class="hero-label">Thermostat</h2>
+                      <p class="m3e-focal-value hero-temp"><span id="home-temp-current">70</span><small id="home-temp-unit">°F</small></p>
+                      <p class="hero-meta" id="home-temp-target">Set to 72°</p>
+                      <p class="hero-sub" id="home-temp-state">Heating · 44% humidity</p>
+                    </div>
+                    <div class="climate-emblem" id="home-climate-emblem" aria-hidden="true">
+                      <span class="md-icon" id="home-climate-icon">mode_heat</span>
+                    </div>
+                  </div>
+                  <div class="hero-climate-actions">
+                    <div class="hero-step-group" role="group" aria-label="Adjust target temperature">
+                      <button type="button" class="icon-btn icon-btn-tonal icon-btn-md hero-ctrl-btn" id="home-temp-down" aria-label="Decrease target temperature">
+                        <span class="md-icon" aria-hidden="true">remove</span>
+                      </button>
+                      <button type="button" class="icon-btn icon-btn-tonal icon-btn-md hero-ctrl-btn" id="home-temp-up" aria-label="Increase target temperature">
+                        <span class="md-icon" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+                    <a class="btn btn-tonal btn-sm hero-link-btn" href="#climate">
+                      Open climate
+                      <span class="md-icon" aria-hidden="true">chevron_right</span>
+                    </a>
+                  </div>
+                </article>
+
+                <section class="m3e-pane" aria-labelledby="home-scenes-heading">
+                  <div class="pane-head">
+                    <h2 id="home-scenes-heading">Scenes</h2>
+                    <span class="pane-meta" id="home-scene-note"></span>
+                  </div>
+                  <div class="btn-group btn-group-standard m3e-fill scene-grid-3" role="group" aria-label="Home scenes">
+                    <button type="button" class="btn btn-tonal btn-sm" data-scene="home">
+                      <span class="md-icon" aria-hidden="true">home</span>Home
+                    </button>
+                    <button type="button" class="btn btn-tonal btn-sm" data-scene="away">
+                      <span class="md-icon" aria-hidden="true">directions_walk</span>Away
+                    </button>
+                    <button type="button" class="btn btn-tonal btn-sm" data-scene="night">
+                      <span class="md-icon" aria-hidden="true">bedtime</span>Night
+                    </button>
+                  </div>
+                </section>
+
+                <section class="m3e-pane" aria-labelledby="home-locks-heading">
+                  <div class="pane-head">
+                    <div>
+                      <h2 id="home-locks-heading">Door locks</h2>
+                      <p class="pane-meta" id="home-locks-summary"></p>
+                    </div>
+                    <div class="pane-head-actions">
+                      <button type="button" class="btn btn-filled btn-xs" id="home-lock-all">Lock all</button>
+                      <a class="btn btn-text btn-xs" href="#locks">Manage</a>
+                    </div>
+                  </div>
+                  <ul class="list list-segmented" id="home-locks-list"></ul>
+                </section>
+              </div>
+
+              <div class="stack-lg">
+                <section class="m3e-pane" aria-labelledby="home-lights-heading">
+                  <div class="pane-head">
+                    <div>
+                      <h2 id="home-lights-heading">Lights</h2>
+                      <p class="pane-meta" id="home-lights-summary"></p>
+                    </div>
+                    <div class="pane-head-actions">
+                      <button type="button" class="btn btn-tonal btn-xs" id="home-lights-master">All off</button>
+                      <a class="btn btn-text btn-xs" href="#lights">Manage</a>
+                    </div>
+                  </div>
+                  <div class="tile-grid" id="home-lights-grid"></div>
+                </section>
+
+                <section class="m3e-pane" aria-labelledby="home-cams-heading">
+                  <div class="pane-head">
+                    <div>
+                      <h2 id="home-cams-heading">Cameras</h2>
+                      <p class="pane-meta" id="home-cams-summary"></p>
+                    </div>
+                    <a class="btn btn-text btn-xs" href="#cameras">View all</a>
+                  </div>
+                  <div class="home-cam-grid" id="home-cam-grid"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- LIGHTS -->
+          <section id="view-lights" class="view-section" hidden aria-label="Lights">
+            <div class="two-pane lights-layout">
+              <div class="stack-lg">
+                <section class="m3e-pane lights-summary-pane" aria-label="Lighting summary">
+                  <div class="summary-strip">
+                    <div>
+                      <p class="summary-value" id="lights-on-count">4 on</p>
+                      <p class="pane-meta" id="lights-watts">168 W est.</p>
+                    </div>
+                    <button type="button" class="btn btn-filled btn-sm" id="lights-master-btn">All off</button>
+                  </div>
+                  <div class="btn-group btn-group-standard m3e-fill scene-grid-4" role="group" aria-label="Light scenes">
+                    <button type="button" class="btn btn-tonal btn-sm" data-light-scene="bright">Bright</button>
+                    <button type="button" class="btn btn-tonal btn-sm" data-light-scene="relax">Relax</button>
+                    <button type="button" class="btn btn-tonal btn-sm" data-light-scene="reading">Reading</button>
+                    <button type="button" class="btn btn-tonal btn-sm" data-light-scene="off">Off</button>
+                  </div>
+                </section>
+
+                <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-label="Filter lights">
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="light-filter" value="all" checked>All</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="light-filter" value="on">On</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="light-filter" value="indoor">Inside</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="light-filter" value="outdoor">Outside</label>
+                </div>
+
+                <section class="m3e-pane" aria-labelledby="lights-list-heading">
+                  <div class="pane-head">
+                    <h2 id="lights-list-heading">Fixtures</h2>
+                    <span class="pane-meta" id="lights-filter-count"></span>
+                  </div>
+                  <ul class="list list-segmented" id="lights-list"></ul>
+                  <div class="empty-state" id="lights-empty" hidden>
+                    <p id="lights-empty-text">No lights match this filter.</p>
+                    <button type="button" class="btn btn-tonal btn-sm" id="lights-clear-filter">Show all lights</button>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="m3e-pane inspector-pane" id="lights-inspector" aria-label="Selected light controls"></aside>
+            </div>
+          </section>
+
+          <!-- CLIMATE -->
+          <section id="view-climate" class="view-section" hidden aria-label="Climate">
+            <div class="two-pane climate-layout">
+              <div class="stack-lg">
+                <section class="m3e-pane climate-hero-pane" aria-label="Thermostat controls">
+                  <div class="thermostat-stage">
+                    <button type="button" class="icon-btn icon-btn-tonal icon-btn-md dial-step-btn" id="climate-down" aria-label="Decrease target temperature">
+                      <span class="md-icon" aria-hidden="true">remove</span>
+                    </button>
+                    <div class="thermostat-dial" id="climate-dial" data-mode="heat">
+                      <div class="thermostat-dial-inner">
+                        <span class="dial-state-badge" id="climate-status-badge">Heating</span>
+                        <p class="m3e-focal-value dial-temp"><span id="climate-target-val">72</span><small id="climate-target-unit">°F</small></p>
+                        <p class="dial-inside" id="climate-inside-line">Inside 70° · 44%</p>
+                      </div>
+                    </div>
+                    <button type="button" class="icon-btn icon-btn-tonal icon-btn-md dial-step-btn" id="climate-up" aria-label="Increase target temperature">
+                      <span class="md-icon" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="row">
+                      <label for="climate-slider">Target temperature</label>
+                      <output id="climate-slider-out" for="climate-slider">72°F</output>
+                    </div>
+                    <input type="range" id="climate-slider" min="50" max="85" step="1" value="72" data-size="md" data-labeled>
+                  </div>
+
+                  <div class="stack-sm">
+                    <span class="field-heading">Mode</span>
+                    <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-label="Thermostat mode">
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="hvac-mode" value="heat" checked>Heat</label>
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="hvac-mode" value="cool">Cool</label>
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="hvac-mode" value="auto">Auto</label>
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="hvac-mode" value="off">Off</label>
+                    </div>
+                  </div>
+
+                  <div class="stack-sm">
+                    <span class="field-heading">Fan</span>
+                    <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-label="Fan mode">
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="hvac-fan" value="auto" checked>Auto</label>
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="hvac-fan" value="on">On</label>
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="hvac-fan" value="circulate">Circulate</label>
+                    </div>
+                  </div>
+
+                  <label class="row setting-toggle-row">
+                    <span>
+                      <strong class="row-title">Eco away mode</strong>
+                      <span class="row-sub" id="climate-eco-sub">Holds 62° to save energy</span>
+                    </span>
+                    <input type="checkbox" role="switch" class="switch" id="climate-eco">
+                  </label>
+                </section>
+              </div>
+
+              <div class="stack-lg">
+                <section class="m3e-pane" aria-labelledby="sensors-heading">
+                  <div class="pane-head">
+                    <h2 id="sensors-heading">Room sensors</h2>
+                    <span class="pane-meta">Live</span>
+                  </div>
+                  <ul class="list list-segmented" id="sensors-list"></ul>
+                </section>
+
+                <section class="m3e-pane" aria-labelledby="schedule-heading">
+                  <div class="pane-head">
+                    <h2 id="schedule-heading">Daily schedule</h2>
+                    <span class="pane-meta">Tap to edit</span>
+                  </div>
+                  <ul class="list list-segmented" id="schedule-list"></ul>
+                </section>
+
+                <section class="m3e-pane" aria-labelledby="units-heading">
+                  <div class="row">
+                    <h2 id="units-heading" class="inline-h2">Temperature scale</h2>
+                    <div class="btn-group btn-group-connected unit-group" role="radiogroup" aria-label="Temperature scale">
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="temp-unit" value="F" checked>°F</label>
+                      <label class="btn btn-tonal btn-sm"><input type="radio" name="temp-unit" value="C">°C</label>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- CAMERAS -->
+          <section id="view-cameras" class="view-section" hidden aria-label="Cameras">
+            <div class="two-pane cameras-layout">
+              <div class="stack-lg">
+                <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-label="Filter cameras">
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="cam-filter" value="all" checked>All</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="cam-filter" value="live">Live</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="cam-filter" value="motion">Motion</label>
+                </div>
+
+                <div class="camera-grid" id="camera-grid"></div>
+                <div class="empty-state m3e-pane" id="cameras-empty" hidden>
+                  <p id="cameras-empty-text">No cameras match this filter.</p>
+                  <button type="button" class="btn btn-tonal btn-sm" id="cameras-clear-filter">Show all cameras</button>
+                </div>
+
+                <section class="m3e-pane" aria-labelledby="cam-events-heading">
+                  <div class="pane-head">
+                    <div>
+                      <h2 id="cam-events-heading">Recent events</h2>
+                      <p class="pane-meta" id="cam-events-summary"></p>
+                    </div>
+                    <button type="button" class="btn btn-text btn-xs" id="cam-mark-reviewed">Mark read</button>
+                  </div>
+                  <ul class="list list-segmented" id="cam-events-list"></ul>
+                </section>
+              </div>
+
+              <aside class="m3e-pane inspector-pane" id="cameras-inspector" aria-label="Selected camera controls"></aside>
+            </div>
+          </section>
+
+          <!-- LOCKS -->
+          <section id="view-locks" class="view-section" hidden aria-label="Door locks">
+            <div class="two-pane locks-layout">
+              <div class="stack-lg">
+                <article class="locks-hero" id="locks-hero" data-secured="false" aria-labelledby="locks-hero-title">
+                  <div class="locks-hero-main">
+                    <div class="lock-emblem" id="locks-hero-emblem" aria-hidden="true">
+                      <span class="md-icon" id="locks-hero-icon">lock_open</span>
+                    </div>
+                    <div>
+                      <h2 id="locks-hero-title">1 door unlocked</h2>
+                      <p id="locks-hero-sub">Garage side is open</p>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-filled btn-sm" id="locks-lock-all">Lock all</button>
+                </article>
+
+                <section class="m3e-pane" aria-labelledby="locks-list-heading">
+                  <div class="pane-head">
+                    <h2 id="locks-list-heading">Entry points</h2>
+                    <span class="pane-meta" id="locks-count-meta">4 doors</span>
+                  </div>
+                  <ul class="list list-segmented" id="locks-list"></ul>
+                </section>
+
+                <section class="m3e-pane" aria-labelledby="locks-log-heading">
+                  <div class="pane-head">
+                    <h2 id="locks-log-heading">Activity</h2>
+                    <span class="pane-meta">Recent</span>
+                  </div>
+                  <ul class="list list-segmented" id="locks-log-list"></ul>
+                </section>
+              </div>
+
+              <aside class="m3e-pane inspector-pane" id="locks-inspector" aria-label="Selected lock controls"></aside>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <nav class="nav-bar nav-bar-vertical" aria-label="Main">
+      <a class="nav-bar-item" href="#home">
+        <span class="nav-bar-item-content">
+          <span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">home</span></span></span>
+          <span class="nav-bar-item-label">Home</span>
+        </span>
+      </a>
+      <a class="nav-bar-item" href="#lights">
+        <span class="nav-bar-item-content">
+          <span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">lightbulb</span></span></span>
+          <span class="nav-bar-item-label">Lights</span>
+        </span>
+      </a>
+      <a class="nav-bar-item" href="#climate">
+        <span class="nav-bar-item-content">
+          <span class="nav-bar-item-icon-container"><span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">thermostat</span></span></span>
+          <span class="nav-bar-item-label">Climate</span>
+        </span>
+      </a>
+      <a class="nav-bar-item" href="#cameras">
+        <span class="nav-bar-item-content">
+          <span class="nav-bar-item-icon-container">
+            <span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">videocam</span></span>
+            <span class="nav-bar-item-badge nav-bar-item-badge-dot" id="nav-badge-cams-bar" hidden></span>
+          </span>
+          <span class="nav-bar-item-label">Cameras</span>
+        </span>
+      </a>
+      <a class="nav-bar-item" href="#locks">
+        <span class="nav-bar-item-content">
+          <span class="nav-bar-item-icon-container">
+            <span class="nav-bar-item-icon"><span class="md-icon" aria-hidden="true">lock</span></span>
+            <span class="nav-bar-item-badge" id="nav-badge-locks-bar" hidden></span>
+          </span>
+          <span class="nav-bar-item-label">Locks</span>
+        </span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Phone detail sheets -->
+  <dialog class="m3e-sheet" id="light-sheet" data-scrim-dismiss aria-labelledby="light-sheet-title">
+    <form method="dialog"><button class="m3e-sheet-grip" aria-label="Close light controls"></button></form>
+    <div id="light-sheet-body" class="sheet-body"></div>
+  </dialog>
+
+  <dialog class="m3e-sheet" id="camera-sheet" data-scrim-dismiss aria-labelledby="camera-sheet-title">
+    <form method="dialog"><button class="m3e-sheet-grip" aria-label="Close camera controls"></button></form>
+    <div id="camera-sheet-body" class="sheet-body"></div>
+  </dialog>
+
+  <dialog class="m3e-sheet" id="lock-sheet" data-scrim-dismiss aria-labelledby="lock-sheet-title">
+    <form method="dialog"><button class="m3e-sheet-grip" aria-label="Close lock controls"></button></form>
+    <div id="lock-sheet-body" class="sheet-body"></div>
+  </dialog>
+
+  <!-- Schedule edit dialog -->
+  <dialog class="m3e-dialog" id="schedule-dialog" aria-labelledby="schedule-dialog-title">
+    <h2 id="schedule-dialog-title">Edit schedule</h2>
+    <form id="schedule-form" class="dialog-form" novalidate>
+      <label class="m3e-field">
+        <input type="time" name="time" id="schedule-time" required>
+        <span>Start time</span>
+      </label>
+      <div class="slider-block">
+        <div class="row">
+          <label for="schedule-temp">Target temperature</label>
+          <output id="schedule-temp-out" for="schedule-temp">72°F</output>
+        </div>
+        <input type="range" name="temp" id="schedule-temp" min="50" max="85" step="1" data-size="sm">
+      </div>
+      <div class="m3e-actions">
+        <button type="button" class="btn btn-text btn-sm" id="schedule-cancel">Cancel</button>
+        <button type="submit" class="btn btn-filled btn-sm">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add PIN code dialog -->
+  <dialog class="m3e-dialog" id="code-dialog" aria-labelledby="code-dialog-title">
+    <h2 id="code-dialog-title">Add access code</h2>
+    <form id="code-form" class="dialog-form" novalidate>
+      <label class="m3e-field">
+        <input type="text" name="label" id="code-label" placeholder=" " maxlength="24" required autocomplete="off">
+        <span>Name</span>
+        <small id="code-label-help">Example: Dog walker</small>
+      </label>
+      <label class="m3e-field">
+        <input type="text" name="pin" id="code-pin" placeholder=" " inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required autocomplete="off">
+        <span>4 to 6 digit PIN</span>
+        <small id="code-pin-help">Numbers only</small>
+      </label>
+      <div class="m3e-actions">
+        <button type="button" class="btn btn-text btn-sm" id="code-cancel">Cancel</button>
+        <button type="submit" class="btn btn-filled btn-sm">Add code</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

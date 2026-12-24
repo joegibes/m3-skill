@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Hearth · Home control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,100&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main"></nav>
+
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1 id="title" tabindex="-1">Home</h1>
+      <p id="subtitle"></p>
+    </div>
+    <button class="icon-btn tonal" id="themeBtn" type="button"></button>
+  </header>
+
+  <main id="main">
+    <section class="view" data-view="home" aria-label="Home"></section>
+    <section class="view" data-view="lights" aria-label="Lights" hidden></section>
+    <section class="view" data-view="climate" aria-label="Climate" hidden></section>
+    <section class="view" data-view="cameras" aria-label="Cameras" hidden></section>
+    <section class="view" data-view="locks" aria-label="Locks" hidden></section>
+  </main>
+</div>
+
+<dialog class="sheet" id="lightSheet" aria-labelledby="sheetName"></dialog>
+<dialog class="viewer" id="viewer" aria-labelledby="viewerName"></dialog>
+
+<div class="snackbar" id="snackbar" role="status" aria-live="polite">
+  <span></span>
+  <button type="button" hidden>Undo</button>
+</div>
+
+<noscript><p style="padding:24px">Hearth needs JavaScript to run.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

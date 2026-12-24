@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home</title>
+  <link rel="stylesheet" href="fonts/type.css">
+  <link rel="stylesheet" href="material-web.css">
+  <link rel="stylesheet" href="m3e.css">
+  <link rel="stylesheet" href="shapes.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="m3e.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="m3e-shell">
+    <nav class="nav-rail nav-rail-vertical nav-rail-align-top" aria-label="Main">
+      <div class="nav-rail-items" id="rail"></div>
+    </nav>
+
+    <main>
+      <div class="page">
+        <header class="m3e-title-row">
+          <h1 id="title" tabindex="-1">Home</h1>
+          <button type="button" class="icon-btn icon-btn-standard icon-btn-sm" id="appearance" aria-label="Switch to dark theme"><span class="md-icon" aria-hidden="true">dark_mode</span></button>
+        </header>
+
+        <div class="m3e-view">
+          <!-- Home -->
+          <section class="view home-view" data-view="home" aria-labelledby="title">
+            <div class="stack">
+              <div class="hero" id="hero">
+                <span class="hero-badge" aria-hidden="true"><span class="md-icon" id="hero-icon">lock</span></span>
+                <h2 id="hero-title" aria-live="polite"></h2>
+                <p id="hero-detail"></p>
+                <div class="hero-actions">
+                  <button type="button" class="btn btn-filled btn-md" id="lock-all"><span class="md-icon" aria-hidden="true">lock</span>Lock all doors</button>
+                  <button type="button" class="btn btn-tonal btn-md" id="leave"><span class="md-icon" aria-hidden="true">directions_walk</span>Leaving home</button>
+                </div>
+              </div>
+
+              <div class="m3e-pane climate-mini">
+                <a class="climate-link" href="#climate">
+                  <span class="mini-title">Thermostat</span>
+                  <span data-climate="status"></span>
+                </a>
+                <div class="stepper">
+                  <button type="button" class="icon-btn icon-btn-tonal icon-btn-sm" data-step="-0.5" aria-label="Lower temperature"><span class="md-icon" aria-hidden="true">remove</span></button>
+                  <output data-climate="target" aria-live="polite"></output>
+                  <button type="button" class="icon-btn icon-btn-tonal icon-btn-sm" data-step="0.5" aria-label="Raise temperature"><span class="md-icon" aria-hidden="true">add</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <section aria-labelledby="home-lights">
+                <div class="section-head"><h2 id="home-lights">Lights</h2><a class="btn btn-text btn-sm" href="#lights">All lights</a></div>
+                <div class="tiles" id="room-tiles"></div>
+              </section>
+              <section aria-labelledby="home-cams">
+                <div class="section-head"><h2 id="home-cams">Cameras</h2><a class="btn btn-text btn-sm" href="#security">Security</a></div>
+                <div class="cams cams-strip" id="home-cameras"></div>
+              </section>
+            </div>
+          </section>
+
+          <!-- Lights -->
+          <section class="view lights-view" data-view="lights" aria-labelledby="title" hidden>
+            <div class="scene-bar">
+              <p id="lights-summary" aria-live="polite"></p>
+              <div class="scenes" role="group" aria-label="Scenes">
+                <button type="button" class="btn btn-tonal btn-sm" data-scene="bright"><span class="md-icon" aria-hidden="true">wb_sunny</span>Bright</button>
+                <button type="button" class="btn btn-tonal btn-sm" data-scene="relax"><span class="md-icon" aria-hidden="true">weekend</span>Relax</button>
+                <button type="button" class="btn btn-tonal btn-sm" data-scene="night"><span class="md-icon" aria-hidden="true">bedtime</span>Night</button>
+                <button type="button" class="btn btn-outlined btn-sm" data-scene="off"><span class="md-icon" aria-hidden="true">power_settings_new</span>All off</button>
+              </div>
+            </div>
+            <div class="rooms" id="rooms"></div>
+          </section>
+
+          <!-- Climate -->
+          <section class="view climate-view" data-view="climate" aria-labelledby="title" hidden>
+            <div class="dial-area">
+              <div class="dial" id="dial">
+                <div class="dial-shape" aria-hidden="true"></div>
+                <output class="dial-value" data-climate="target" aria-live="polite"></output>
+              </div>
+              <p class="dial-status" data-climate="status"></p>
+              <div class="btn-group btn-group-standard" role="group" aria-label="Set temperature">
+                <button type="button" class="icon-btn icon-btn-tonal icon-btn-md icon-btn-wide" data-step="-0.5" aria-label="Lower temperature"><span class="md-icon" aria-hidden="true">remove</span></button>
+                <button type="button" class="icon-btn icon-btn-filled icon-btn-md icon-btn-wide" data-step="0.5" aria-label="Raise temperature"><span class="md-icon" aria-hidden="true">add</span></button>
+              </div>
+            </div>
+
+            <div class="m3e-pane climate-settings">
+              <fieldset>
+                <legend>Mode</legend>
+                <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-label="Mode">
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="mode" value="heat">Heat</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="mode" value="cool">Cool</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="mode" value="auto">Auto</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="mode" value="off">Off</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Fan</legend>
+                <div class="btn-group btn-group-connected m3e-fill" role="radiogroup" aria-label="Fan">
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="fan" value="auto">Auto</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="fan" value="low">Low</label>
+                  <label class="btn btn-tonal btn-sm"><input type="radio" name="fan" value="high">High</label>
+                </div>
+              </fieldset>
+              <ul class="list list-segmented readings">
+                <li><div class="list-item list-item-static"><span class="list-item-content">Inside</span><span class="list-item-trailing"><span class="list-item-trailing-text" id="inside"></span></span></div></li>
+                <li><div class="list-item list-item-static"><span class="list-item-content">Humidity</span><span class="list-item-trailing"><span class="list-item-trailing-text">41%</span></span></div></li>
+                <li><div class="list-item list-item-static"><span class="list-item-content">Outside</span><span class="list-item-trailing"><span class="list-item-trailing-text">2°</span></span></div></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Security -->
+          <section class="view security-view" data-view="security" aria-labelledby="title" hidden>
+            <div class="stack">
+              <section aria-labelledby="doors-h">
+                <h2 id="doors-h">Door locks</h2>
+                <ul class="list list-segmented" id="locks"></ul>
+              </section>
+              <section aria-labelledby="activity-h">
+                <h2 id="activity-h">Activity</h2>
+                <ul class="list list-segmented" id="activity"></ul>
+              </section>
+            </div>
+            <section aria-labelledby="cams-h">
+              <h2 id="cams-h">Cameras</h2>
+              <div class="cams" id="cameras"></div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <nav class="nav-bar nav-bar-vertical" aria-label="Main" id="bar"></nav>
+  </div>
+
+  <dialog class="m3e-dialog" id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Unlock door?</h2>
+    <p id="confirm-text"></p>
+    <form method="dialog" class="m3e-actions">
+      <button class="btn btn-text btn-sm" value="cancel">Cancel</button>
+      <button class="btn btn-filled btn-sm" value="unlock">Unlock</button>
+    </form>
+  </dialog>
+
+  <dialog class="m3e-sheet" id="camera-sheet" data-scrim-dismiss aria-labelledby="camera-title">
+    <form method="dialog"><button class="m3e-sheet-grip" aria-label="Close"></button></form>
+    <h2 id="camera-title"></h2>
+    <div class="feed feed-large" id="camera-feed"></div>
+    <ul class="list list-segmented">
+      <li><label class="list-item"><span class="list-item-content">Camera on</span><span class="list-item-trailing"><input type="checkbox" role="switch" class="switch" id="camera-on"></span></label></li>
+      <li><label class="list-item"><span class="list-item-content">Motion alerts</span><span class="list-item-trailing"><input type="checkbox" role="switch" class="switch" id="camera-motion"></span></label></li>
+    </ul>
+    <form method="dialog" class="m3e-actions"><button class="btn btn-tonal btn-sm">Done</button></form>
+  </dialog>
+</body>
+</html>
