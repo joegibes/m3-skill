@@ -1,6 +1,6 @@
 # Components
 
-Google's classes, with copy-ready markup. Everything here loads with the kit; ripples, focus rings and behavior attach by themselves, also to elements added later.
+Use these examples with the bundled CSS and `m3e.js`. The script enhances controls added later too. Wire the product action and update dependent values in your code.
 
 - [Which control](#which-control)
 - [Buttons](#buttons) · [Icon buttons](#icon-buttons) · [Button groups](#button-groups) · [Split button](#split-button) · [FAB](#fab)
@@ -11,7 +11,7 @@ Google's classes, with copy-ready markup. Everything here loads with the kit; ri
 - [App bar](#app-bar) · [Navigation](#navigation) · [Tabs](#tabs) · [Toolbar](#toolbar)
 - [Progress and loading](#progress-and-loading) · [Badge and divider](#badge-and-divider)
 
-Date and time pickers, scroll fields, carousels and FAB menus: [more components](components-more.md).
+See [more components](components-more.md) for date and time pickers, scroll fields, carousels, FAB menus and rich tooltips.
 
 ## Which control
 
@@ -133,13 +133,24 @@ With `aria-pressed` it is a filter; without, an assist or suggestion. Others: `c
 <input type="range" id="volume" min="0" max="100" value="60">
 ```
 
-Write a normal range input and the kit adds the track and handle.
+The kit adds the track and handle. Update the separate readout on `input` so it follows the drag.
+
+```js
+const volume = document.querySelector("#volume");
+const readout = document.querySelector("#volume-value");
+function showVolume() {
+  readout.value = volume.value + "%";
+  volume.ariaValueText = readout.value;
+}
+volume.addEventListener("input", showVolume);
+showVolume();
+```
 
 - `data-size`: `sm`, `md`, `lg`, `xl` for a thicker track. Without it, 16px.
 - `data-centered` fills from the middle, for balance or a plus/minus value.
 - `data-labeled` shows the value above the handle while dragging. Set `aria-valuetext` for units; the bubble shows the same text.
 - `data-native` leaves the input alone.
-- Setting `input.value` in code repaints it. No event is needed.
+- Setting `input.value` in code repaints the track without firing `input`. Call `showVolume()` after a programmatic change.
 
 ## Text field and search
 
@@ -152,7 +163,7 @@ Write a normal range input and the kit adds the track and handle.
 
 The control comes first, then its label. `placeholder=" "` makes the label float. For an error, set `aria-invalid="true"` and put the fix in `<small>`. An outlined field cuts the line behind its label with the page color; on another surface set `--m3e-field-surface` to it.
 
-Google now recommends *contained* search: results in rounded groups on the page, with 24px margins that shrink to 12px on focus, in place of full-width lines with dividers.
+For contained search, group results in rounded surfaces on the page. Start with 24px margins and shrink to 12px on focus.
 
 ## List
 

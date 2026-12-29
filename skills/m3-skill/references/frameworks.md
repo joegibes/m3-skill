@@ -1,53 +1,50 @@
 # Frameworks, libraries and embedded widgets
 
-The kit is CSS classes plus one script, so it works in any framework. Prefer it over adding a component library, but do not replace a library the project already uses.
+Run `init-web.mjs --detect` in the app package. It checks top-level filenames and dependencies. Confirm what the target screen actually imports, especially in a monorepo.
 
-## With a framework
+## Existing components
 
-1. Run `init-web.mjs --out-dir <public folder>`, for example `public/m3e`, and add the printed tags to the document head (`index.html`, `app/layout.tsx`, `app.html`).
-2. Write the markup from [components](components.md) in your own components. `m3e.js` sets up elements that the framework adds later.
-3. Server-rendered frameworks: the script runs after load and adds classes such as `ripple`. React may report a mismatch if it runs before hydration, so load it with `defer`, or `strategy="afterInteractive"` in Next.js.
+If the app already has controls, keep their behavior and map [generated color roles](color.md#generate-a-theme) into its theme. Avoid a second global component stylesheet.
 
-**State.** Google's script changes `aria-pressed` on toggles, and a framework that owns that attribute will disagree with it. Choose one owner:
+| Project | Integration |
+| --- | --- |
+| `@material/web` | Reuse its custom elements. This kit targets the experimental `labs/gb` CSS in a pinned nightly. Check the installed version before using its classes. |
+| `@angular/material`, `vuetify`, `@mui/material`, `@m3e/web`, `m3-svelte`, `beercss` | Use the library's theme API and supported variants. Check selected, disabled and pressed states after mapping colors. |
+| shadcn | Map paired variables such as `--primary` and `--primary-foreground` to `primary` and `on-primary`. Check whether the existing theme expects a full CSS color or just color channels. |
 
-```jsx
-// The framework owns it: stop the kit from flipping it.
-<button className="btn btn-tonal btn-sm" aria-pressed={on} onClick={e => { e.preventDefault(); setOn(!on); }}>Sound</button>
+## Adding the kit
+
+```sh
+node "<skill>/scripts/init-web.mjs" --out-dir public/m3e --seed "#3B5BA9"
 ```
 
-`preventDefault()` turns off only the automatic flip. Switches, checkboxes and radios are normal inputs with `checked` and `onChange`. A range input gets wrapped in a `div` by the script; put it in an element of its own, so the framework never has to move or remove it directly.
+Keep the printed load order. Paths are relative to the working directory. If the server exposes `public/` at `/`, link `/m3e/theme.css`, for example. Load `m3e.js` once after hydration (`afterInteractive` in Next.js). It enhances [component markup](components.md) added later.
 
-**Snackbars and transitions.** `window.M3E.snackbar(…)` and `window.M3E.transition(…)` work from any framework. In React, change the state inside `flushSync` in the transition callback.
+For a framework-controlled toggle, cancel the kit's automatic flip in the click handler. Otherwise let the kit own the state and listen for its native `change` event.
+
+```jsx
+<button type="button" className="btn btn-tonal btn-sm" aria-pressed={on}
+  onClick={event => { event.preventDefault(); setOn(value => !value); }}>
+  Sound
+</button>
+```
+
+Use ordinary `checked` and `onChange` for switches, checkboxes and radios. Give each range input a stable parent because the kit wraps it in a slider. Use `data-native` to opt out. For [transitions](motion.md#page-transitions), commit the new view inside the update callback (React's `flushSync`).
 
 ## Tailwind
 
-Tailwind's reset is in `@layer base`, and the kit is written to come after it. Load `material-web.css` *before* Tailwind's stylesheet, since the first file sets the layer order. Tailwind v3 puts its reset outside any layer: turn off `preflight`, or wrap it.
+Load the kit's `material-web.css` first to establish layer order. Tailwind v4 places Preflight in `@layer base`. Import the following generated file into the Tailwind build for utilities such as `bg-primary-container`:
 
 ```sh
 node "<skill>/scripts/generate-theme.mjs" --seed "#3B5BA9" --format tailwind --out src/m3e-theme.css
 ```
 
-This adds utilities such as `bg-primary-container`. Use utilities for layout and your own elements. Do not restyle `.btn` with them.
+For v3, layer or disable Preflight and map the CSS roles in the Tailwind config. Keep utilities on layout elements so the kit can style pressed and selected states.
 
-## Libraries
+## Embedded widgets
 
-| In the project | Do |
-| --- | --- |
-| `@material/web` | Keep it. The stable release has the older `<md-*>` elements. The same Expressive components as this kit are in its nightly builds under `labs/gb`, as `<md-gb-*>` elements or CSS. Google marks them experimental, so pin the exact version |
-| `@m3e/web`, `m3-svelte`, `beercss` | Keep it. Community projects with their own Expressive components. Feed them your generated theme through their token names |
-| `@angular/material`, `vuetify`, `@mui/material` | Keep it. Set its theme from the generated roles. Expect Material 3, not every Expressive shape and motion |
-| shadcn | Keep its structure and map its variables to roles: `--primary`, `--card: var(--md-sys-color-surface-container)` and so on |
-
-Do not load two Material libraries. Their tokens share names and their styles collide.
-
-## Inside someone else's page
-
-- Generate with `--root ".my-widget"`, and put all of your styles under that class.
-- The kit's class names (`btn`, `card`, `list`) are common. If the host uses them too, for example with Bootstrap, put the widget in an `<iframe>`; the two sets of styles cannot share a page.
-- Size with container queries. Do not set anything on `body` or `:root`.
+Generate the theme with `--root ".my-widget"`. This scopes the color roles only. The kit still styles common classes like `.btn` and enhances range inputs throughout the document. If the host uses those too, reuse host controls or isolate the kit in an iframe. Size the widget with container queries.
 
 ## CDN
 
-`--cdn` links Google's CSS from jsDelivr at an exact version, plus Google Fonts. Choose it for prototypes and single-file demos. Local files are better for anything that ships: they work offline, need no exceptions in a content security policy, and cannot disappear. Do not use `@latest` or `@nightly`; the class names may change.
-
-Do not add Google's `slider.css` to a page yourself. It was written for a shadow root and hides every input on the page. The kit includes a safe copy.
+Local assets work offline. `--cdn` loads the pinned Material Web CSS from jsDelivr and fonts from Google Fonts. The theme, extensions and scripts remain local. Keep the bundled slider styles. Google's standalone `slider.css` assumes a shadow root and can hide unrelated inputs.

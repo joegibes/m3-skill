@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Occasional sense check while editing the skill: node tests/check.mjs
-// It covers what breaks silently: dead links, starters that no longer run, and guides that show
-// class or token names the kit does not have. Look at tests/gallery.html for how things look.
+// Check project detection, guide links and snippets, and starter generation and linting.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -14,17 +13,32 @@ const problems = [];
 const node = (script, ...args) => {
   const run = spawnSync(process.execPath, [path.join(skill, "scripts", script), ...args], { encoding: "utf8", cwd: temp });
   if (run.status !== 0) problems.push(`${script} ${args.join(" ")}\n${run.stdout}${run.stderr}`);
+  return run.stdout;
 };
+
+const detect = dir => JSON.parse(node("init-web.mjs", "--detect", "--out-dir", dir) || "{}");
+const project = path.join(temp, "project");
+fs.mkdirSync(project);
+if (!detect(project).next?.includes("--starter")) problems.push("No starter suggested for empty project");
+fs.writeFileSync(path.join(project, "index.html"), "<main></main>");
+const existing = detect(project);
+if (!existing.next?.includes("init-web.mjs") || existing.next.includes("--starter")) problems.push("Existing HTML needs kit-only setup");
+fs.writeFileSync(path.join(project, "components.json"), "{}");
+const library = detect(project);
+if (library.use !== "existing-library" || !library.read || !library.next?.includes("generate-theme.mjs")) {
+  problems.push("shadcn should keep its components and use theme integration");
+}
 
 const guides = ["SKILL.md", ...fs.readdirSync(path.join(skill, "references")).map((name) => "references/" + name)];
 for (const name of guides) {
-  const text = fs.readFileSync(path.join(skill, name), "utf8");
+  const text = fs.readFileSync(path.join(skill, name), "utf8").replaceAll("\r\n", "\n");
   for (const [, target, anchor] of text.matchAll(/\]\((?!https?:)([^)#\s]*)(?:#([^)]*))?\)/g)) {
     const file = target ? path.resolve(skill, path.dirname(name), target) : path.join(skill, name);
     if (!fs.existsSync(file)) { problems.push(`${name}: missing ${target}`); continue; }
+    if (!anchor) continue;
     const anchors = [...fs.readFileSync(file, "utf8").matchAll(/^#+ (.+)$/gm)]
       .map((m) => m[1].toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s/g, "-"));
-    if (anchor && !anchors.includes(anchor)) problems.push(`${name}: no heading #${anchor} in ${target || name}`);
+    if (!anchors.includes(anchor)) problems.push(`${name}: no heading #${anchor} in ${target || name}`);
   }
   const code = (kind) => [...text.matchAll(new RegExp("```" + kind + "\\n([\\s\\S]*?)```", "g"))].map((m) => m[1]).join("\n");
   const dir = path.join(temp, "guides", path.basename(name, ".md"));
@@ -40,6 +54,7 @@ for (const file of starters) {
   node("init-web.mjs", "--starter", name, "--out-dir", name);
   node("init-web.mjs", "--starter", name, "--cdn", "--out-dir", name + "-cdn");
 }
+if (detect("app").next !== null) problems.push("Already installed kit should require no setup");
 node("lint-m3e.mjs", ".", "--strict");
 
 fs.rmSync(temp, { recursive: true, force: true });

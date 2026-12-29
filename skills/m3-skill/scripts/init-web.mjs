@@ -24,8 +24,8 @@ ${Object.entries(starters).map(([name, text]) => `                       ${name.
   --seed <hex>       Theme seed color (default #3B5BA9)
   --scheme <name>    tonal-spot (default), vibrant, expressive, fidelity, content, neutral
   --spec <year>      2025 (default) or 2021
-  --cdn              Load Google's CSS from jsDelivr and fonts from Google Fonts, both at the
-                     bundled version, in place of local copies
+  --cdn              Load pinned Material Web CSS from jsDelivr and fonts from Google Fonts.
+                     The theme, kit extensions and scripts still use local files.
   --detect           Print the target project's stack and the suggested way in, as JSON`;
 
 const asset = (name) => new URL("../assets/" + name, import.meta.url);
@@ -48,16 +48,20 @@ function detectProject(target) {
   const tailwind = has("tailwindcss") || file(/^tailwind\.config\./);
   const v3 = tailwind && (/^\D*3(\.|$)/.test(deps.tailwindcss ?? "") || (!has("tailwindcss") && file(/^tailwind\.config\./)));
   const libraries = ["@material/web", "@m3e/web", "m3-svelte", "@angular/material", "vuetify", "beercss", "@mui/material"].filter(has);
-  const libraryInUse = libraries.length > 0;
+  const shadcn = file(/^components\.json$/);
+  const libraryInUse = libraries.length > 0 || shadcn;
+  const kitInstalled = entries.includes("m3e.css") && entries.includes("m3e.js");
+  const empty = entries.every((name) => name.startsWith("."));
   return {
     dir, framework, libraries,
     styling: tailwind ? (v3 ? "tailwind-v3" : "tailwind-v4") : "css",
-    shadcn: file(/^components\.json$/),
+    shadcn,
     use: libraryInUse ? "existing-library" : "bundled-kit",
     read: framework || tailwind || libraryInUse ? "references/frameworks.md" : null,
-    next: libraryInUse ? "node <skill>/scripts/generate-theme.mjs --seed <hex> --out <theme file>"
-      : framework ? "node <skill>/scripts/init-web.mjs --out-dir <public or styles directory>"
-        : "node <skill>/scripts/init-web.mjs --starter <name> --out-dir .",
+    next: kitInstalled ? null
+      : libraryInUse ? 'node "<skill>/scripts/generate-theme.mjs" --seed "<hex>" --out "<theme file>"'
+      : empty ? 'node "<skill>/scripts/init-web.mjs" --starter <name> --out-dir .'
+      : 'node "<skill>/scripts/init-web.mjs" --out-dir "<asset directory>"',
   };
 }
 

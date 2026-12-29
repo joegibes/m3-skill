@@ -15,7 +15,7 @@ Build a calendar only when people must see availability or prices. Use an `m3e-d
 
 ## Scroll field
 
-New in November 2026. A tall number people swipe or type, for short exact values such as timers, alarms and dates. It must accept typing as well as scrolling.
+Use a scroll field for short exact values such as minutes and seconds. Support typing, swiping and arrow keys.
 
 ```html
 <div class="time" role="group" aria-label="Timer">
@@ -47,7 +47,8 @@ for (const field of document.querySelectorAll(".scroll-field")) {
     field.dataset.next = wrap(value + 1);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   };
-  const step = by => set(Number(input.value || 0) + by);
+  const typedValue = () => Math.min(count - 1, Number(input.value.replace(/\D/g, "")) || 0);
+  const step = by => set(typedValue() + by);
   let startY = null;
   field.addEventListener("wheel", event => { event.preventDefault(); step(Math.sign(event.deltaY)); }, { passive: false });
   field.addEventListener("pointerdown", event => { startY = event.clientY; });
@@ -62,7 +63,7 @@ for (const field of document.querySelectorAll(".scroll-field")) {
     if (by) { event.preventDefault(); step(by); }
   });
   input.addEventListener("focus", () => input.select());
-  input.addEventListener("change", () => set(Math.min(count - 1, Number(input.value.replace(/\D/g, "")) || 0)));
+  input.addEventListener("change", () => set(typedValue()));
   set(Number(input.value));
 }
 ```

@@ -7,7 +7,7 @@ Use these in custom CSS. Each name below exists in the kit. An undefined name ma
 | Group | Roles |
 | --- | --- |
 | Accents (`primary`, `secondary`, `tertiary`, `error`) | `X`, `on-X`, `X-container`, `on-X-container` |
-| Same in light and dark (not `error`) | `X-fixed`, `X-fixed-dim`, `on-X-fixed`, `on-X-fixed-variant` |
+| Fixed roles for primary, secondary and tertiary [can vary by theme](color.md#dark-mode-and-contrast) | `X-fixed`, `X-fixed-dim`, `on-X-fixed`, `on-X-fixed-variant` |
 | Surfaces | `surface`, `surface-dim`, `surface-bright`, `surface-container-lowest`, `-low`, `surface-container`, `-high`, `-highest` |
 | On surfaces | `on-surface`, `on-surface-variant`, `outline`, `outline-variant` |
 | Reversed | `inverse-surface`, `inverse-on-surface`, `inverse-primary` |

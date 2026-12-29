@@ -1,63 +1,45 @@
 # Style
 
-Material 3 Expressive is Google's answer to screens that all look the same. In its studies people found the main action up to four times faster, because size, color and shape pointed at it. The gain came from contrast between loud and quiet, not from decorating everything.
+## Choose the emphasis
 
-## Pick the moment
+Give the screen a recognizable purpose even with the title covered. Match the emphasis to the task.
 
-Before styling, finish this sentence: *someone opens this screen to ___*. That thing gets the emphasis. Then use two or three of these on it, and leave the rest plain:
+| Task | Lead with | Keep quiet |
+| --- | --- | --- |
+| Monitor a value | Current reading in `m3e-focal-value`, unit alongside | Target, history and supporting readings |
+| Choose among peers | A connected group or segmented list with a clear selection | Shared labels and repeated actions |
+| Control playback | A wide play button among smaller controls | Secondary commands |
+| Browse artwork | The work itself, with room to see it | Chrome and metadata |
 
-| Tool | For example |
-| --- | --- |
-| Size | The temperature in `display-lg`, everything else in body and title |
-| Color | The only `primary-container` area on the page |
-| Shape | A cookie-shaped cover among plain rounded rows |
-| Space | More room around it than between any other groups |
-| Motion | It morphs when its state changes |
-
-If you squint at the screenshot and three things compete, remove emphasis from two.
+`m3e-role-surface` pairs a primary container with its foreground. Use `data-role="secondary"` or `"tertiary"` for a different pair. If the strongest color lands on a passive panel while the main control disappears, shift the emphasis to the control.
 
 ## Type
 
-- Google Sans Flex (`brand`) for display and headlines. Roboto Flex (`plain`) for controls and reading.
-- Emphasized styles are for the title, the key value and selected or unread items. If all text is emphasized, none is.
-- Put the unit next to the number, smaller. Align numbers that people compare with `font-variant-numeric: tabular-nums`.
-- Large text needs `text-wrap: balance`, and `clamp()` so that it fits at 360px. Keep reading text to 40 to 60 characters per line.
-- Sentence case for every label. No all-caps.
+- The kit uses Google Sans Flex for brand type and Roboto Flex for plain type. Apply both the [font and axes tokens](tokens.md) for emphasized text.
+- Keep comparable values aligned with `font-variant-numeric: tabular-nums`. Check the longest real value with its unit at phone width. Use `clamp()` for oversized type.
+- Use sentence case. Let weight identify a selection or unread item without adding another label.
 
 ## Shape
 
-Contrast makes shape work: round next to square, large next to small.
-
-- Outer containers `xl` (28px), items inside `lg` (16px), joined edges `xs` (4px). Nested corners look right when the inner radius equals the outer minus the padding.
-- A selected item can take a different shape from its neighbors. The kit does this for buttons, lists and tiles.
-- Use the 35 Material shapes for images, avatars and one hero element:
+- For nested surfaces, subtract the padding from the outer radius. A 28px `xl` pane with 12px padding fits 16px `lg` items. Use small corners where adjoining items meet.
+- Use a shape change to show selection. The kit already does this for toggle buttons and tiles.
+- For distinctive artwork, pick a clip path from `shapes.css`. Clip the image alone so text, shadows and focus rings stay intact.
 
 ```css
 .avatar { clip-path: var(--m3e-shape-cookie-9-sided); }
 ```
 
-  Names include `circle`, `pill`, `arch`, `slanted`, `gem`, `pentagon`, `sunny`, `very-sunny`, `cookie-4-sided` (also 6, 7, 9, 12), `clover-4-leaf`, `clover-8-leaf`, `burst`, `soft-burst`, `flower`, `puffy`, `ghostish`, `heart`. `shapes.css` has the full list.
-- `clip-path` also cuts off shadows, focus rings and overflowing text. Put it on the picture, never on the button around it.
-- Shapes in the background that mean nothing are clutter.
+Use product imagery where the subject matters. For actions, use [Material Symbols](components.md#buttons) and check that the font renders the icon.
 
 ## Words
 
-- Name the thing once. If the page says "Alarms", the list does not need the heading "Your alarms".
-- Start each card with its subject. A second line has to add a fact: "Order ready" helps, "Manage your orders" does not.
-- Buttons say what happens: "Reserve table". Keep the same word in the confirmation.
-- Say what is set and what is happening separately: "Set to 21°", "Inside 19°, heating".
-
-## Images
-
-Use real images when the brief supplies them or the subject needs them. Otherwise a few large shapes in theme colors read better than a fake photo. Do not draw icons or product outlines by hand; use Material Symbols.
+Name each thing once. On an Alarms page, skip “Your alarms”. Supporting text should convey a fact people need to act, such as “Tomorrow, 7 am”. Distinguish a setting from an observation (“Set to 21°”, “Inside 19°”). Name the action on its button and use the same term in confirmation.
 
 ## If it looks generic
 
 | Symptom | Try |
 | --- | --- |
-| Rows of equal cards | One leading item in its own size, the rest in a list |
-| Everything is one pale tint | A larger role difference: `primary-container` for the lead, tertiary for one accent |
-| Title, paragraph and button left, image right | A full-width colored stage, or a very large headline over the content |
-| Lines and borders everywhere | Remove them; use surface tones and space |
-| Looks like old Material (2021) | `list-segmented`, connected groups, emphasized type, larger buttons, 28px panes |
-| Loud and tiring | Return all but one emphasized area to `surface-container` |
+| Every item is a separate card | Use `list-segmented` for peers and group them on one pane |
+| Every region has a border | Separate groups with spacing and surface tones |
+| Selection disappears after a press | Keep an explicit selected state with a distinct fill, shape or check |
+| All controls compete | Reserve the strongest fill or largest size for the main action |

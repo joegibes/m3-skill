@@ -1,33 +1,30 @@
 # Behavior
 
-The kit provides looks and control behavior. The meaning of each value belongs to your code.
+## Commands and choices
 
-## One source of truth
+A command applies once. A choice stays visibly selected after focus moves. “Low” can apply a preset or select a mode. If adjusting a slider overrides the preset, clear any selection that no longer matches.
 
-Keep state in one object and draw everything from it: the row, the open sheet, the total, the snackbar text. Update existing elements rather than rebuilding them, or their animations restart.
+Derive the summary, editor and dependent controls from the same state. Check both directions. Changing a preset should update the slider, and moving the slider should update the summary. Show observed status separately from the target. A requested temperature alone cannot tell you whether heating is active.
 
-- **A command** changes data once: "Clear", "Low / Medium / High" presets. It has no selected state.
-- **A choice** stays: a mode, a sort order, a filter. It shows what is selected, also after focus has moved on.
-- A preset that affects several settings changes all of them, and leaves unrelated ones alone.
-- Describe what is true. "Heating" needs a current temperature below the target. Volume 0 is "Muted" even if the speaker is on.
+For immediate changes, close and reopen the sheet to check the value. For staged edits, verify that Cancel discards the draft and Save commits it. Use [Undo](components.md#snackbar) for reversible changes and [confirmation](components.md#dialog-and-sheets) for consequential ones.
 
-## Loading, empty, error
+## Loading, empty and error states
 
-| State | Show |
+| State | Response |
 | --- | --- |
-| Under 200ms | Nothing |
-| Short, unknown | `m3e-loading` where the content will be. Title and navigation stay |
-| Known layout | `m3e-skeleton` blocks of the final size |
-| Known progress, or over 5 seconds | `m3e-progress` with a number or a step |
-| Empty, first use | One sentence and the action that fills it |
-| Empty, no matches | Name the filter and offer to clear it |
-| Error | What happened and "Retry", in place. Keep what the person typed |
+| Brief wait, duration unknown | Delay `m3e-loading` to avoid flashing it on fast responses |
+| Layout known | Use `m3e-skeleton` blocks at the final size |
+| Progress measurable | Update `m3e-progress` and `aria-valuenow` together |
+| Long wait, progress unknown | Show the current step when available. Avoid invented percentages |
+| Empty collection | Offer the first useful action |
+| No matches | Show the active filter and how to clear it |
+| Failed request | Keep the input and explain how to recover in place |
 
-Prefer doing something at once and offering Undo over a spinner or a question.
+Keep navigation available while a pane loads. Announce results away from focus with `aria-live="polite"`. Kit snackbars already announce changes.
 
-## Time
+## Time and live data
 
-Store moments as timestamps and calculate what you show. A timer is a deadline, not a counter: background tabs slow down `setInterval`.
+Background tabs throttle timers. Store a deadline and recalculate the display on each tick and when the tab becomes visible.
 
 ```js
 let deadline = Date.now() + 5 * 60_000;
@@ -35,25 +32,10 @@ const left = () => Math.max(0, deadline - Date.now());
 document.addEventListener("visibilitychange", render);
 ```
 
-Pausing stores the remaining time; resuming sets a new deadline. Handle zero. Snoozing moves the reminder and leaves the event's own time alone.
+On pause, store the remaining time. On resume, rebuild the deadline. Test reaching zero while the tab is hidden. Snooze moves the reminder while preserving the event time. Refresh the same records twice to check for duplicates.
 
-## Notifications and quick settings
+## Forms and focus
 
-- At most three actions, each of which works here. Reply opens a field in place, focuses it and adds the text to the conversation.
-- Mark unread with weight and a dot, and remove both when it is read. A strong color on every card hides which one is new.
-- Quick settings are `m3e-tile` toggles with a short state: "On", "Connected". Brightness and volume are sliders in the same pane.
-
-## Forms
-
-- Check a field when the person leaves it, not on every key. Say how to fix it, next to the field.
-- Do not disable the submit button without a reason in view. Let people press it, then focus the first problem.
-- Set `autocomplete`, `inputmode` and the right `type`.
-
-## Keyboard and screen readers
-
-The kit handles focus rings, menus, tabs and dialogs. You handle:
-
-- One `<h1>`, and headings in order. Landmarks (`<main>`, `<nav aria-label>`).
-- A name on every icon-only control. `aria-hidden="true"` on decorative icons, since their text is the icon's name ("chevron_right").
-- After an item is removed or a view changes, put focus somewhere sensible.
-- `aria-live="polite"` for results that appear away from the focus. Snackbars already have it.
+- Put field errors next to the [input](components.md#text-field-and-search). Preserve typed values and focus the first error on submit.
+- Explain disabled actions where the person can see the reason.
+- After removing an item, focus its neighbor or the empty state's action. After closing an editor, return to the opener if it still exists.
