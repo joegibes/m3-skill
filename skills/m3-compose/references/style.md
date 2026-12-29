@@ -21,7 +21,7 @@ Before writing a screen, finish this sentence: *someone opens this screen to ___
 | **Space** | Generous `24.dp`–`32.dp` breathing room around the focal block, tight `2.dp` gaps inside grouped rows |
 | **Motion** | Spring morph via `ButtonDefaults.shapesFor(...)` or `SharedTransitionLayout` when state changes |
 
-Squint at a screenshot. If three different blocks compete for attention, strip emphasis back to `surfaceContainer` on two of them.
+Squint at a screenshot. If three different blocks compete for attention (for example, a loud hero card, vibrant filter strip, vibrant toolbar, contrasting FAB, and bright priority badges all at once), pull secondary controls back to `surfaceContainer` / `FilledTonalToggleButton` / `standardFloatingToolbarColors()`. Reserve `error` and `errorContainer` strictly for validation errors and destructive actions—use `tertiaryContainer` or `secondaryContainer` for non-error priority or category tags.
 
 ## Typography and variable fonts
 
@@ -137,7 +137,7 @@ fun ExpressiveAvatar(painter: Painter, contentDescription: String) {
 
 ## Words and copy craft
 
-- **Name it once.** If the top bar says "Alarms", do not add a section heading "Your alarms".
+- **Name it once—and state each metric once.** If the top bar says "Alarms", do not add a section heading "Your alarms". Do not repeat the same progress fact in four places ("5 open", "3 of 8 done", "5 left", "38%")—show one primary number and one complementary detail.
 - **Lead with the subject.** Supporting lines must add a real fact: `"Ready for pickup"` helps; `"Manage your orders"` is noise.
 - **Verb-first buttons.** Label actions with what happens (`"Reserve table"`, `"Archive"`), and repeat that exact verb in any confirmation dialog.
 - **Separate target from actual state.** Show `"Set to 21°"` and `"Inside 19° · Heating"` as distinct facts rather than conflating them.

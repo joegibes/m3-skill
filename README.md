@@ -58,7 +58,7 @@ The skill is a self-contained package (about 1.9 MB, mostly fonts) with no MCP s
 ## Repo layout
 
 - `skills/m3-skill/`: the Web skill (`SKILL.md`, 9 guides, kit, 5 starters, fonts, scripts).
-- `skills/m3-compose/`: the standalone Android Jetpack Compose skill (`SKILL.md`, 9 guides for `material3:1.5.0` / `adaptive:1.3.0`, offline MCU Kotlin theme generator, `--detect` + 4 Kotlin starters, and 14-rule Compose M3E static linter).
+- `skills/m3-compose/`: the standalone Android Jetpack Compose skill (`SKILL.md`, 9 guides for `material3:1.5.0` / `adaptive:1.3.0`, offline MCU Kotlin theme generator, `--detect` + 4 Kotlin starters, and 17-rule Compose M3E static linter).
 - `tools/material-web/`: rebuilds the web kit from Google's npm package ([how to update](tools/material-web/README.md)). `tools/theme-generator/` rebuilds both web and Compose theme scripts.
 - `docs/examples/`: comparison screenshots and earlier demo apps ([index](docs/examples/README.md)).
 - `tests/`, `evals/`, `sources/`: automated checks for both skills, blind A/B evals, and where the facts come from.

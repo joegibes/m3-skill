@@ -23,9 +23,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -56,7 +56,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
@@ -115,7 +117,7 @@ fun DashboardScreen(modifier: Modifier = Modifier) {
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             MediumFlexibleTopAppBar(
-                title = { Text("Climate") },
+                title = { Text("Climate", style = MaterialTheme.typography.headlineSmallEmphasized) },
                 scrollBehavior = scrollBehavior,
             )
         },
@@ -187,17 +189,18 @@ fun DashboardScreen(modifier: Modifier = Modifier) {
                             style = MaterialTheme.typography.titleSmallEmphasized,
                             modifier = Modifier.semantics { heading() },
                         )
-                        ButtonGroup(
-                            overflowIndicator = { menuState ->
-                                ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
-                            },
+                        Row(
                             modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
                         ) {
-                            ClimatePreset.entries.forEach { preset ->
-                                toggleableItem(
+                            ClimatePreset.entries.forEachIndexed { index, preset ->
+                                val shapes = when (index) {
+                                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                    ClimatePreset.entries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                                }
+                                FilledTonalToggleButton(
                                     checked = selectedPreset == preset,
-                                    label = preset.label,
-                                    weight = 1f,
                                     onCheckedChange = { checked ->
                                         if (checked) {
                                             val previousZones = zones
@@ -215,7 +218,13 @@ fun DashboardScreen(modifier: Modifier = Modifier) {
                                             }
                                         }
                                     },
-                                )
+                                    shapes = shapes,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .semantics { role = Role.RadioButton },
+                                ) {
+                                    Text(preset.label, maxLines = 1)
+                                }
                             }
                         }
                     }

@@ -21,7 +21,8 @@ App bars, search, text fields, cards, sheets, dialogs, sliders, carousels, menus
 | Run a command | `Button` (filled, tonal, elevated, outlined, text); `IconButton` if the icon is unmistakable |
 | Run the main command of a screen | `FloatingActionButton`, `ExtendedFloatingActionButton`, or one large filled `Button` |
 | Run a primary command with variants | `SplitButtonLayout` |
-| Pick one (or several) of 2–5 short options | `ButtonGroup` with `toggleableItem` — replaces legacy `SingleChoiceSegmentedButtonRow` |
+| Pick one of 2–5 short options | Connected button group (`Row` + `ButtonGroupDefaults.ConnectedSpaceBetween` + `ToggleButton` / `FilledTonalToggleButton` + `connected*ButtonShapes()` + `Role.RadioButton`) — replaces legacy `SingleChoiceSegmentedButtonRow` |
+| Group 2–5 related actions or multi-select toggles with overflow | Standard `ButtonGroup` (`clickableItem` / `toggleableItem` + `OverflowIndicator`) |
 | Pick one of many, or options with explanations | `SegmentedListItem` (selectable) with `RadioButton`, or `ExposedDropdownMenuBox` |
 | Turn a setting on or off immediately | `Switch` inside a full-row `SegmentedListItem` |
 | Mark items in a form that needs "Save" | `Checkbox` |
@@ -235,9 +236,58 @@ fun SendSplitButton(
 
 ## Button group
 
-`ButtonGroup` **replaces legacy `SingleChoiceSegmentedButtonRow` and `MultiChoiceSegmentedButtonRow`** for new expressive screens. The pressed button expands (`expandedRatio`) while neighbors compress gracefully, and items that don't fit collapse into the mandatory `overflowIndicator`.
+Material 3 Expressive has **two** distinct button group patterns in `material3:1.5.0`:
 
-Use `toggleableItem` for selectable choices, `clickableItem` for related commands, or `customItem(buttonGroupContent, menuContent)` when an item needs custom content.
+1. **Connected button group (replaces `SingleChoiceSegmentedButtonRow`)**: Use a `Row` spaced by `ButtonGroupDefaults.ConnectedSpaceBetween` with `ToggleButton` (or `FilledTonalToggleButton` for quieter emphasis alongside a hero card), `ButtonGroupDefaults.connectedLeadingButtonShapes()` / `connectedMiddleButtonShapes()` / `connectedTrailingButtonShapes()`, and `Modifier.semantics { role = Role.RadioButton }` for single-select choices.
+2. **Standard `ButtonGroup`**: Use `ButtonGroup(overflowIndicator = ...)` with `clickableItem` or `toggleableItem` for related commands, multi-select toggles, or bars that need automatic overflow into a menu. Do **not** use standard `ButtonGroup` + `toggleableItem` for single-choice radio filters—its wide gaps and checkbox semantics break the connected-segment pattern.
+
+```kotlin
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.FilledTonalToggleButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+
+@Composable
+fun PeriodConnectedButtonGroup(
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val periods = listOf("Day", "Week", "Month")
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
+        periods.forEachIndexed { index, label ->
+            val shapes = when (index) {
+                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                periods.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+            }
+            FilledTonalToggleButton(
+                checked = selectedIndex == index,
+                onCheckedChange = { checked -> if (checked) onSelect(index) },
+                shapes = shapes,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { role = Role.RadioButton },
+            ) {
+                Text(label, maxLines = 1)
+            }
+        }
+    }
+}
+```
+
+Use standard `ButtonGroup` when items are independent actions or multi-select toggles that benefit from press-expansion (`expandedRatio`) and automatic overflow:
 
 ```kotlin
 import androidx.compose.material3.ButtonGroup
@@ -245,26 +295,20 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.runtime.Composable
 
 @Composable
-fun PeriodButtonGroup(
-    selectedIndex: Int,
-    onSelect: (Int) -> Unit,
+fun FormatActionGroup(
+    bold: Boolean,
+    italic: Boolean,
+    onBoldChange: (Boolean) -> Unit,
+    onItalicChange: (Boolean) -> Unit,
 ) {
-    val periods = listOf("Day", "Week", "Month")
-
     ButtonGroup(
         expandedRatio = ButtonGroupDefaults.ExpandedRatio,
         overflowIndicator = { menuState ->
             ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
         },
     ) {
-        periods.forEachIndexed { index, label ->
-            toggleableItem(
-                checked = selectedIndex == index,
-                label = label,
-                onCheckedChange = { checked -> if (checked) onSelect(index) },
-                weight = 1f,
-            )
-        }
+        toggleableItem(checked = bold, label = "Bold", onCheckedChange = onBoldChange)
+        toggleableItem(checked = italic, label = "Italic", onCheckedChange = onItalicChange)
     }
 }
 ```
@@ -352,13 +396,13 @@ fun SettingsGroup(
 }
 ```
 
-For rows with multiple independent controls, use the **static** `SegmentedListItem(shapes = ...)` overload and place real buttons in `trailingContent`.
+For rows that open an editor/detail screen on row tap **and** have a separate independent `Checkbox` (such as a to-do item), use the **clickable** `SegmentedListItem(onClick = onOpenEdit, leadingContent = { Checkbox(checked = ..., onCheckedChange = ...) }, ...)` overload—never wrap the static overload in `.clickable { ... }`, which bypasses native press shape morphing. Reserve the static overload for rows whose entire body is non-clickable and only hosts trailing action buttons. Keep row content concise (title + one compact supporting line) so `SegmentedListItem` does not allocate empty three-line vertical padding beneath short notes.
 
 ## Floating toolbars
 
 `HorizontalFloatingToolbar` and `VerticalFloatingToolbar` hold contextual actions for the current view and replace the legacy bottom app bar. Never display a floating toolbar at the same time as a bottom navigation bar.
 
-- Colors: pair `FloatingToolbarDefaults.standardFloatingToolbarColors()` with `StandardFloatingActionButton` (default), or `vibrantFloatingToolbarColors()` with `VibrantFloatingActionButton` (higher emphasis).
+- Colors: pair `FloatingToolbarDefaults.standardFloatingToolbarColors()` with `StandardFloatingActionButton` by default—especially when a `primaryContainer` hero card is already on screen, so the toolbar does not compete with the hero for attention. Reserve `vibrantFloatingToolbarColors()` + `VibrantFloatingActionButton` for hero-less editor or reader screens where the toolbar itself is the focal accent.
 - Scroll collapse: attach `Modifier.floatingToolbarVerticalNestedScroll(expanded, onExpand, onCollapse)` or pass `scrollBehavior = FloatingToolbarDefaults.exitAlwaysScrollBehavior(exitDirection)`.
 - Two overloads: standalone (with optional `leadingContent` / `trailingContent`) or paired with an adjacent `floatingActionButton`.
 

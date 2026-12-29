@@ -440,6 +440,16 @@ fun BadScreen(windowSizeClass: WindowSizeClass) {
 
     SingleChoiceSegmentedButtonRow {}
 
+    ButtonGroup(overflowIndicator = {}) {
+        toggleableItem(checked = true, label = "One", onCheckedChange = { checked -> if (checked) {} })
+    }
+
+    ModalBottomSheet(onDismissRequest = {}) {
+        OutlinedTextField(value = "", onValueChange = {})
+    }
+
+    Box(modifier = Modifier.size(30.dp).clip(MaterialShapes.Cookie6Sided.toShape()).clickable {}) {}
+
     NavigationSuiteScaffold(
         modifier = Modifier.safeDrawingPadding(),
         navigationItems = {},
@@ -531,6 +541,9 @@ const EXPECTED_RULES = [
   ["legacy-material2", "error"],
   ["deprecated-window-size-class", "warning"],
   ["legacy-segmented-button", "warning"],
+  ["button-group-single-choice", "warning"],
+  ["sheet-default-partial-state", "warning"],
+  ["small-touch-target", "warning"],
   ["hardcoded-tween-motion", "warning"],
   ["hardcoded-font-dp", "error"],
   ["missing-icon-description", "warning"],

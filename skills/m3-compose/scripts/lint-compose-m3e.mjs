@@ -64,7 +64,10 @@ Rules:
   spatial-on-color              Disallow *SpatialSpec inside animateColorAsState (use *EffectsSpec)
   legacy-material2              Disallow androidx.compose.material.* imports (except material.icons.*)
   deprecated-window-size-class  Warn on deprecated WindowWidthSizeClass / windowWidthSizeClass
-  legacy-segmented-button       Warn on SingleChoice/MultiChoiceSegmentedButtonRow (prefer ButtonGroup)
+  legacy-segmented-button       Warn on SingleChoice/MultiChoiceSegmentedButtonRow (prefer connected button group)
+  button-group-single-choice    Warn on standard ButtonGroup toggleableItem single-select (prefer connected ToggleButton + Role.RadioButton)
+  sheet-default-partial-state   Warn on ModalBottomSheet containing form fields without explicit sheetState
+  small-touch-target            Warn on clickable/toggleable/selectable targets sized below 48.dp or clipped to MaterialShapes
   hardcoded-tween-motion        Warn on hardcoded tween() specs in UI code (use MotionScheme)
   hardcoded-font-dp             Disallow .dp on fontSize or lineHeight (must use .sp)
   missing-icon-description      Warn on icon-only buttons/FABs whose Icon uses contentDescription = null
@@ -552,8 +555,88 @@ function lintKotlinFile(raw, relFile, findings) {
       line: lineNumberAt(clean, segm.index),
       severity: "warning",
       rule: "legacy-segmented-button",
-      message: `'${segm[0]}' is legacy M3; prefer expressive ButtonGroup for new screens`,
+      message: `'${segm[0]}' is legacy M3; prefer a connected button group (ToggleButton + ButtonGroupDefaults.connected*ButtonShapes + Role.RadioButton)`,
     });
+  }
+
+  // 6b. button-group-single-choice
+  const bgRe = /\bButtonGroup\s*\(/g;
+  let bgm;
+  while ((bgm = bgRe.exec(clean)) !== null) {
+    const openParen = bgm.index + bgm[0].length - 1;
+    const closeParen = findMatchingDelim(clean, openParen, "(", ")");
+    if (closeParen === -1) continue;
+    let j = closeParen + 1;
+    while (j < clean.length && /\s/.test(clean[j])) j += 1;
+    if (clean[j] !== "{") continue;
+    const closeBrace = findMatchingDelim(clean, j, "{", "}");
+    if (closeBrace === -1) continue;
+    const body = clean.slice(j + 1, closeBrace);
+    if (/\btoggleableItem\s*\(/.test(body) && /\bif\s*\(\s*(?:it|checked|selected)\s*\)/.test(body)) {
+      findings.push({
+        file: relFile,
+        line: lineNumberAt(clean, bgm.index),
+        severity: "warning",
+        rule: "button-group-single-choice",
+        message:
+          "Standard ButtonGroup with single-select toggleableItem uses wide gaps and checkbox semantics; use a connected button group (Row + ButtonGroupDefaults.ConnectedSpaceBetween + ToggleButton/FilledTonalToggleButton + connected*ButtonShapes + Role.RadioButton)",
+      });
+    }
+  }
+
+  // 6c. sheet-default-partial-state
+  const sheetRe = /\bModalBottomSheet\s*\(/g;
+  let shm;
+  while ((shm = sheetRe.exec(clean)) !== null) {
+    const openParen = shm.index + shm[0].length - 1;
+    const closeParen = findMatchingDelim(clean, openParen, "(", ")");
+    if (closeParen === -1) continue;
+    const args = removeBraceBlocks(clean.slice(openParen + 1, closeParen));
+    if (/\bsheetState\s*=/.test(args)) continue;
+    let j = closeParen + 1;
+    while (j < clean.length && /\s/.test(clean[j])) j += 1;
+    if (clean[j] !== "{") continue;
+    const closeBrace = findMatchingDelim(clean, j, "{", "}");
+    if (closeBrace === -1) continue;
+    const body = clean.slice(j + 1, closeBrace);
+    if (/\b(?:OutlinedTextField|TextField|Slider)\s*\(/.test(body)) {
+      findings.push({
+        file: relFile,
+        line: lineNumberAt(clean, shm.index),
+        severity: "warning",
+        rule: "sheet-default-partial-state",
+        message:
+          "ModalBottomSheet with form inputs omits sheetState; in material3:1.5.0 pass rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)) so Save stays visible on open",
+      });
+    }
+  }
+
+  // 6d. small-touch-target
+  const modChainRe = /\bModifier\b(?:\s*\.\s*[A-Za-z_]\w*(?:\s*\([^;{}\n]*\)|\s*\{[^;\n]*\}))+/g;
+  let mcm;
+  while ((mcm = modChainRe.exec(clean)) !== null) {
+    const chain = mcm[0];
+    if (!/\.(?:clickable|toggleable|selectable)\s*(?:\(|\{)/.test(chain)) continue;
+    const smallSize = chain.match(/\.size\s*\(\s*(\d+(?:\.\d+)?)\.dp\s*\)/);
+    if (smallSize && Number(smallSize[1]) < 48) {
+      findings.push({
+        file: relFile,
+        line: lineNumberAt(clean, mcm.index + smallSize.index),
+        severity: "warning",
+        rule: "small-touch-target",
+        message: `Interactive modifier chain uses .size(${smallSize[1]}.dp) (< 48.dp minimum touch target)`,
+      });
+    }
+    const shapeClip = chain.match(/\.clip\s*\([^)]*MaterialShapes\./);
+    if (shapeClip) {
+      findings.push({
+        file: relFile,
+        line: lineNumberAt(clean, mcm.index + shapeClip.index),
+        severity: "warning",
+        rule: "small-touch-target",
+        message: "Do not clip an interactive touch target to MaterialShapes; apply the clip only to an inner visual container",
+      });
+    }
   }
 
   // 7. hardcoded-tween-motion
