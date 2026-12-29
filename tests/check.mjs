@@ -43,5 +43,17 @@ for (const file of starters) {
 node("lint-m3e.mjs", ".", "--strict");
 
 fs.rmSync(temp, { recursive: true, force: true });
+
+const composeCheck = spawnSync(
+  process.execPath,
+  [fileURLToPath(new URL("./check-compose.mjs", import.meta.url))],
+  { encoding: "utf8" }
+);
+if (composeCheck.status !== 0) {
+  problems.push(`check-compose.mjs\n${composeCheck.stdout}${composeCheck.stderr}`);
+} else if (composeCheck.stdout.trim()) {
+  console.log(composeCheck.stdout.trim());
+}
+
 console.log(problems.length ? problems.join("\n\n") : `OK: ${guides.length} guides, ${starters.length} starters`);
 process.exitCode = problems.length ? 1 : 0;

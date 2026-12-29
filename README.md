@@ -4,7 +4,7 @@
 
 I've been frustrated by the existing Material 3 skills out there - I never got good results from them, and **Google still doesn't have their own official Material 3 Expressive agent skill**. Even pointing an agent directly at the M3 docs doesn't work well and takes several revisions to get close.
 
-So this is my attempt to make a decent one. The first pass is for **web design**, for quicker iteration, and an **Android / Jetpack Compose** skill is coming up next too.
+So this is my attempt to make a decent one — covering both **web design** (`skills/m3-skill/`) and native **Android / Jetpack Compose** (`skills/material-3-compose/`).
 
 Made with Gemini 4 Neon with Antigravity :)
 
@@ -48,13 +48,13 @@ The skill is a self-contained package (about 1.9 MB, mostly fonts) with no MCP s
 ## Repo layout
 
 - `skills/m3-skill/`: the Web skill (`SKILL.md`, 9 guides, kit, 5 starters, fonts, scripts).
-- `skills/material-3-compose/`: the Android Jetpack Compose companion skill.
-- `tools/material-web/`: rebuilds the kit from Google's npm package ([how to update](tools/material-web/README.md)). `tools/theme-generator/` rebuilds the theme script.
+- `skills/material-3-compose/`: the Android Jetpack Compose skill (`SKILL.md`, 9 guides for `material3:1.5.0` / `adaptive:1.3.0`, offline MCU Kotlin theme generator, `--detect` + 4 Kotlin starters, and 14-rule Compose M3E static linter).
+- `tools/material-web/`: rebuilds the web kit from Google's npm package ([how to update](tools/material-web/README.md)). `tools/theme-generator/` rebuilds both web and Compose theme scripts.
 - `docs/examples/`: comparison screenshots and earlier demo apps ([index](docs/examples/README.md)).
-- `tests/`, `evals/`, `sources/`: a quick sense check, blind A/B evals, and where the facts come from.
+- `tests/`, `evals/`, `sources/`: automated checks for both skills, blind A/B evals, and where the facts come from.
 
 ```bash
-node tests/check.mjs        # links, guide snippets and every starter, in a few seconds
+node tests/check.mjs        # links, guides, theme generation, starters, and linters for both skills
 ```
 
 Open `tests/gallery.html` in a browser to see every component on one page.

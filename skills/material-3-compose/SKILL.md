@@ -1,67 +1,89 @@
 ---
 name: material-3-compose
-description: Use for native Android Jetpack Compose interfaces that need Material 3 Expressive components, motion and Material You dynamic color. Covers MaterialExpressiveTheme, MotionScheme spring physics, shape morphing, adaptive scaffolds, and Compose Material 3 (1.4+/1.5.0). Web and Flutter use their own platform skills.
+description: Build, restyle, or upgrade native Android Jetpack Compose interfaces in Material 3 Expressive (M3E), using real androidx.compose.material3 1.5.0 components, MaterialExpressiveTheme, Material You dynamic color, MotionScheme spring physics, and shape morphing. Use whenever an Android Compose screen, app, dashboard, settings page, or list should look like Material Design, MD3, Material You, Android 16, or Pixel, or mentions Material color roles, dynamic color, MaterialShapes, or Compose Material 3, even if "Expressive" is never said. Not for Web, Flutter, Wear OS, Android Auto, or Android XR Display Glasses.
 license: Apache-2.0
 ---
 
 # Material 3 Expressive for Jetpack Compose
 
-Build native Android screens with real `androidx.compose.material3` components, wallpaper-derived Material You color, spring physics from `MotionScheme`, and morphing corner geometry. Keep every color, font style, shape, and motion spec anchored in the app's theme so dynamic palettes, dark mode, contrast tiers, and reduced-motion settings work automatically.
+This skill bundles an offline Material Color Utilities (2025 spec) Kotlin theme generator, four starter screens, and a static Compose M3E linter. `<skill>` below is this file's directory.
 
-## 1. Inspect the project before writing code
+The kit handles tokens, contrast pairs, and native Compose APIs; you decide what matters most on the screen, what it says, and where the emphasis goes.
 
-Open the app's Gradle version catalog (`gradle/libs.versions.toml`), module `build.gradle.kts`, and existing theme file before adding composables or dependencies. Record four facts:
+## 1. Start
 
-1. **Resolved Material 3 version and BOM** (`androidx.compose.material3:material3`). Use stable `1.5.0` as your reference baseline—where many Material 3 Expressive APIs graduated out of experimental—and confirm exact signatures against the project's resolved version. On `1.4.x` (and pre-1.5.0 builds), apply `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` and `@OptIn(ExperimentalMaterial3Api::class)` where required.
-2. **`minSdk` and target SDK.** API 31 (`Build.VERSION_CODES.S`) gates wallpaper dynamic color; older versions rely on your paired seeded fallback schemes.
-3. **Existing theme entrypoint.** Reuse the app's existing `ColorScheme`, `Typography`, `Shapes`, and dark-theme parameters instead of nesting a second theme or hardcoding hex values.
-4. **Adaptive, shapes, and Glance dependencies.** Check for `androidx.compose.material3.adaptive`, `androidx.graphics:graphics-shapes`, and `androidx.glance:glance-appwidget`.
+**Always inspect the existing project first** (or read `gradle/libs.versions.toml`, `build.gradle.kts`, `AndroidManifest.xml`, and any existing `*Theme.kt`):
 
-## 2. Configure MaterialExpressiveTheme and Material You
+```sh
+node "<skill>/scripts/init-compose.mjs" --detect --project-dir .
+```
 
-Wrap your root UI in `MaterialExpressiveTheme` (or `MaterialTheme` on pre-expressive `1.3.x` builds if the project cannot upgrade) with four coordinated inputs:
+**Generate a theme and optional starter screen** from the product's brand or subject seed color:
 
-- **Color scheme:** Guard `dynamicLightColorScheme(context)` and `dynamicDarkColorScheme(context)` behind `Build.VERSION.SDK_INT >= Build.VERSION_CODES.S` when dynamic color is enabled. Always provide paired seeded `lightColorScheme` / `darkColorScheme` fallbacks (and optional medium/high contrast tiers) so the app stays cohesive with dynamic color off or on Android 11 and below.
-- **Motion scheme:** Pick `MotionScheme.expressive()` once for consumer or expressive apps, or `MotionScheme.standard()` for restrained utility workflows.
-- **Typography:** Bind body, label, title, headline, and display styles—including emphasized styles for primary values and headings—through `Typography`.
-- **Shapes:** Supply the expressive 10-step shape scale (`none` through `full`, including `largeIncreased`, `extraLargeIncreased`, and `extraExtraLarge` on `Shapes`).
+```sh
+node "<skill>/scripts/init-compose.mjs" --seed "#3B5BA9" --scheme tonal-spot --package com.example.app --out-dir app/src/main/java/com/example/app --starter app
+```
 
-Read foreground and background colors strictly from `MaterialTheme.colorScheme` (including all five `surfaceContainer*` elevation roles and fixed roles where supported). Follow [theme and Material You](references/theme-and-material-you.md) for the complete entrypoint, contrast tiers, and fallback patterns, and [motion and shapes](references/motion-and-shapes.md) for spring specs, `RoundedPolygon` / `Morph` shapes, `ButtonShapes`, and animator-scale compliance.
+| Starter | Use it for |
+| --- | --- |
+| `app` | Multi-destination app or list-detail workspace with `NavigationSuiteScaffold` |
+| `dashboard` | Live hero metric, preset choices, and rows opening an editor sheet |
+| `settings` | Primary status area, grouped `SegmentedListItem` preferences, and undoable actions |
+| `list` | Filterable collection with `HorizontalFloatingToolbar` (with built-in FAB), sorting, and undo |
 
-## 3. Pick native M3E components and adaptive scaffolds
+Omit `--starter` to generate only the `ui/theme/` files (`Color.kt`, `Theme.kt`, `Shape.kt`, `Type.kt`).
 
-Map each user action to the matching Jetpack Compose Material 3 composable rather than building custom lookalikes:
+**Reference baseline:** Compose BOM `2026.12.00` (`androidx.compose.material3:material3:1.5.0` stable). Almost all M3E APIs graduated to stable in `1.5.0`—only `LoadingIndicator` / `ContainedLoadingIndicator`, `MaterialShapes` / `toShape()`, two expressive `DropdownMenuItem` overloads, one `SliderDefaults.Thumb` overload, and `PullToRefreshDefaults.LoadingIndicator` still need `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`. On `1.4.x`, apply `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` broadly.
 
-- Use sized `Button` (XS–XL), `ToggleButton`, `IconToggleButton`, `SplitButtonLayout`, and `ButtonGroup` for commands and related choices.
-- Use `HorizontalFloatingToolbar` / `VerticalFloatingToolbar` for contextual screen actions and `FloatingActionButtonMenu` with `ToggleFloatingActionButton` for expandable create actions.
-- Use `LoadingIndicator` / `ContainedLoadingIndicator` for brief indeterminate waits and `LinearWavyProgressIndicator` / `CircularWavyProgressIndicator` for expressive progress.
-- Use `ShortNavigationBar` and `WideNavigationRail` for top-level navigation, and `ModalBottomSheet`, `BottomSheetScaffold`, `SearchBar`, `Slider`, and `Switch` for standard flows.
+## 2. Build
 
-Open the [Compose expressive component guide](references/expressive-components-compose.md) for the full API table, opt-in status, and Kotlin snippets.
+Reuse the host app's theme entrypoint when one exists; otherwise drop in the generated `AppTheme` wrapping `MaterialExpressiveTheme`.
 
-For layout structure, size against window classes via `currentWindowAdaptiveInfo()` and compose canonical patterns with `NavigationSuiteScaffold`, `ListDetailPaneScaffold`, and `SupportingPaneScaffold`. Enable `enableEdgeToEdge()`, consume `WindowInsets.safeDrawing`, space parents on the 8dp grid, respect foldable hinges, and wire predictive back with `BackHandler` / `PredictiveBackHandler`. See [adaptive layout and edge-to-edge](references/adaptive-and-edge-to-edge.md).
+Things that go wrong most often:
+
+- **No raw colors in UI composables.** Never hardcode `Color(0x...)`, `Color.White`, or `Color.Black` in screens—read `MaterialTheme.colorScheme` in `X`/`onX` pairs and `MaterialTheme.extendedColors` for `success`/`warning`.
+- **Guard Material You dynamic color.** Always gate `dynamicLightColorScheme` / `dynamicDarkColorScheme` behind `Build.VERSION.SDK_INT >= Build.VERSION_CODES.S` and provide paired seeded light, dark, and contrast fallbacks.
+- **Never put `spatialSpec` on color or alpha.** Overshoot muddies colors—use `spatialSpec` for geometry/position and `effectsSpec` for color/alpha.
+- **Handle insets once, at the leaf.** Never apply `safeDrawingPadding()` to `NavigationSuiteScaffold` itself. Pass `Scaffold`'s `innerPadding` to `LazyColumn(contentPadding = innerPadding)` (not `Modifier.padding(innerPadding)`), and never combine `contentWindowInsets = WindowInsets.safeDrawing` with `.imePadding()`.
+- **Use 2026 M3E and adaptive APIs.** Use `ButtonGroup` for connected choices (not legacy `SingleChoiceSegmentedButtonRow`), `SegmentedListItem` for grouped settings/lists (not stacks of equal cards), and `windowSizeClass.isWidthAtLeastBreakpoint(...)` + `currentWindowAdaptiveInfoV2()` (not deprecated `WindowWidthSizeClass` or `currentWindowAdaptiveInfo()`).
+- **Never clip touch targets or focus rings.** Apply `MaterialShapes` / `RoundedPolygon` clips to the inner media/box only, and keep every interactive target at least `48.dp`.
+
+Expressive means emphasis, not decoration. Choose one or two hero moments on the screen for the biggest emphasized type, strongest color role, or most distinct shape, and leave everything else quiet. Skip filler: eyebrow labels, taglines, captions that restate the heading, and invented stats.
+
+## 3. Read what the task needs
+
+| When | Read |
+| --- | --- |
+| Choosing controls or writing flagship M3E composables | [components](references/components.md) |
+| App bars, text fields, search, carousels, cards, sheets, dialogs, sliders, pickers, surface routing | [components-more](references/components-more.md) |
+| `generate-compose-theme.mjs`, `MaterialExpressiveTheme`, Material You, 48 roles, contrast, status colors | [color](references/color.md) |
+| Hero moments, emphasized type, variable fonts, 10-step shapes, 35 `MaterialShapes`, copy craft | [style](references/style.md) |
+| `MotionScheme` springs, `SharedTransitionLayout`, `Morph` polygons, button shapes, scroll, reduced motion | [motion](references/motion.md) |
+| `currentWindowAdaptiveInfoV2()`, breakpoints, `NavigationSuiteScaffold`, Nav 3 `SceneStrategy`, insets, foldables, back | [layout](references/layout.md) |
+| UDF state, `rememberSaveable`, loading/empty/error/undo, timers, `TextFieldState` forms | [behavior](references/behavior.md) |
+| 2026 `libs.versions.toml`, `1.4.x` vs `1.5.0` opt-in matrix, M2/XML migration, Compose Styles boundary | [setup-and-interop](references/setup-and-interop.md) |
+| Accessibility, `DeviceConfigurationOverride`, `@PreviewTest` screenshots, `android` CLI, Material You checks | [verify-and-test](references/verify-and-test.md) |
 
 **Surface routing:**
-- **Android home-screen widgets:** Route to Jetpack Glance (`GlanceTheme`, `androidx.glance.appwidget.*`) rather than standard Compose Material 3 composables. See the [Glance routing note](references/expressive-components-compose.md#android-home-screen-widgets-jetpack-glance).
-- **Wear OS and Android Auto:** Leave them to Wear Compose (`androidx.wear.compose.material3`) and Android for Cars App Library rather than phone/tablet M3E components.
-- **Web and Flutter:** Defer to their dedicated platform skills instead of this Compose guide.
+- **Home-screen widgets:** Jetpack Glance (`GlanceTheme`, `androidx.glance.appwidget`).
+- **Wear OS:** `androidx.wear.compose.material3` (`jetpack-compose-m3` skill).
+- **Android XR Display Glasses:** Jetpack Compose Glimmer (`androidx.xr.glimmer`, never `MaterialTheme`).
+- **Android Auto:** Android for Cars App Library.
+- **XML Views migration:** `migrate-xml-views-to-jetpack-compose` skill.
+- **Web / Flutter:** Dedicated platform skills.
 
-## 4. Verify theming, accessibility, and motion
+## 4. Check before you finish
 
-Before shipping a screen or component update, verify every runtime condition covered in [accessibility and testing](references/accessibility-and-testing.md):
+```sh
+node "<skill>/scripts/lint-compose-m3e.mjs" app/src/main
+./gradlew assembleDebug testDebugUnitTest
+```
 
-1. **Dynamic color switching (API 31+):** With dynamic color on, switch between two clearly different system palettes and verify the same visible control's resolved `primary` background updates after each switch. Turn dynamic color off, switch palettes again, and confirm the seeded fallback holds. Verify both light and dark fallbacks on a pre-API 31 device or emulator.
-2. **Contrast and surface roles:** Check 4.5:1 for normal text and 3:1 for large text and essential UI cues in both light and dark modes (plus high contrast if offered).
-3. **Touch targets and semantics:** Confirm interactive elements meet the 48dp minimum (`Modifier.minimumInteractiveComponentSize()`), carry clear `contentDescription` / `stateDescription`, and traverse logically under TalkBack.
-4. **Compose UI tests:** Cover toggle, click, and state assertions with `createComposeRule`, `assertIsToggleable`, `assertIsOn`, and `performClick`.
-5. **Reduced motion:** Set system animator duration scale to `0` (or animations disabled) and confirm state, labels, and final shapes still communicate clearly without relying on motion.
+Run your AGP screenshot test suite (`./gradlew testDebugScreenshotTestDefaultTestSuite`, or `./gradlew validateScreenshotTest` on pre-AGP-9.5 projects) when configured, or inspect `@Preview` bounds and semantics headlessly with `android preview render --component-tree --no-image`. On a device or emulator, capture live state with `android screen capture --output ...`, inspect semantics with `android layout --device <serial> --pretty --diff`, check `@PreviewTest` `FormFactorPreviews` (phone/foldable/tablet/desktop × light/dark × `fontScale = 1.5f`), swap system wallpaper palettes to confirm Material You updates, and verify with `adb shell settings put global animator_duration_scale 0`.
 
-## References
+Look at the rendered screens and ask:
 
-- [Theme and Material You](references/theme-and-material-you.md) — `MaterialExpressiveTheme`, API 31+ dynamic color, seeded fallback schemes, contrast tiers, and surface container roles.
-- [Motion and shapes](references/motion-and-shapes.md) — `MotionScheme`, spatial/effects spring specs, 10-step `Shapes`, `androidx.graphics.shapes`, morphing button shapes, and animator scale handling.
-- [Expressive components in Compose](references/expressive-components-compose.md) — API mapping table, Kotlin snippets, opt-in guidance, and Jetpack Glance widget routing.
-- [Adaptive layout and edge-to-edge](references/adaptive-and-edge-to-edge.md) — `currentWindowAdaptiveInfo()`, adaptive scaffolds, `enableEdgeToEdge()`, insets, 8dp spacing, foldable hinges, and predictive back.
-- [Accessibility and testing](references/accessibility-and-testing.md) — 48dp targets, contrast, TalkBack semantics, Compose UI tests, and Material You verification protocol.
-
-Official upstream references: [Material 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3) · [Compose Material 3 release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3) · [Material 3 Adaptive](https://developer.android.com/develop/ui/compose/layouts/adaptive) · [Glance theming](https://developer.android.com/develop/ui/compose/glance/theme).
+- Does the most important thing stand out first, in both light and dark themes?
+- Is anything clipped, crowded, misaligned, or left with an empty hole at phone, foldable, or tablet width?
+- Can you tell apart commands, selected items, and plain content?
+- Is there any line you could delete without losing a fact?
