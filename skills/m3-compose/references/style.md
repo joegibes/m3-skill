@@ -97,7 +97,7 @@ Contrast makes shape readable: round next to square, large radii next to small.
 
 ### All 35 `MaterialShapes` presets
 
-`MaterialShapes` and `RoundedPolygon.toShape()` still require `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` in `1.5.0`. Use them sparingly—for avatars, album art, or one hero badge, never as wallpaper noise.
+`MaterialShapes` and `RoundedPolygon.toShape()` still require `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` in `1.5.0`. `toShape()` is `@Composable` (it caches the resulting `Shape` internally)—call it directly inside a composable scope, never inside `remember { ... }`. Use these shapes sparingly—for avatars, album art, or one hero badge, never as wallpaper noise.
 
 All 35 verified presets on `androidx.compose.material3.MaterialShapes`:
 

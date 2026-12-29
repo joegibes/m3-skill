@@ -1,6 +1,6 @@
 # Third-Party Notices & Attribution
 
-This skill package (`material-3-compose`) is distributed under the [Apache License 2.0](APACHE-2.0.txt). See [NOTICE](../NOTICE) for package attribution details. Third-party software and specification notices below apply to bundled dependencies and design references.
+This skill package (`m3-compose`) is distributed under the [Apache License 2.0](APACHE-2.0.txt). See [NOTICE](../NOTICE) for package attribution details. Third-party software and specification notices below apply to bundled dependencies and design references.
 
 ## Bundled Software
 

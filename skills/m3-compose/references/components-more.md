@@ -149,7 +149,7 @@ Use `isError = true` together with a concrete fix in `supportingText`—never re
 
 ## Sheets and dialogs
 
-- **`ModalBottomSheet`** (`@ExperimentalMaterial3Api`): Temporary editors or options dismissed by scrim tap or Back. Always leave scrim dismiss enabled for sheets. In `1.5.0`, sheets respect `MaterialTheme.motionScheme` and control partial expansion explicitly via `rememberBottomSheetState` rather than layout-height heuristics.
+- **`ModalBottomSheet`** (`@ExperimentalMaterial3Api`): Temporary editors or options dismissed by scrim tap or Back. Always leave scrim dismiss enabled for sheets. In `1.5.0`, sheets respect `MaterialTheme.motionScheme` and control partial expansion explicitly via `rememberBottomSheetState` rather than layout-height heuristics—for multi-field form or editor sheets, pass `rememberBottomSheetState(skipPartiallyExpanded = true)` so primary save actions do not open hidden below the fold.
 - **`BottomSheetScaffold`** (`@ExperimentalMaterial3Api`): Persistent sheet anchored alongside primary content (maps, now-playing drawers).
 - **`AlertDialog`** (stable): Serious or irreversible confirmations. Name the action on the confirm button ("Delete album"), never "OK". Prefer executing immediately with an Undo `Snackbar` whenever an action is reversible.
 - **Full-screen dialog:** Use `Dialog(onDismissRequest = ..., properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false))` with an internal `Scaffold` and close/save top bar for complex multi-field creation on phones.

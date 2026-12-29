@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sense check for skills/material-3-compose: node tests/check-compose.mjs
+// Sense check for skills/m3-compose: node tests/check-compose.mjs
 // Verifies markdown links & anchors, generate-compose-theme.mjs across all schemes & formats,
 // init-compose.mjs (--detect and starter scaffolding), and all 14 lint-compose-m3e.mjs rules.
 import { spawnSync } from "node:child_process";
@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const skill = fileURLToPath(new URL("../skills/material-3-compose/", import.meta.url));
+const skill = fileURLToPath(new URL("../skills/m3-compose/", import.meta.url));
 const scriptsDir = path.join(skill, "scripts");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "m3-compose-check-"));
 const problems = [];

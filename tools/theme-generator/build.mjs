@@ -17,7 +17,7 @@ const targets = [
     outfile: path.join(
       repoRoot,
       'skills',
-      'material-3-compose',
+      'm3-compose',
       'scripts',
       'generate-compose-theme.mjs'
     ),

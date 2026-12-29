@@ -1,5 +1,5 @@
 ---
-name: material-3-compose
+name: m3-compose
 description: Build, restyle or fix native Android Jetpack Compose screens and apps using Material 3 Expressive. Use for Compose UI requests involving Material Design, MD3, Material You, Pixel styling, dynamic color, motion or expressive controls, even without the word Expressive. Excludes web, Flutter, Glance widgets, Wear OS, Android Auto and XR display glasses.
 license: Apache-2.0
 ---

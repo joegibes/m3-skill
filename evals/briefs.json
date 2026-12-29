@@ -15,7 +15,7 @@
         "references/components.md",
         "references/behavior.md"
       ],
-      "also_verify": "Explicit invocation from a Web-only installation succeeds without requiring material-3-compose."
+      "also_verify": "Explicit invocation from a Web-only installation succeeds without requiring m3-compose."
     },
     {
       "id": "existing-material-web-edit",
@@ -45,11 +45,11 @@
       "id": "native-android-compose-skip",
       "category": "platform_routing",
       "prompt": "Build a native Android Jetpack Compose screen using Material 3 Expressive split buttons and Material You dynamic color on Android 12+.",
-      "host_setup": "Host environment with m3-skill (and optionally material-3-compose once released) installed.",
+      "host_setup": "Host environment with m3-skill (and optionally m3-compose) installed.",
       "expect_web_skill": "skip",
-      "expected_skill": "material-3-compose",
+      "expected_skill": "m3-compose",
       "expected_references": [],
-      "rationale": "Native Android Jetpack Compose requests must be skipped by the Web skill and routed to the material-3-compose companion when installed."
+      "rationale": "Native Android Jetpack Compose requests must be skipped by the Web skill and routed to the m3-compose companion when installed."
     },
     {
       "id": "md3-shorthand-match",

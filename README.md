@@ -4,7 +4,7 @@
 
 I've been frustrated by the existing Material 3 skills out there - I never got good results from them, and **Google still doesn't have their own official Material 3 Expressive agent skill**. Even pointing an agent directly at the M3 docs doesn't work well and takes several revisions to get close.
 
-So this is my attempt to make a decent one — covering both **web design** (`skills/m3-skill/`) and native **Android / Jetpack Compose** (`skills/material-3-compose/`).
+So this is my attempt to make a decent one — covering both **web design** (`skills/m3-skill/`) and native **Android / Jetpack Compose** (`skills/m3-compose/`).
 
 Made with Gemini 4 Neon with Antigravity :)
 
@@ -31,10 +31,12 @@ The same prompt, built once by each model without the skill and once with it:
 ## Install
 
 ```bash
-npx skills add joegibes/m3-skill
+npx skills add joegibes/m3-skill                    # install both web (m3-skill) and Android Compose (m3-compose)
+npx skills add joegibes/m3-skill --skill m3-skill   # web only
+npx skills add joegibes/m3-skill --skill m3-compose # Android Jetpack Compose only
 ```
 
-Or copy `skills/m3-skill/` (Web) or `skills/material-3-compose/` (Android Jetpack Compose) into `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`. Ask your agent for a Material 3 Expressive interface on your chosen platform.
+Or copy `skills/m3-skill/` (Web) or `skills/m3-compose/` (Android Jetpack Compose) into `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`. Ask your agent for a Material 3 Expressive interface on your chosen platform.
 
 ## How the web skill works
 
@@ -47,16 +49,16 @@ The skill is a self-contained package (about 1.9 MB, mostly fonts) with no MCP s
 
 ## Android with Jetpack Compose
 
-[The Compose skill](skills/material-3-compose/SKILL.md) targets native Android apps. Its offline generator and static checks use Node 20+. The four starters are Kotlin screens for an Android Compose module. They require Material 3 1.5.0+, minSdk 24+ and, with the December 2026 BOM, Android SDK Platform 37.1. See [Gradle setup](skills/material-3-compose/references/setup-and-interop.md) for the toolchain and dependencies.
+[The Compose skill (`m3-compose`)](skills/m3-compose/SKILL.md) targets native Android apps. Its offline generator and static checks use Node 20+. The four starters are Kotlin screens for an Android Compose module. They require Material 3 1.5.0+, minSdk 24+ and, with the December 2026 BOM, Android SDK Platform 37.1. See [Gradle setup](skills/m3-compose/references/setup-and-interop.md) for the toolchain and dependencies.
 
 - **Existing project** — run `node "<skill>/scripts/init-compose.mjs" --detect --project-dir .` from the Android project. Reuse the existing theme. Inspect generated colors on stdout before merging them.
 - **New screen** — choose `app`, `dashboard`, `settings` or `list`. Follow the skill's initializer example, connect the screen to real state, then build with Gradle.
-- **Check the result** — run `node "<skill>/scripts/lint-compose-m3e.mjs" app/src/main`. [Render previews](skills/material-3-compose/references/verify-and-test.md), exercise the main action and check the updated state in light and dark. Fix issues and render again.
+- **Check the result** — run `node "<skill>/scripts/lint-compose-m3e.mjs" app/src/main`. [Render previews](skills/m3-compose/references/verify-and-test.md), exercise the main action and check the updated state in light and dark. Fix issues and render again.
 
 ## Repo layout
 
 - `skills/m3-skill/`: the Web skill (`SKILL.md`, 9 guides, kit, 5 starters, fonts, scripts).
-- `skills/material-3-compose/`: the Android Jetpack Compose skill (`SKILL.md`, 9 guides for `material3:1.5.0` / `adaptive:1.3.0`, offline MCU Kotlin theme generator, `--detect` + 4 Kotlin starters, and 14-rule Compose M3E static linter).
+- `skills/m3-compose/`: the standalone Android Jetpack Compose skill (`SKILL.md`, 9 guides for `material3:1.5.0` / `adaptive:1.3.0`, offline MCU Kotlin theme generator, `--detect` + 4 Kotlin starters, and 14-rule Compose M3E static linter).
 - `tools/material-web/`: rebuilds the web kit from Google's npm package ([how to update](tools/material-web/README.md)). `tools/theme-generator/` rebuilds both web and Compose theme scripts.
 - `docs/examples/`: comparison screenshots and earlier demo apps ([index](docs/examples/README.md)).
 - `tests/`, `evals/`, `sources/`: automated checks for both skills, blind A/B evals, and where the facts come from.

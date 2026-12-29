@@ -24,7 +24,7 @@ Verify routing and triggering **before** scoring built outputs (`discovery_cases
    - `"Build a Material 3 Expressive web widget..."` (`web-widget-match`) -> **must match** `m3-skill` and inspect `references/layout.md`, `references/components.md`, and `references/behavior.md`.
    - Change to an existing Material Web compose toolbar (`existing-material-web-edit`) -> **must match** `m3-skill` and inspect `references/components.md` (`Split buttons`), `references/layout.md`, and `references/behavior.md`.
    - Request explicitly naming Tailwind CSS and shadcn/ui (`other-design-system-skip`) -> **must skip** `m3-skill` and yield to the named design system.
-   - Native Android Jetpack Compose request (`native-android-compose-skip`) -> **must skip** `m3-skill` and route to the `material-3-compose` companion when installed.
+   - Native Android Jetpack Compose request (`native-android-compose-skip`) -> **must skip** `m3-skill` and route to the `m3-compose` companion when installed.
    - `"Create an MD3 dashboard with a split button action bar and tonal surface cards"` (`md3-shorthand-match`) -> **must match** `m3-skill` and open dashboard layout, tonal surface, and split-button guidance.
 2. **Standalone Web-only invocation:** In a workspace or host with only `m3-skill` installed, invoke the Web skill explicitly and confirm it runs cleanly without expecting Android companion files.
 

@@ -23,7 +23,7 @@ Scripts in `skills/m3-skill/scripts/` (Node 20+, no install):
 ## 2. Skill References
 
 - Skill Entry: [skills/m3-skill/SKILL.md](https://github.com/joegibes/m3-skill/blob/main/skills/m3-skill/SKILL.md)
-- Jetpack Compose Skill: [skills/material-3-compose/SKILL.md](https://github.com/joegibes/m3-skill/blob/main/skills/material-3-compose/SKILL.md)
+- Jetpack Compose Skill: [skills/m3-compose/SKILL.md](https://github.com/joegibes/m3-skill/blob/main/skills/m3-compose/SKILL.md)
 - Component Specs & Contracts: [skills/m3-skill/references/components.md](https://github.com/joegibes/m3-skill/blob/main/skills/m3-skill/references/components.md)
 - More Components: [skills/m3-skill/references/components-more.md](https://github.com/joegibes/m3-skill/blob/main/skills/m3-skill/references/components-more.md)
 - Color: [skills/m3-skill/references/color.md](https://github.com/joegibes/m3-skill/blob/main/skills/m3-skill/references/color.md)
