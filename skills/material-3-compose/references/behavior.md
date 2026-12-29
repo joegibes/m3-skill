@@ -22,11 +22,11 @@ LazyColumn(
     modifier = Modifier.fillMaxSize().consumeWindowInsets(innerPadding),
     contentPadding = innerPadding,
 ) {
-    items(items = uiState.visibleItems, key = { it.id }) { item ->
+    itemsIndexed(items = uiState.visibleItems, key = { _, item -> item.id }) { index, item ->
         SegmentedListItem(
             // Stable key ensures smooth reorder/removal animations and preserved focus.
             modifier = Modifier.animateItem(),
-            // ...
+            shapes = ListItemDefaults.segmentedShapes(index = index, count = uiState.visibleItems.size),
         ) { Text(item.title) }
     }
 }
@@ -55,7 +55,7 @@ Pick the lightest feedback that fits the wait time and layout certainty:
 | Empty, no search/filter matches | Name the active filter or query and offer a one-tap `"Clear filters"` action |
 | Error | Explain what failed in plain language + `"Retry"` in place. **Never** clear what the user typed |
 
-**Prefer immediate action + Undo over confirmation dialogs.** For reversible destructive actions (archive, remove item, clear completed), apply the change immediately and show a `SnackbarHost` message with `actionLabel = "Undo"` (`SnackbarDuration.Short`) that restores the exact snapshot if tapped. Reserve `AlertDialog` for irreversible or high-stakes actions (permanently deleting an account or discarding unsaved work).
+**Prefer immediate action + Undo over confirmation dialogs.** For reversible destructive actions (archive, remove item, clear completed), apply the change immediately and show a `SnackbarHost` message with `actionLabel = "Undo"` (`SnackbarDuration.Short`) that restores only the affected records by stable ID. Keep later edits and additions. Test remove → add → Undo, and check the result after recreation. Reserve `AlertDialog` for irreversible or high-stakes actions (permanently deleting an account or discarding unsaved work).
 
 ```kotlin
 suspend fun deleteWithUndo(

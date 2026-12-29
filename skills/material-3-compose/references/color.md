@@ -12,18 +12,20 @@ Color in Material 3 comes from semantic roles derived from one seed color—or f
 
 ## Generate a theme offline
 
-`init-compose.mjs` creates your full `ui/theme/` package. To regenerate only `Color.kt` from a new seed or scheme:
+`init-compose.mjs` creates your full `ui/theme/` package. For a new palette, choose the actual theme package and an unused output path.
 
 ```sh
 node "<skill>/scripts/generate-compose-theme.mjs" --seed "#3B5BA9" --scheme tonal-spot --package com.example.app.ui.theme --out Color.kt
 ```
+
+With an existing palette, omit `--out` and inspect stdout. A differing output file is protected unless you explicitly pass `--force`. Review and preserve custom declarations before replacing generated code.
 
 It runs Google's Material Color Utilities (`@material/material-color-utilities`, 2025 spec by default; pass `--spec 2021` if matching an older palette, or `--format json` to inspect raw tokens) offline and emits:
 
 - All **6 `ColorScheme`s** (`LightColorScheme`, `DarkColorScheme`, `MediumContrastLightColorScheme`, `MediumContrastDarkColorScheme`, `HighContrastLightColorScheme`, `HighContrastDarkColorScheme`), each populated with all **48 verified `material3:1.5.0` roles** (including all 5 `surfaceContainer*` steps, `surfaceDim`/`surfaceBright`, and all 12 `*Fixed*` roles).
 - Harmonized **`ExtendedColors`** (`success`, `warning` with `on*`, `*Container`, and `on*Container`) across all 6 theme/contrast combinations, plus `LocalExtendedColors`.
 
-Never author role hex values by hand—the generator enforces WCAG contrast pairings across every tier.
+MCU selects the core role values. The generator also checks contrast for custom status pairs. Verify contrast in the actual rendered combinations, including dynamic color.
 
 ## Choose a scheme
 
@@ -42,104 +44,9 @@ Note: the `expressive` color recipe predates Material 3 Expressive and is **not*
 
 ## `MaterialExpressiveTheme` and Material You
 
-Keep one root theme composable (`AppTheme` in `ui/theme/Theme.kt`) that resolves dark mode, API 31+ dynamic color, system contrast (`UiModeManager.contrast` on API 34+), and `ExtendedColors`, then passes everything into `MaterialExpressiveTheme` (**stable in `1.5.0`**; add `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` only on `1.4.x`).
+Use [Theme.kt](../assets/theme/Theme.kt) as the single implementation reference. Pass the current preference to `AppTheme(dynamicColor = preference)` and update that same preference from Settings. Only offer wallpaper color on API 31+. For an existing app, merge the role selection into its theme and retain its state owner.
 
-```kotlin
-package com.example.app.ui.theme
-
-import android.app.UiModeManager
-import android.content.Context
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MotionScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.ui.platform.LocalContext
-
-enum class ContrastTier { Standard, Medium, High }
-
-val MaterialTheme.extendedColors: ExtendedColors
-    @Composable
-    @ReadOnlyComposable
-    get() = LocalExtendedColors.current
-
-private fun resolveSystemContrast(context: Context): ContrastTier {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-        return ContrastTier.Standard
-    }
-    val uiModeManager = context.getSystemService(UiModeManager::class.java)
-    val contrast = uiModeManager?.contrast ?: 0f
-    return when {
-        contrast >= 0.66f -> ContrastTier.High
-        contrast >= 0.33f -> ContrastTier.Medium
-        else -> ContrastTier.Standard
-    }
-}
-
-@Composable
-fun AppTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
-    contrastTier: ContrastTier? = null,
-    useExpressiveMotion: Boolean = true,
-    content: @Composable () -> Unit,
-) {
-    val context = LocalContext.current
-    val resolvedContrast = contrastTier ?: resolveSystemContrast(context)
-
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> when (resolvedContrast) {
-            ContrastTier.Standard -> DarkColorScheme
-            ContrastTier.Medium -> MediumContrastDarkColorScheme
-            ContrastTier.High -> HighContrastDarkColorScheme
-        }
-        else -> when (resolvedContrast) {
-            ContrastTier.Standard -> LightColorScheme
-            ContrastTier.Medium -> MediumContrastLightColorScheme
-            ContrastTier.High -> HighContrastLightColorScheme
-        }
-    }
-
-    val extendedColors = when {
-        darkTheme -> when (resolvedContrast) {
-            ContrastTier.Standard -> DarkExtendedColors
-            ContrastTier.Medium -> MediumContrastDarkExtendedColors
-            ContrastTier.High -> HighContrastDarkExtendedColors
-        }
-        else -> when (resolvedContrast) {
-            ContrastTier.Standard -> LightExtendedColors
-            ContrastTier.Medium -> MediumContrastLightExtendedColors
-            ContrastTier.High -> HighContrastLightExtendedColors
-        }
-    }
-
-    val motionScheme = if (useExpressiveMotion) {
-        MotionScheme.expressive()
-    } else {
-        MotionScheme.standard()
-    }
-
-    CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
-        MaterialExpressiveTheme(
-            colorScheme = colorScheme,
-            motionScheme = motionScheme,
-            shapes = ExpressiveShapes,
-            typography = AppTypography,
-            content = content,
-        )
-    }
-}
-```
-
-Always gate `dynamicLightColorScheme` / `dynamicDarkColorScheme` behind `Build.VERSION.SDK_INT >= Build.VERSION_CODES.S` (API 31). Dynamic color already reflects Android's system contrast setting on API 34+, while the seeded branch uses `resolveSystemContrast(context)` so medium and high contrast work even when dynamic color is off.
+Always gate `dynamicLightColorScheme` / `dynamicDarkColorScheme` behind `Build.VERSION.SDK_INT >= Build.VERSION_CODES.S` (API 31). Dynamic color already reflects Android's system contrast setting on API 34+, while the seeded branch uses `resolveSystemContrastTier(context)` so medium and high contrast work even when dynamic color is off.
 
 ## Assign roles (all 48 roles)
 
@@ -165,6 +72,8 @@ In `material3:1.5.0`, `ColorScheme` natively exposes all 48 roles—including th
 | Theme-invariant labels/badges (e.g., over photos) | `primaryFixed` / `primaryFixedDim` / `onPrimaryFixed` / `onPrimaryFixedVariant` (same for `secondaryFixed*`, `tertiaryFixed*`) |
 
 Legacy note: `background` and `surfaceVariant` remain on `ColorScheme` for backwards compatibility, but modern M3E UIs should read `surface` and the five `surfaceContainer*` steps instead.
+
+Default `SegmentedListItem` fills use `surface`. If the canvas matches, the gaps and rounded ends disappear. Use `ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)` or change the canvas. Keep the selected role distinct in both themes.
 
 Rules that prevent broken contrast:
 
@@ -194,4 +103,4 @@ Before shipping theme changes, verify on a real device or emulator:
 - [ ] **Dynamic color OFF fallback:** Set `dynamicColor = false`, swap system palettes again, and confirm the seeded fallback holds steady.
 - [ ] **Pre-API 31 fallback:** Launch on an API 24–30 emulator and verify both light and dark seeded schemes render cleanly without crashes.
 - [ ] **Contrast tiers:** Verify `Standard`, `Medium`, and `High` tiers maintain separation and readable borders without clipping.
-- [ ] **Static contrast audit:** Run `node "<skill>/scripts/lint-compose-m3e.mjs" app/src/main` to verify every `onX`/`X` pair in `Color.kt`.
+- [ ] **Static contrast audit:** Run `node "<skill>/scripts/lint-compose-m3e.mjs" app/src/main` to check supported inline, opaque role pairs in `Color.kt`. It cannot evaluate arbitrary Kotlin expressions or system palettes.

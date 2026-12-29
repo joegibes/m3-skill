@@ -3,14 +3,35 @@
 Exact verified late-2026 Maven coordinates, `material3:1.5.0` opt-in boundaries, adopting Material 3 Expressive in existing projects, icons strategy, and Compose Styles API scope.
 
 - [Verified Maven versions (`libs.versions.toml` + `build.gradle.kts`)](#verified-maven-versions)
-- [Version and opt-in matrix (`1.3.x` vs `1.4.x` vs `1.5.0`)](#version-and-opt-in-matrix)
+- [Version and opt-in matrix](#version-and-opt-in-matrix)
 - [Adopting M3E in existing Compose or View apps](#adopting-m3e-in-existing-compose-or-view-apps)
 - [Icons strategy: vector drawables vs `material-icons-extended`](#icons-strategy)
 - [Compose Styles API boundary](#compose-styles-api-boundary)
 
 ## Verified Maven versions
 
-Always inspect the host project first (`node "<skill>/scripts/init-compose.mjs" --detect`). When configuring or upgrading a Jetpack Compose Material 3 Expressive project, align with Compose BOM **`2026.12.00`** (which maps `material3` to **`1.5.0`** and `ui` / `ui-text-google-fonts` to **`1.13.1`**):
+The templates require **Material 3 1.5.0 or newer**. BOM `2026.12.00` selects `material3:1.5.0` and Compose UI, Foundation and Animation `1.13.1`. Check the owning module before adding anything. Detection reports referenced aliases and direct coordinates separately from the catalog inventory. Confirm resolution with `./gradlew :app:dependencyInsight --configuration debugCompileClasspath --dependency material3-android`.
+
+Material 3 alone requires minSdk 24, compileSdk 37 and AGP 9.1.0. **The complete BOM example requires SDK Platform 37.1** because several Compose 1.13.1 artifacts require minor API level 1. An integer `compileSdk = 37` selects 37.0. Keep targetSdk a separate decision. All four starters compile with AGP 9.5.3, Gradle 9.6.0 and the Compose compiler plugin 2.3.20. Check the resolved graph with `./gradlew :app:checkDebugAarMetadata`.
+
+```kotlin
+android {
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
+    defaultConfig { minSdk = 24 }
+    buildFeatures { compose = true }
+}
+```
+
+For a new module, enable the Kotlin Compose compiler plugin matching the project's Kotlin version. For [Navigation 3](layout.md#multi-pane-canonical-layouts) also apply the Kotlin serialization compiler plugin in the module defining the `@Serializable` keys. Use the same Kotlin version as Compose. For example, if versions are managed at the root:
+
+```kotlin
+plugins {
+    id("org.jetbrains.kotlin.plugin.compose") version "2.3.20" apply false
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.3.20" apply false
+}
+```
+
+Then add `id("org.jetbrains.kotlin.plugin.compose")` and, for Nav 3, `id("org.jetbrains.kotlin.plugin.serialization")` to the module's plugins block without repeating the versions. Exercise save/restore with a detail key on the back stack. The annotation alone does not generate the serializer.
 
 ### `gradle/libs.versions.toml`
 
@@ -67,8 +88,8 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
 
-    // Prototypes & starter templates only (material3 1.4+ no longer pulls icons transitively);
-    // prefer exported Material Symbols Rounded vector drawables in production releases.
+    // Prototypes & starter templates only.
+    // Prefer exported Material Symbols Rounded vector drawables in production releases.
     implementation(libs.androidx.compose.material.icons.extended)
 
     // Adaptive breakpoints + multi-pane layouts
@@ -94,13 +115,13 @@ dependencies {
 
 ## Version and opt-in matrix
 
-Almost the entire Material 3 Expressive surface graduated to **stable** in **`material3:1.5.0`** (`compose-bom:2026.12.00`). Check the project's resolved `material3` version before adding `@OptIn` annotations:
+Use the resolved version. A BOM declaration alone cannot account for explicit overrides.
 
-| Version | Status | What needs `@OptIn` |
-| --- | --- | --- |
-| **`1.5.0` (recommended)** | Nearly all M3E APIs are **stable** (`MaterialExpressiveTheme`, `MotionScheme`, `*Emphasized` `Typography`, `Shapes` 10-step scale, 48-role `ColorScheme`, `LocalRippleThemeConfiguration` inset focus rings, sized `Button`, `ToggleButton` family, `SplitButtonLayout`, `ButtonGroup`, `HorizontalFloatingToolbar`, `VerticalFloatingToolbar`, `FloatingActionButtonMenu`, wavy progress indicators, `ShortNavigationBar`, `WideNavigationRail`, `TopAppBar`, `MediumFlexibleTopAppBar`, `LargeFlexibleTopAppBar`, `SearchBar` & `SearchBarDefaults.InputField` (`SearchBarState` overloads), `ExpandedFullScreenSearchBar`, `VerticalSlider`, `SegmentedListItem`, `DropdownMenuPopup`/`DropdownMenuGroup`/`CheckableDropdownMenuItem`, `TextField(state)`, `SecureTextField`, `DatePicker`, `TimePicker`, `VibrantTimePickerDialog`, `HorizontalMultiBrowseCarousel`, `HorizontalUncontainedCarousel`, `PullToRefreshBox`, `ExposedDropdownMenuBox`, `PrimaryTabRow`/`SecondaryTabRow`) | See exact remaining opt-ins below |
-| **`1.4.x`** | Core M3E APIs available, mostly experimental | `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` required broadly on `MaterialExpressiveTheme`, `MotionScheme`, `ButtonGroup`, `SplitButtonLayout`, `HorizontalFloatingToolbar`, `FloatingActionButtonMenu`, wavy indicators, flexible app bars, etc. |
-| **`1.3.x` or older** | Baseline Material 3 only | No `MaterialExpressiveTheme` or M3E components. Upgrade Compose BOM to `2026.12.00` (`material3:1.5.0`) before using M3E APIs |
+| Version | Action |
+| --- | --- |
+| 1.5.0 | The generated theme, expressive typography and shape scale, button groups, segmented rows, adaptive navigation suite and wavy indicators are public. See the remaining opt-ins below. |
+| Earlier stable releases, including 1.4.x | Keep existing controls and adapt the hierarchy, spacing, colors and interaction design unless an upgrade is in scope. On 1.4.0 some expressive APIs are internal and others are absent. An annotation cannot enable the templates. |
+| Other releases | Verify the signatures and annotations of the installed artifacts. |
 
 ### Exact remaining `@OptIn` declarations in `1.5.0`
 
@@ -112,7 +133,7 @@ Almost the entire Material 3 Expressive surface graduated to **stable** in **`ma
 - `PullToRefreshDefaults.LoadingIndicator`, `loadingIndicatorContainerColor`, `loadingIndicatorColor`
 
 **2. Still `@OptIn(ExperimentalMaterial3Api::class)` in `1.5.0`:**
-- `ModalBottomSheet`, `BottomSheetScaffold`, `rememberModalBottomSheetState`, `rememberBottomSheetScaffoldState`, `SheetState`, `BottomSheetDefaults`
+- `ModalBottomSheet`, `BottomSheetScaffold`, `rememberBottomSheetState`, `rememberBottomSheetScaffoldState`, `SheetState`, `BottomSheetDefaults`
 - `AppBarWithSearch`, `TopSearchBar`, `SearchBarDefaults.appBarWithSearchColors` (and deprecated `query`/`expanded` `SearchBar` overloads; `SearchBarState`-based `SearchBar` and `SearchBarDefaults.InputField` are stable)
 - `TooltipBox` and `TooltipScope.RichTooltip`
 
@@ -124,7 +145,7 @@ Almost the entire Material 3 Expressive surface graduated to **stable** in **`ma
 
 1. **Detect first:** Run `node "<skill>/scripts/init-compose.mjs" --detect` (or inspect `gradle/libs.versions.toml` and existing `*Theme.kt`) before adding dependencies or generating files.
 2. **Reuse the existing theme entrypoint:** Upgrade the project's existing `AppTheme` (switching `MaterialTheme` -> `MaterialExpressiveTheme` and adding `motionScheme`, 10-step `ExpressiveShapes`, `*Emphasized` typography, and `LocalExtendedColors`) rather than creating a second competing theme file.
-3. **Never nest `MaterialTheme` inside `MaterialExpressiveTheme`:** Nesting an inner `MaterialTheme` resets `MotionScheme` or overrides surface roles unexpectedly. Only wrap a local sub-tree when intentionally applying a content-derived theme (e.g., an album player using `SchemeContent`).
+3. **Scope theme changes deliberately.** A nested `MaterialTheme` inherits the current motion scheme and other omitted values. Override only the intended roles for a subtree, such as album artwork.
 4. **Material 2 coexistence (`androidx.compose.material.*`):** Never import M2 components (`androidx.compose.material.Button`, `Text`, `Surface`, `Scaffold`) into M3E screens—their `LocalContentColor` and theme locals do not bridge. Migrate screen-by-screen, keeping M2 only on untouched legacy screens until removed. (Note: `androidx.compose.material.icons.*` is separate from M2 UI components, though custom vector drawables are preferred—see below.)
 5. **XML Views & Fragments:** If the app still uses XML Views or Fragments, migrate incrementally via `ComposeView` / `AndroidView` and follow the dedicated `migrate-xml-views-to-jetpack-compose` workflow rather than rewriting XML themes blindly. Keep XML themes intact for unmigrated Activities until the migration finishes.
 

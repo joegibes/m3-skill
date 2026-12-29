@@ -36,7 +36,6 @@ fun LibraryScaffold(content: @Composable (PaddingValues) -> Unit) {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = { Text("Library") },
-                subtitle = { Text("24 offline albums") },
                 scrollBehavior = scrollBehavior,
             )
         },
@@ -45,7 +44,7 @@ fun LibraryScaffold(content: @Composable (PaddingValues) -> Unit) {
 }
 ```
 
-Skip `subtitle` unless it carries a real fact—never write filler like "Manage your library".
+Keep the app bar focused on the destination. Put supporting information beside the content it describes.
 
 ## Search
 

@@ -331,17 +331,18 @@ fun ScrollAwareToolbarHost(
 
 ```kotlin
 import android.animation.ValueAnimator
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalInspectionMode
 
 @Composable
 fun isReducedMotionEnabled(): Boolean {
     if (LocalInspectionMode.current) return false
-    return !ValueAnimator.areAnimatorsEnabled()
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !ValueAnimator.areAnimatorsEnabled()
 }
 ```
 
-Re-check on lifecycle `ON_RESUME` if the screen stays alive across Settings toggles.
+On API 24–25, let Compose handle duration scaling. Re-check on lifecycle `ON_RESUME` if the screen stays alive across Settings toggles.
 - **Meaning without motion:** With `adb shell settings put global animator_duration_scale 0`, every selected toggle, open menu, and progress indicator must still communicate its final state through shape, icon, and text.
 - **One or two expressive moments per screen:** Animate the focal interaction (a hero card expansion, a checked button morph, a wavy active progress bar) and keep surrounding chrome calm. Use `graphicsLayer { ... }` for scale/translation/alpha transforms so animations skip relayout and recomposition.
 

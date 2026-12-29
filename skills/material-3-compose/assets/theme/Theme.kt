@@ -38,8 +38,7 @@ fun resolveSystemContrastTier(context: Context): ContrastTier {
     }
 }
 
-// Note: On material3:1.5.0+, MaterialExpressiveTheme and MotionScheme are stable.
-// If targeting material3:1.4.x, add @OptIn(ExperimentalMaterial3ExpressiveApi::class) here.
+// Requires material3 1.5.0 or later. Earlier stable releases lack public expressive APIs.
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

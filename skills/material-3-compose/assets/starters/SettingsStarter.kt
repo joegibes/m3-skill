@@ -1,10 +1,18 @@
 package {{PACKAGE}}.ui.screens
 
 import android.content.res.Configuration
+import android.os.Build
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,16 +40,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.semantics.Role
@@ -55,41 +64,41 @@ import {{PACKAGE}}.ui.theme.AppTheme
 
 private enum class NotificationMode(
     val label: String,
-    val summary: String,
     val allowCalls: Boolean,
     val allowBadges: Boolean,
 ) {
-    Standard("Standard", "All alerts and badges enabled", allowCalls = true, allowBadges = true),
-    Focus("Focus", "Calls allowed, badges silenced", allowCalls = true, allowBadges = false),
-    Quiet("Quiet", "All alerts paused until resumed", allowCalls = false, allowBadges = false),
+    Standard("Standard", allowCalls = true, allowBadges = true),
+    Focus("Focus", allowCalls = true, allowBadges = false),
+    Quiet("Quiet", allowCalls = false, allowBadges = false),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
-    dynamicColor: Boolean = true,
-    onDynamicColorChange: (Boolean) -> Unit = {},
+    dynamicColor: Boolean,
+    onDynamicColorChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val layoutDirection = LocalLayoutDirection.current
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    var modeIndex by rememberSaveable { mutableIntStateOf(NotificationMode.Standard.ordinal) }
     var allowCalls by rememberSaveable { mutableStateOf(true) }
     var allowBadges by rememberSaveable { mutableStateOf(true) }
-    var dynamicColorEnabled by rememberSaveable(dynamicColor) { mutableStateOf(dynamicColor) }
     var showScheduleSheet by rememberSaveable { mutableStateOf(false) }
     var quietWindowLabel by rememberSaveable { mutableStateOf("22:00 – 07:00") }
 
-    val activeMode = NotificationMode.entries[modeIndex]
+    val activeMode = NotificationMode.entries.firstOrNull {
+        it.allowCalls == allowCalls && it.allowBadges == allowBadges
+    }
     val alertSummary = when {
         !allowCalls && !allowBadges -> "Silenced — no sounds or badges"
         allowCalls && !allowBadges -> "Calls only — badges hidden"
         allowCalls && allowBadges -> "All alerts active"
         else -> "Badges only — calls silenced"
     }
-    val paletteSummary = if (dynamicColorEnabled) "Wallpaper palette" else "Brand palette"
+    val paletteSummary = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) "Wallpaper palette" else "Brand palette"
     val statusDescription = "$alertSummary · $paletteSummary"
 
     Scaffold(
@@ -107,8 +116,8 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .consumeWindowInsets(innerPadding),
             contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
+                start = innerPadding.calculateStartPadding(layoutDirection) + 16.dp,
+                end = innerPadding.calculateEndPadding(layoutDirection) + 16.dp,
                 top = innerPadding.calculateTopPadding() + 8.dp,
                 bottom = innerPadding.calculateBottomPadding() + 24.dp,
             ),
@@ -126,7 +135,7 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            text = activeMode.label,
+                            text = activeMode?.label ?: "Custom",
                             style = MaterialTheme.typography.headlineSmallEmphasized,
                         )
                         Text(
@@ -147,41 +156,51 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.titleSmallEmphasized,
                         modifier = Modifier.semantics { heading() },
                     )
-                    ButtonGroup(
-                        overflowIndicator = { menuState ->
-                            ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        NotificationMode.entries.forEachIndexed { index, mode ->
-                            toggleableItem(
-                                checked = modeIndex == index,
-                                label = mode.label,
-                                weight = 1f,
-                                onCheckedChange = { checked ->
-                                    if (checked) {
-                                        val prevMode = modeIndex
-                                        val prevCalls = allowCalls
-                                        val prevBadges = allowBadges
-                                        modeIndex = index
-                                        allowCalls = mode.allowCalls
-                                        allowBadges = mode.allowBadges
-                                        scope.launch {
-                                            snackbarHostState.currentSnackbarData?.dismiss()
-                                            val result = snackbarHostState.showSnackbar(
-                                                message = "${mode.label} mode applied",
-                                                actionLabel = "Undo",
-                                                duration = SnackbarDuration.Short,
-                                            )
-                                            if (result == SnackbarResult.ActionPerformed) {
-                                                modeIndex = prevMode
-                                                allowCalls = prevCalls
-                                                allowBadges = prevBadges
-                                            }
-                                        }
-                                    }
-                                },
+                    fun applyMode(mode: NotificationMode) {
+                        val prevCalls = allowCalls
+                        val prevBadges = allowBadges
+                        allowCalls = mode.allowCalls
+                        allowBadges = mode.allowBadges
+                        scope.launch {
+                            snackbarHostState.currentSnackbarData?.dismiss()
+                            val result = snackbarHostState.showSnackbar(
+                                message = "${mode.label} mode applied",
+                                actionLabel = "Undo",
+                                duration = SnackbarDuration.Short,
                             )
+                            if (result == SnackbarResult.ActionPerformed) {
+                                allowCalls = prevCalls
+                                allowBadges = prevBadges
+                            }
+                        }
+                    }
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        if (maxWidth < 312.dp * LocalDensity.current.fontScale) {
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                NotificationMode.entries.forEachIndexed { index, mode ->
+                                    SegmentedListItem(
+                                        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                                        selected = activeMode == mode,
+                                        onClick = { if (activeMode != mode) applyMode(mode) },
+                                        shapes = ListItemDefaults.segmentedShapes(index, NotificationMode.entries.size),
+                                        leadingContent = { RadioButton(selected = activeMode == mode, onClick = null) },
+                                    ) { Text(mode.label) }
+                                }
+                            }
+                        } else {
+                            ButtonGroup(
+                                overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(menuState = it) },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                NotificationMode.entries.forEach { mode ->
+                                    toggleableItem(
+                                        checked = activeMode == mode,
+                                        label = mode.label,
+                                        weight = 1f,
+                                        onCheckedChange = { if (it) applyMode(mode) },
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -200,36 +219,44 @@ fun SettingsScreen(
                             .semantics { heading() },
                     )
 
+                    val hasDynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                    val count = if (hasDynamicColor) 4 else 3
                     SwitchSettingRow(
                         title = "Allow priority calls",
                         supporting = "Ring immediately for starred contacts",
                         checked = allowCalls,
-                        onCheckedChange = { allowCalls = it },
+                        onCheckedChange = {
+                            snackbarHostState.currentSnackbarData?.dismiss()
+                            allowCalls = it
+                        },
                         index = 0,
-                        count = 4,
+                        count = count,
                     )
                     SwitchSettingRow(
                         title = "Show unread badges",
                         supporting = "Display dots on navigation items",
                         checked = allowBadges,
-                        onCheckedChange = { allowBadges = it },
-                        index = 1,
-                        count = 4,
-                    )
-                    SwitchSettingRow(
-                        title = "Dynamic color",
-                        supporting = "Match Android wallpaper palette",
-                        checked = dynamicColorEnabled,
-                        onCheckedChange = { enabled ->
-                            dynamicColorEnabled = enabled
-                            onDynamicColorChange(enabled)
+                        onCheckedChange = {
+                            snackbarHostState.currentSnackbarData?.dismiss()
+                            allowBadges = it
                         },
-                        index = 2,
-                        count = 4,
+                        index = 1,
+                        count = count,
                     )
+                    if (hasDynamicColor) {
+                        SwitchSettingRow(
+                            title = "Dynamic color",
+                            supporting = "Match Android wallpaper palette",
+                            checked = dynamicColor,
+                            onCheckedChange = onDynamicColorChange,
+                            index = 2,
+                            count = count,
+                        )
+                    }
                     SegmentedListItem(
+                        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                         onClick = { showScheduleSheet = true },
-                        shapes = ListItemDefaults.segmentedShapes(index = 3, count = 4),
+                        shapes = ListItemDefaults.segmentedShapes(index = count - 1, count = count),
                         supportingContent = { Text(quietWindowLabel) },
                     ) {
                         Text("Quiet schedule", style = MaterialTheme.typography.titleMedium)
@@ -240,7 +267,10 @@ fun SettingsScreen(
     }
 
     if (showScheduleSheet) {
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        )
         val scheduleOptions = listOf("22:00 – 07:00", "23:00 – 06:30", "Off")
 
         ModalBottomSheet(
@@ -250,6 +280,7 @@ fun SettingsScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -259,6 +290,7 @@ fun SettingsScreen(
                 )
                 scheduleOptions.forEachIndexed { index, option ->
                     SegmentedListItem(
+                        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                         selected = quietWindowLabel == option,
                         onClick = {
                             val previous = quietWindowLabel
@@ -311,6 +343,7 @@ private fun SwitchSettingRow(
     // the entire row as a single accessible TalkBack target.
     val rowShapes = ListItemDefaults.segmentedShapes(index = index, count = count)
     SegmentedListItem(
+        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shapes = rowShapes,
         modifier = Modifier
             .clip(rowShapes.shape)
@@ -331,10 +364,19 @@ private fun SwitchSettingRow(
     }
 }
 
+// Use one owner above the theme. In production, load/save the preference in the app.
+@Composable
+fun SettingsApp(initialDynamicColor: Boolean = true) {
+    var dynamicColor by rememberSaveable { mutableStateOf(initialDynamicColor) }
+    AppTheme(dynamicColor = dynamicColor) {
+        SettingsScreen(dynamicColor = dynamicColor, onDynamicColorChange = { dynamicColor = it })
+    }
+}
+
 @Preview(name = "Settings Light", device = Devices.PHONE, showBackground = true)
 @Composable
 private fun SettingsScreenLightPreview() {
-    AppTheme(dynamicColor = false) { SettingsScreen() }
+    SettingsApp(initialDynamicColor = false)
 }
 
 @Preview(
@@ -345,5 +387,5 @@ private fun SettingsScreenLightPreview() {
 )
 @Composable
 private fun SettingsScreenDarkPreview() {
-    AppTheme(darkTheme = true, dynamicColor = false) { SettingsScreen() }
+    SettingsApp(initialDynamicColor = false)
 }

@@ -34,9 +34,9 @@ The same prompt, built once by each model without the skill and once with it:
 npx skills add joegibes/m3-skill
 ```
 
-Or copy `skills/m3-skill/` (Web) or `skills/material-3-compose/` (Android Jetpack Compose) into `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`. No manual setup is required — just ask your agent to build a Material 3 Expressive interface.
+Or copy `skills/m3-skill/` (Web) or `skills/material-3-compose/` (Android Jetpack Compose) into `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`. Ask your agent for a Material 3 Expressive interface on your chosen platform.
 
-## How it works
+## How the web skill works
 
 The skill is a self-contained package (about 1.9 MB, mostly fonts) with no MCP server and no install or build step. [SKILL.md](skills/m3-skill/SKILL.md) is short; the agent opens a guide only when the task needs it.
 
@@ -44,6 +44,14 @@ The skill is a self-contained package (about 1.9 MB, mostly fonts) with no MCP s
 2. **Set up the kit.** `init-web.mjs --seed "#3B5BA9"` copies Google's own component CSS from [Material Web](https://material-web.dev/) (the Expressive `labs/gb` styles, pinned to a tested nightly), plus a small layer for what Google hasn't published there yet: sheets, fields, tiles, progress, the 35 shapes, springs and page transitions. Add `--starter app|dashboard|settings|list|landing` to begin from a working page, or `--cdn` to load Google's CSS and fonts from a CDN instead of local copies.
 3. **Make a theme from one color.** `generate-theme.mjs` uses Google's color library for matching light and dark roles. The default is `tonal-spot` with the 2025 color spec, the standard Material You look, so a blue seed gives a blue app. `compare-themes.py` shows the alternatives on the real page.
 4. **Check the result.** `lint-m3e.mjs` finds unknown tokens and classes, fixed colors, missing labels and low contrast. `capture-views.py` takes phone and desktop screenshots in light and dark, and `check-motion.py` checks movement and reduced motion.
+
+## Android with Jetpack Compose
+
+[The Compose skill](skills/material-3-compose/SKILL.md) targets native Android apps. Its offline generator and static checks use Node 20+. The four starters are Kotlin screens for an Android Compose module. They require Material 3 1.5.0+, minSdk 24+ and, with the December 2026 BOM, Android SDK Platform 37.1. See [Gradle setup](skills/material-3-compose/references/setup-and-interop.md) for the toolchain and dependencies.
+
+- **Existing project** — run `node "<skill>/scripts/init-compose.mjs" --detect --project-dir .` from the Android project. Reuse the existing theme. Inspect generated colors on stdout before merging them.
+- **New screen** — choose `app`, `dashboard`, `settings` or `list`. Follow the skill's initializer example, connect the screen to real state, then build with Gradle.
+- **Check the result** — run `node "<skill>/scripts/lint-compose-m3e.mjs" app/src/main`. [Render previews](skills/material-3-compose/references/verify-and-test.md), exercise the main action and check the updated state in light and dark. Fix issues and render again.
 
 ## Repo layout
 

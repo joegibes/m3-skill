@@ -160,6 +160,7 @@ material3 = "1.5.0"
 adaptive = "1.3.0"
 graphics-shapes = "1.1.0"
 nav3 = "1.2.2"
+agp = "9.2.0"
 
 [libraries]
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
@@ -169,17 +170,34 @@ adaptive = { group = "androidx.compose.material3.adaptive", name = "adaptive", v
 adaptive-nav3 = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation3", version.ref = "adaptive" }
 shapes = { group = "androidx.graphics", name = "graphics-shapes", version.ref = "graphics-shapes" }
 nav3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "nav3" }
+unused = { module = "androidx.compose.material:material", version = "1.7.0" }
 google-fonts = { group = "androidx.compose.ui", name = "ui-text-google-fonts" }
 
 [plugins]
+android-app = { id = "com.android.application", version.ref = "agp" }
 screenshot = { id = "com.android.compose.screenshot", version = "0.0.1-alpha10" }
 `
 );
 fs.writeFileSync(
   path.join(modernProj, "app", "build.gradle.kts"),
-  `android {
+  `plugins {
+    alias(libs.plugins.android.app)
+    alias(libs.plugins.screenshot)
+}
+dependencies {
+    implementation(platform(libs.compose.bom))
+    implementation(libs.material3)
+    implementation(libs.nav.suite)
+    implementation(libs.adaptive)
+    implementation(libs.adaptive.nav3)
+    implementation(libs.shapes)
+    implementation(libs.nav3.ui)
+    implementation(libs.google.fonts)
+    // implementation(libs.unused)
+}
+android {
     namespace = "com.example.demo"
-    compileSdk = 36
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
         applicationId = "com.example.demo"
         minSdk = 26
@@ -210,11 +228,11 @@ if (detectModern.status === 0) {
   const info = JSON.parse(detectModern.stdout);
   assert(info.isAndroidProject === true, "detect(modern): isAndroidProject should be true");
   assert(info.packageName === "com.example.demo", `detect(modern): packageName=${info.packageName}`);
-  assert(info.minSdk === 26 && info.targetSdk === 36 && info.compileSdk === 36, "detect(modern): SDK versions mismatch");
+  assert(info.minSdk === 26 && info.targetSdk === 36 && info.compileSdk === 37 && info.compileSdkMinor === 1 && info.agpVersion === "9.2.0", "detect(modern): SDK versions mismatch");
   assert(info.composeBom === "2026.12.00", `detect(modern): composeBom=${info.composeBom}`);
   assert(info.material3Version === "1.5.0", `detect(modern): material3Version=${info.material3Version}`);
   assert(
-    info.needsExpressiveOptIn === "partial-only-loading-and-shapes",
+    info.needsExpressiveOptIn === "selected-apis",
     `detect(modern): needsExpressiveOptIn=${info.needsExpressiveOptIn}`
   );
   for (const lib of [
@@ -231,8 +249,51 @@ if (detectModern.status === 0) {
   }
   assert(info.hasEdgeToEdge === true, "detect(modern): hasEdgeToEdge should be true");
   assert(info.themeFiles.length === 1, "detect(modern): expected 1 themeFile");
+  assert(!info.libraries.includes("material2") && info.catalogAliases.includes("unused"), "Unused alias counted as a dependency");
   assert(info.warnings.length === 0, `detect(modern): unexpected warnings: ${info.warnings.join("; ")}`);
 }
+
+// Follow the suggested existing-project workflow in a custom package.
+const themeDir = path.dirname(path.join(modernProj, JSON.parse(detectModern.stdout).themeFiles[0]));
+fs.writeFileSync(path.join(themeDir, "DemoTheme.kt"), "package com.demo.design\n");
+const palette = path.join(themeDir, "Color.kt");
+const original = "package com.demo.design\nval Brand = 42\n";
+fs.writeFileSync(palette, original);
+const detect = dir => JSON.parse(expectOk("init-compose.mjs", ["--detect", "--project-dir", dir]).stdout);
+const existing = detect(modernProj);
+assert(existing.themePackage === "com.demo.design" && !existing.next.includes("--out"), "Unsafe theme suggestion");
+const suggestion = existing.next.match(/"[^"]+\/generate-compose-theme.mjs" --seed "(#[\da-f]+)" --package ([\w.]+)$/i);
+assert(suggestion && suggestion[2] === existing.themePackage, "Incorrect theme package");
+const args = ["--seed", suggestion[1], "--package", suggestion[2]];
+const generated = expectOk("generate-compose-theme.mjs", args, themeDir).stdout;
+assert(generated.includes("package com.demo.design"), "Generated palette package mismatch");
+const outputArgs = [...args, "--out", palette];
+assert(runScript("generate-compose-theme.mjs", outputArgs).status === 1, "Overwrote palette without --force");
+assert(fs.readFileSync(palette, "utf8") === original, "Lost user changes");
+expectOk("generate-compose-theme.mjs", [...outputArgs, "--force"]);
+expectOk("generate-compose-theme.mjs", outputArgs);
+assert(fs.readFileSync(palette, "utf8") === generated, "Forced replacement failed");
+fs.writeFileSync(path.join(themeDir, "OtherTheme.kt"), "package com.demo.design");
+assert(detect(modernProj).next === null, "Ambiguous theme recommendation");
+assert(runScript("init-compose.mjs", ["--detect", "--project-dir", path.join(temp, "absent")]).status !== 0, "Missing directory accepted");
+assert(!detect(temp).next, "Recommended scaffolding outside Android project");
+for (const pkg of ["com.when.app", "app.class", "com.__.app"]) {
+  assert(runScript("init-compose.mjs", ["--package", pkg, "--out-dir", path.join(temp, pkg)]).status !== 0, "Accepted " + pkg);
+  assert(runScript("generate-compose-theme.mjs", ["--seed", "#abcdef", "--package", pkg]).status !== 0, "Generator accepted " + pkg);
+}
+const incompatible = path.join(temp, "sdk36");
+fs.mkdirSync(incompatible);
+fs.writeFileSync(path.join(incompatible, "build.gradle.kts"), `plugins { id("com.android.application") version "9.0.1" }
+android { compileSdk = 36
+ defaultConfig { minSdk = 23 } }
+dependencies { implementation("androidx.compose.material3:material3:1.4.0") }`);
+const old = detect(incompatible);
+for (const key of ["AGP", "minSdk", "compileSdk", "material3"]) {
+  assert(old.warnings.some(w => w.includes(key)), "Missing compatibility warning for " + key);
+}
+
+fs.writeFileSync(path.join(incompatible, "build.gradle.kts"), "android { compileSdk = 37 }");
+assert(detect(incompatible).warnings.some(w => w.includes("37.1")), "Missed SDK minor version");
 
 // Legacy fixture (Material 2, targetSdk 33, missing adjustResize, material3 1.4.0)
 const legacyProj = path.join(temp, "fixture-legacy");
@@ -258,7 +319,7 @@ fs.writeFileSync(
 const detectLegacy = expectOk("init-compose.mjs", ["--detect", "--project-dir", legacyProj]);
 if (detectLegacy.status === 0) {
   const info = JSON.parse(detectLegacy.stdout);
-  assert(info.needsExpressiveOptIn === true, `detect(legacy): expected needsExpressiveOptIn=true, got ${info.needsExpressiveOptIn}`);
+  assert(info.needsExpressiveOptIn === null && !info.next, `detect(legacy): expected needsExpressiveOptIn=true, got ${info.needsExpressiveOptIn}`);
   assert(info.libraries.includes("material2"), "detect(legacy): expected material2 detected");
   assert(info.libraries.includes("glance"), "detect(legacy): expected glance detected");
   assert(info.warnings.length >= 3, `detect(legacy): expected >=3 warnings, got ${info.warnings.length}`);
@@ -381,7 +442,7 @@ fun BadScreen(windowSizeClass: WindowSizeClass) {
 
     NavigationSuiteScaffold(
         modifier = Modifier.safeDrawingPadding(),
-        navigationSuiteItems = {},
+        navigationItems = {},
     ) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { padding ->
             Column(modifier = Modifier.padding(padding).imePadding()) {
@@ -565,7 +626,7 @@ fun GoodScreen(windowSizeClass: WindowSizeClass) {
     val isExpanded = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
 
     NavigationSuiteScaffold(
-        navigationSuiteItems = {},
+        navigationItems = {},
     ) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing.exclude(WindowInsets.ime)) { padding ->
             Column(modifier = Modifier.consumeWindowInsets(padding).imePadding()) {
@@ -610,6 +671,27 @@ fs.writeFileSync(
 
 expectOk("lint-compose-m3e.mjs", [goodDir, "--strict"]);
 
+const probe = path.join(temp, "Scopes.kt");
+fs.writeFileSync(probe, `fun unsafe(c: Context) {
+  if (Build.VERSION.SDK_INT >= 23) dynamicLightColorScheme(c)
+  if (Build.VERSION.SDK_INT >= 31) { dynamicDarkColorScheme(c) }
+  dynamicDarkColorScheme(c)
+}
+fun combined(c: Context, enabled: Boolean) {
+  if (Build.VERSION.SDK_INT >= 31 && enabled) dynamicLightColorScheme(c)
+  if (Build.VERSION.SDK_INT >= 31) fallback else dynamicDarkColorScheme(c)
+}
+fun independent() {
+  Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { p -> First(Modifier.padding(p)) }
+  Scaffold { p -> Second(Modifier.padding(p).imePadding()) }
+  Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { p ->
+    Third(Modifier.padding(p).consumeWindowInsets(p).imePadding())
+  }
+}`);
+const findings = JSON.parse(runScript("lint-compose-m3e.mjs", [probe, "--json"]).stdout).findings;
+assert(findings.length === 3 && findings.every(f => f.rule === "dynamic-color-unguarded") &&
+  findings.map(f => f.line).join() === "2,4,8", "Incorrect scope handling: " + JSON.stringify(findings));
+assert(testedStarters === 4, "Expected four starter templates");
 fs.rmSync(temp, { recursive: true, force: true });
 console.log(
   problems.length

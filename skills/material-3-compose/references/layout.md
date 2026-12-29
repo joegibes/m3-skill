@@ -52,7 +52,7 @@ fun AdaptiveBreakpointExample() {
 
 ## Adaptive navigation
 
-Use **`NavigationSuiteScaffold`** (`androidx.compose.material3:material3-adaptive-navigation-suite:1.5.0`) so navigation switches automatically between a compact bottom bar (`ShortNavigationBar`) and a medium/expanded rail (`WideNavigationRail`) while preserving backstack and selection state.
+Use `NavigationSuiteScaffold` with **navigationItems** and **NavigationSuiteItem**. The older `navigationSuiteItems` overload defaults to `NavigationBar` and `NavigationRail`. The 1.5.0 expressive default chooses a compact short bar at compact widths, a medium short bar for other tabletop or compact-height windows, and a collapsed wide rail otherwise. An expanded rail at larger widths is an explicit design choice. Keep destination selection and back stacks in the navigation owner.
 
 Control visibility on full-screen detail views or downward scroll using **`rememberNavigationSuiteScaffoldState()`**—and always restore visibility when expanding to a multi-pane tablet layout:
 
@@ -62,7 +62,10 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.rememberNavigationSuiteScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -76,6 +79,7 @@ fun AppNavigationShell(
     onSelect: (TopDestination) -> Unit,
     content: @Composable () -> Unit,
 ) {
+    val suiteType = NavigationSuiteScaffoldDefaults.navigationSuiteType(currentWindowAdaptiveInfoV2())
     val navScaffoldState = rememberNavigationSuiteScaffoldState()
 
     LaunchedEffect(showNavChrome) {
@@ -84,9 +88,11 @@ fun AppNavigationShell(
 
     NavigationSuiteScaffold(
         state = navScaffoldState,
-        navigationSuiteItems = {
+        navigationSuiteType = suiteType,
+        navigationItems = {
             TopDestination.entries.forEach { dest ->
-                item(
+                NavigationSuiteItem(
+                    navigationSuiteType = suiteType,
                     selected = dest == current,
                     onClick = { onSelect(dest) },
                     icon = {
@@ -95,7 +101,7 @@ fun AppNavigationShell(
                                 TopDestination.Home -> Icons.Rounded.Home
                                 TopDestination.Settings -> Icons.Rounded.Settings
                             },
-                            contentDescription = dest.label,
+                            contentDescription = null,
                         )
                     },
                     label = { Text(dest.label) },
@@ -115,7 +121,7 @@ Choose the pattern that matches your app's navigation stack:
 
 ### Recommended for Navigation 3 apps: `SceneStrategy` (`adaptive-navigation3:1.3.0`)
 
-In Navigation 3 apps, do **not** wrap screens in `ListDetailPaneScaffold` or `SupportingPaneScaffold`. Pass **`rememberListDetailSceneStrategy`** or **`rememberSupportingPaneSceneStrategy`** (`@OptIn(ExperimentalMaterial3AdaptiveApi::class)`) to `NavDisplay(sceneStrategies = ...)` and tag each `entry(...)` with pane metadata:
+Apply the [Kotlin serialization plugin](setup-and-interop.md#verified-maven-versions) for saved navigation keys. In Navigation 3 apps, do **not** wrap screens in `ListDetailPaneScaffold` or `SupportingPaneScaffold`. Pass **`rememberListDetailSceneStrategy`** or **`rememberSupportingPaneSceneStrategy`** (`@OptIn(ExperimentalMaterial3AdaptiveApi::class)`) to `NavDisplay(sceneStrategies = ...)` and tag each `entry(...)` with pane metadata:
 
 ```kotlin
 import androidx.compose.material3.Text
@@ -258,7 +264,7 @@ When a scrollable list has no top app bar and glides directly behind the status 
 
 ### 4. Keyboard (IME) handling without double padding
 
-Choose **one** IME strategy per screen—**never** combine `Scaffold(contentWindowInsets = WindowInsets.safeDrawing)` with `.imePadding()`, because `safeDrawing` already includes IME insets and applying both produces a giant gap above the keyboard!
+`WindowInsets.safeDrawing` includes IME. When applying scaffold padding, consume it before descendants apply IME padding. Separate scaffolds can use independent strategies.
 
 - **Preferred (`ui:1.13.1` / `foundation-layout:1.13.1` stable):** Use **`Modifier.fitInside(WindowInsetsRulers.Ime.current)`** (`androidx.compose.ui.layout.WindowInsetsRulers` + `androidx.compose.foundation.layout.fitInside`). It places content cleanly above the IME regardless of upstream inset consumption and avoids jank:
 

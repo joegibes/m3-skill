@@ -155,7 +155,11 @@ function parseVersionsToml(content) {
       const idMatch = rhs.match(/\bid\s*=\s*["']([^"']+)["']/);
       const strMatch = rhs.match(/^["']([^:"']+)/);
       const id = idMatch ? idMatch[1] : strMatch ? strMatch[1] : null;
-      if (id) plugins.push(id);
+      if (id) {
+        const ref = rhs.match(/\bversion\.ref\s*=\s*["']([^"']+)/);
+        const literal = rhs.match(/(?:\bversion\s*=\s*["']|:)(\d[^"']*)/);
+        plugins.push({ alias: m[1], id, version: ref ? versions.get(ref[1]) : literal?.[1] });
+      }
     }
   }
   return { versions, libraries, plugins };
@@ -188,28 +192,19 @@ function parseIntSdk(gradleTexts, tomlVersions, propNames) {
   return null;
 }
 
-function compareSemverMajorMinor(verStr, targetMajor, targetMinor) {
-  const m = String(verStr ?? "").match(/^(\d+)\.(\d+)/);
-  if (!m) return null;
-  const maj = Number.parseInt(m[1], 10);
-  const min = Number.parseInt(m[2], 10);
-  if (maj !== targetMajor) return maj > targetMajor ? 1 : -1;
-  if (min !== targetMinor) return min > targetMinor ? 1 : -1;
-  return 0;
-}
-
-function inferMaterial3FromBom(bomVersion) {
-  // Compose BOM 2026.12.00+ maps material3 to 1.5.0+.
-  const m = String(bomVersion ?? "").match(/^(\d{4})\.(\d{2})/);
-  if (!m) return null;
-  const year = Number.parseInt(m[1], 10);
-  const month = Number.parseInt(m[2], 10);
-  if (year > 2026 || (year === 2026 && month >= 12)) return "1.5.0+";
-  return "<1.5.0";
+function belowMinimum(version, major, minor) {
+  const match = version?.match(/^(\d+)\.(\d+)(?:\.(\d+))?(-.*)?$/);
+  if (!match) return null;
+  if (+match[1] !== major) return +match[1] < major;
+  if (+match[2] !== minor) return +match[2] < minor;
+  return !Number(match[3]) && Boolean(match[4]);
 }
 
 function detectProject(target) {
   const dir = path.resolve(target);
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+    throw new Error("Project directory not found: " + dir);
+  }
   const tomlPath =
     [path.join(dir, "gradle", "libs.versions.toml"), path.join(dir, "libs.versions.toml")].find(
       (p) => fs.existsSync(p)
@@ -223,7 +218,9 @@ function detectProject(target) {
     path.join(dir, "build.gradle.kts"),
     path.join(dir, "build.gradle"),
   ].filter((p) => fs.existsSync(p));
-  const gradleTexts = gradlePaths.map((p) => readIfExists(p) ?? "");
+  const gradleTexts = gradlePaths.map((p) =>
+    (readIfExists(p) ?? "").replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, " ")
+  );
 
   const manifestPaths = [
     path.join(dir, "app", "src", "main", "AndroidManifest.xml"),
@@ -231,17 +228,17 @@ function detectProject(target) {
   ].filter((p) => fs.existsSync(p));
   const manifestTexts = manifestPaths.map((p) => readIfExists(p) ?? "");
 
-  const hasSettingsGradle =
-    fs.existsSync(path.join(dir, "settings.gradle.kts")) ||
-    fs.existsSync(path.join(dir, "settings.gradle"));
-
-  const combinedBuildText = [tomlText ?? "", ...gradleTexts].join("\n");
-  const isAndroidProject =
-    manifestPaths.length > 0 ||
-    /\bcom\.android\.(?:application|library)\b|\bandroid\s*\{|\bcompileSdk\b|\bandroidx\.compose\b/.test(
-      combinedBuildText
-    ) ||
-    (hasSettingsGradle && gradlePaths.length > 0);
+  const build = gradleTexts.join("\n");
+  const moduleBuild = gradleTexts[0] ?? "";
+  const usedAliases = new Set(Array.from(moduleBuild.matchAll(/\blibs\.([\w.]+)/g), m =>
+    m[1].replace(/\.get$/, "")
+  ));
+  const accessor = alias => alias.replace(/[-_]/g, ".");
+  let agpVersion = build.match(/(?:com\.android\.(?:application|library)["']\s*\)?\s*version\s*[(\s]*["']|com\.android\.tools\.build:gradle:)([\d.\w-]+)/)?.[1] ?? null;
+  const isAndroidProject = manifestPaths.length > 0 || /\bandroid\s*\{|\bcompileSdk\b/.test(moduleBuild) ||
+    /\bcom\.android\.(?:application|library)\b/.test(moduleBuild) ||
+    toml.plugins.some(p => /^com\.android\.(application|library)$/.test(p.id) &&
+      usedAliases.has("plugins." + accessor(p.alias)));
 
   // Extract packageName
   let packageName = null;
@@ -269,7 +266,9 @@ function detectProject(target) {
 
   const minSdk = parseIntSdk(gradleTexts, toml.versions, ["minSdk", "minSdkVersion"]);
   const targetSdk = parseIntSdk(gradleTexts, toml.versions, ["targetSdk", "targetSdkVersion"]);
-  const compileSdk = parseIntSdk(gradleTexts, toml.versions, ["compileSdk", "compileSdkVersion"]);
+  const release = moduleBuild.match(/\bcompileSdk\s*\{[^}]*?\brelease\s*\(\s*(\d+)\s*\)\s*(?:\{([^}]*)\})?/);
+  const compileSdkMinor = release ? Number(release[2]?.match(/\bminorApiLevel\s*=\s*(\d+)/)?.[1] ?? 0) : 0;
+  const compileSdk = release ? Number(release[1]) : parseIntSdk(gradleTexts, toml.versions, ["compileSdk", "compileSdkVersion"]);
 
   // Detect Compose BOM & Material3 version
   let composeBom = null;
@@ -303,34 +302,26 @@ function detectProject(target) {
   };
 
   for (const lib of toml.libraries) {
-    recordCoord(lib.coord, lib.version);
+    if (usedAliases.has(accessor(lib.alias))) recordCoord(lib.coord, lib.version);
   }
-  for (const pluginId of toml.plugins) {
-    if (pluginId === "com.android.compose.screenshot") detectedLibs.add("compose-screenshot");
+  for (const plugin of toml.plugins) {
+    if (!usedAliases.has("plugins." + accessor(plugin.alias))) continue;
+    if (plugin.id === "com.android.compose.screenshot") detectedLibs.add("compose-screenshot");
+    if (/^com\.android\.(application|library)$/.test(plugin.id)) agpVersion = plugin.version ?? agpVersion;
   }
 
   // Scan gradle build files for direct string coordinates & screenshot plugin
-  for (const text of gradleTexts) {
-    for (const m of text.matchAll(/["']([a-zA-Z0-9_.-]+:[a-zA-Z0-9_.-]+)(?::([^"']+))?["']/g)) {
-      recordCoord(m[1], m[2] ?? null);
-    }
-    if (/\bcom\.android\.compose\.screenshot\b/.test(text)) {
-      detectedLibs.add("compose-screenshot");
-    }
+  for (const m of moduleBuild.matchAll(/["']([a-zA-Z0-9_.-]+:[a-zA-Z0-9_.-]+)(?::([^"']+))?["']/g)) {
+    recordCoord(m[1], m[2] ?? null);
+  }
+  if (/\bcom\.android\.compose\.screenshot\b/.test(moduleBuild)) {
+    detectedLibs.add("compose-screenshot");
   }
 
-  // Determine needsExpressiveOptIn
-  let needsExpressiveOptIn = null;
-  if (material3Version) {
-    const cmp = compareSemverMajorMinor(material3Version, 1, 5);
-    if (cmp !== null) {
-      needsExpressiveOptIn = cmp >= 0 ? "partial-only-loading-and-shapes" : true;
-    }
-  } else if (composeBom) {
-    const inferred = inferMaterial3FromBom(composeBom);
-    if (inferred === "1.5.0+") needsExpressiveOptIn = "partial-only-loading-and-shapes";
-    else if (inferred === "<1.5.0") needsExpressiveOptIn = true;
-  }
+  // A catalog or BOM is not a resolved Gradle dependency graph.
+  const baseline = material3Version ?? (composeBom === "2026.12.00" && detectedLibs.has("material3") ? "1.5.0" : null);
+  const tooOld = belowMinimum(baseline, 1, 5);
+  const needsExpressiveOptIn = tooOld === false ? "selected-apis" : null;
 
   // Scan for *Theme.kt and *Activity.kt
   const themeFiles = walkFiles(dir, (name) => /Theme\.kt$/i.test(name)).map((f) =>
@@ -368,10 +359,15 @@ function detectProject(target) {
       "Activity file(s) found without enableEdgeToEdge(); call enableEdgeToEdge() before setContent."
     );
   }
-  if (material3Version && compareSemverMajorMinor(material3Version, 1, 4) < 0) {
-    warnings.push(
-      `material3 ${material3Version} is below 1.4.0; upgrade to Compose BOM 2026.12.00 (material3 1.5.0) for MaterialExpressiveTheme and expressive components.`
-    );
+  if (minSdk !== null && minSdk < 24) warnings.push("Templates require minSdk >= 24.");
+  const oldSdk = compileSdk !== null && (compileSdk < 37 || (compileSdk === 37 && compileSdkMinor < 1));
+  if (oldSdk) warnings.push("Material 3 needs compileSdk >= 37. The full 2026.12.00 BOM examples require SDK 37.1 (minorApiLevel = 1).");
+  const oldAgp = belowMinimum(agpVersion, 9, 1);
+  if (oldAgp) warnings.push("Templates require AGP >= 9.1.0. Choose a release tested with SDK 37.");
+  else if (belowMinimum(agpVersion, 9, 2)) warnings.push("AGP 9.1 was tested only through SDK 36.1. Select a version tested against the actual compile SDK.");
+  if (tooOld) warnings.push("Templates require material3 >= 1.5.0. Adapt to existing APIs or upgrade. Opt-in alone cannot add missing APIs.");
+  if (!baseline && (composeBom || detectedLibs.has("material3"))) {
+    warnings.push("Check the resolved material3 version with Gradle dependencyInsight before using templates.");
   }
 
   const orderedLibNames = [
@@ -388,22 +384,39 @@ function detectProject(target) {
   ];
   const libraries = orderedLibNames.filter((name) => detectedLibs.has(name));
 
-  const pkg = packageName ?? "com.example.app";
-  const srcHint = packageName
-    ? `app/src/main/java/${packageName.replaceAll(".", "/")}`
-    : "app/src/main/java/com/example/app";
-  const next =
-    themeFiles.length > 0
-      ? `node <skill>/scripts/generate-compose-theme.mjs --seed "#3B5BA9" --package ${pkg}.ui.theme --out ${path.posix.join(path.posix.dirname(themeFiles[0]), "Color.kt")}`
-      : `node <skill>/scripts/init-compose.mjs --seed "#3B5BA9" --package ${pkg} --out-dir ${srcHint} --starter app`;
+  let next = null;
+  let themePackage = null;
+  if (themeFiles.length > 1) {
+    warnings.push("Multiple themes found. Identify the owning module and theme before generating colors.");
+  } else if (themeFiles.length === 1) {
+    const theme = readIfExists(path.join(dir, themeFiles[0])) ?? "";
+    themePackage = theme.replace(/\/\*[\s\S]*?\*\//g, "").match(/^\s*package\s+([\w.]+)\s*;?\s*(?:\/\/.*)?$/m)?.[1] ?? null;
+    if (!themePackage) warnings.push("Verify the theme package manually.");
+  }
+  const compatible = !tooOld && !oldAgp && (minSdk ?? 24) >= 24 && !oldSdk;
+  if (isAndroidProject && compatible) {
+    if (themePackage) {
+      // Print to stdout. Never direct generated output into an existing palette.
+      next = 'node "<skill>/scripts/generate-compose-theme.mjs" --seed "#3B5BA9" --package ' + themePackage;
+    } else if (!themeFiles.length && packageName && baseline && !tooOld) {
+      const root = fs.existsSync(path.join(dir, "app/src/main")) ? "app/src/main" : "src/main";
+      const lang = fs.existsSync(path.join(dir, root, "kotlin")) ? "kotlin" : "java";
+      next = 'node "<skill>/scripts/init-compose.mjs" --seed "#3B5BA9" --package ' + packageName +
+        " --out-dir " + path.posix.join(root, lang, packageName.replaceAll(".", "/"));
+    }
+  }
 
   return {
     dir,
+    themePackage,
+    agpVersion,
+    catalogAliases: toml.libraries.map(lib => lib.alias),
     isAndroidProject,
     packageName,
     minSdk,
     targetSdk,
     compileSdk,
+    compileSdkMinor,
     composeBom,
     material3Version,
     needsExpressiveOptIn,
@@ -413,18 +426,6 @@ function detectProject(target) {
     warnings,
     next,
   };
-}
-
-function validatePackage(pkg) {
-  if (
-    !pkg ||
-    pkg.length > 200 ||
-    !/^[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)*$/.test(pkg)
-  ) {
-    throw new Error(
-      `Invalid --package "${pkg}". Provide a dot-separated Kotlin package name such as "com.example.app".`
-    );
-  }
 }
 
 function main() {
@@ -457,7 +458,7 @@ function main() {
     throw new Error(HELP);
   }
 
-  validatePackage(values.package);
+  // The generator validates the full Kotlin package before any file is written.
 
   if (values.starter !== undefined && !Object.hasOwn(STARTERS, values.starter)) {
     throw new Error(
@@ -535,6 +536,7 @@ function main() {
   }
 
   console.log(`
+Material 3 requires minSdk >= 24, compileSdk >= 37 and AGP >= 9.1.0. For this BOM use compileSdk 37.1 and a compatible AGP.
 Recommended gradle/libs.versions.toml entries (Compose BOM 2026.12.00 / material3 1.5.0):
   [versions]
   compose-bom = "2026.12.00"
@@ -554,7 +556,7 @@ Recommended gradle/libs.versions.toml entries (Compose BOM 2026.12.00 / material
   # For starters/prototypes; replace with targeted Material Symbols vector drawables in production
   androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 
-Next: run lint-compose-m3e.mjs on your source directory to verify M3E compliance.`);
+Add the matching module dependencies from references/setup-and-interop.md, wire AppTheme into setContent, then build and inspect the rendered UI.`);
 }
 
 try {

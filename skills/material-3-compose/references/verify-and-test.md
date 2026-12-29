@@ -8,6 +8,8 @@ Check every Compose Material 3 Expressive screen across four layers before shipp
 - [Compose Preview Screenshot Testing & headless component trees](#compose-preview-screenshot-testing-and-headless-component-trees)
 - [Live device verification with `android` CLI & Material You protocol](#live-device-verification-and-material-you-protocol)
 
+Render the requested screen, inspect an actual image, exercise the primary action, then inspect the changed state. Check the return path and persistence. Correct problems and repeat the render and interaction. For a focused change, test the affected screen and adjacent state first.
+
 ## Static lint check
 
 Run the bundled linter on your UI source directory (and `AndroidManifest.xml` when present):
@@ -16,7 +18,7 @@ Run the bundled linter on your UI source directory (and `AndroidManifest.xml` wh
 node "<skill>/scripts/lint-compose-m3e.mjs" --strict app/src/main/java/com/example/app
 ```
 
-Fix every reported error (hardcoded colors, unguarded dynamic color, spatial specs on color/alpha, legacy M2 imports, `.dp` font sizes, double IME padding, `safeDrawingPadding()` on `NavigationSuiteScaffold`, WCAG contrast failures in `Color.kt`) and review warnings (deprecated `WindowWidthSizeClass`, legacy segmented buttons, raw `tween(`, missing icon `contentDescription`, missing `enableEdgeToEdge()`).
+This static scan uses heuristics. Check findings against actual control flow and confirm with Android Lint, compilation and UI tests. Investigate each reported error (hardcoded colors, unguarded dynamic color, spatial specs in animateColorAsState, legacy M2 imports, `.dp` font sizes, double IME padding, `safeDrawingPadding()` on `NavigationSuiteScaffold`, WCAG contrast failures in `Color.kt`) and review warnings (deprecated `WindowWidthSizeClass`, legacy segmented buttons, raw `tween(`, missing icon `contentDescription`, missing `enableEdgeToEdge()`).
 
 ## Accessibility, touch targets, and semantics
 
@@ -38,8 +40,8 @@ import androidx.compose.ui.Modifier
 fun CompactActionTrigger(onOpenMenu: () -> Unit) {
     Box(
         modifier = Modifier
-            .minimumInteractiveComponentSize()
-            .clickable(onClick = onOpenMenu),
+            .clickable(onClick = onOpenMenu)
+            .minimumInteractiveComponentSize(),
     ) {
         Icon(Icons.Rounded.MoreVert, contentDescription = "More options")
     }
@@ -70,22 +72,23 @@ Never convey state by color alone—pair errors with helper text, checked toggle
 
 ## Automated Compose UI tests
 
-Run fast local UI tests in `src/test/` with **Robolectric** (or instrumented tests in `src/androidTest/`) using `createComposeRule()`:
+This `src/androidTest/` example uses the generated `settings` starter and `ui-test-junit4` from the Compose BOM. Adjust the package import. For `src/test/`, use the Robolectric runner with Android resources enabled.
 
-- **Prefer semantic matchers** (`onNodeWithText`, `onNodeWithContentDescription`, `assertIsToggleable`, `assertIsOn`) over `testTag` so tests assert real accessibility labels. Use `testTag` only when a semantic matcher would require more than three chained predicates.
+- **Prefer semantic matchers** (`onNodeWithText`, `onNodeWithContentDescription`, `assertIsToggleable`, `assertIsOff`) over `testTag` so tests assert real accessibility labels. Use `testTag` only when a semantic matcher would require more than three chained predicates.
 - **Use `DeviceConfigurationOverride`** to test dark mode, large fonts (`1.5f`), wide tablet windows, and RTL deterministically without mutating device settings.
 - **Use `StateRestorationTester`** to prove selections, open items, and typed input survive process death and configuration changes.
 
 ```kotlin
+import com.example.app.ui.screens.SettingsApp
 import androidx.compose.ui.test.DarkMode
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.LayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.junit4.StateRestorationTester
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.then
@@ -100,7 +103,7 @@ class AdaptiveScreenBehaviorTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun tabletDarkLargeFontRtl_rendersWithoutOverlap() {
+    fun tabletDarkLargeFontRtl_showsCallPreference() {
         composeTestRule.setContent {
             DeviceConfigurationOverride(
                 DeviceConfigurationOverride.ForcedSize(DpSize(1280.dp, 800.dp))
@@ -108,22 +111,22 @@ class AdaptiveScreenBehaviorTest {
                     .then(DeviceConfigurationOverride.FontScale(1.5f))
                     .then(DeviceConfigurationOverride.LayoutDirection(ComposeLayoutDirection.Rtl)),
             ) {
-                // AppTheme(darkTheme = true, dynamicColor = false) { MyScreen() }
+                SettingsApp(initialDynamicColor = false)
             }
         }
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Allow priority calls").assertIsDisplayed()
     }
 
     @Test
     fun toggleChoice_survivesStateRestoration() {
         val restorationTester = StateRestorationTester(composeTestRule)
         restorationTester.setContent {
-            // AppTheme(dynamicColor = false) { MySettingsScreen() }
+            SettingsApp(initialDynamicColor = false)
         }
 
-        composeTestRule.onNodeWithText("Focus").performClick()
+        composeTestRule.onNodeWithText("Allow priority calls").performClick()
         restorationTester.emulateSavedInstanceStateRestore()
-        composeTestRule.onNodeWithText("Focus").assertIsOn()
+        composeTestRule.onNodeWithText("Allow priority calls").assertIsOff()
     }
 }
 ```
@@ -156,7 +159,7 @@ android {
 }
 ```
 
-3. Place `@PreviewTest` composables inside `src/screenshotTest/kotlin/...` with a reusable multi-preview annotation covering Phone, Foldable, Tablet, Desktop, Dark mode, and `1.5f` font scale:
+3. Place `@PreviewTest` composables inside `src/screenshotTest/kotlin/...` with a reusable annotation. The six cases below are a smoke test. Add light and dark cases at both normal and 1.5× text for each relevant size, including a 320dp phone. Explicitly render the screen inside the test.
 
 ```kotlin
 import android.content.res.Configuration
@@ -172,7 +175,7 @@ import com.android.tools.screenshot.PreviewTest
     uiMode = Configuration.UI_MODE_NIGHT_YES,
     showBackground = true,
 )
-@Preview(name = "Phone 1.5x Font", device = Devices.PHONE, fontScale = 1.5f, showBackground = true)
+@Preview(name = "Phone 1.5x Font", widthDp = 320, heightDp = 640, fontScale = 1.5f, showBackground = true)
 @Preview(name = "Foldable", device = Devices.FOLDABLE, showBackground = true)
 @Preview(name = "Tablet", device = Devices.TABLET, showBackground = true)
 @Preview(name = "Desktop", device = Devices.DESKTOP, showBackground = true)
@@ -182,7 +185,7 @@ annotation class FormFactorPreviews
 @FormFactorPreviews
 @Composable
 fun MainScreenScreenshotTest() {
-    // AppTheme(dynamicColor = false) { MainScreen() }
+    com.example.app.ui.theme.AppTheme(dynamicColor = false) { com.example.app.ui.screens.AppScreen() }
 }
 ```
 
@@ -200,13 +203,17 @@ fun MainScreenScreenshotTest() {
 Without booting an emulator, list `@Preview` functions and dump composable bounds, `sourceLocation`, `semantics` (`text`, `contentDescription`, `role`, `toggleableState`, `heading`, `error`), `modifiers`, and `parameters` as JSON:
 
 ```sh
-android preview list --reference gradle://.?:app@debug --format=json
-android preview render --component-tree --no-image gradle://.?:app@debug --fqn com.example.app.ui.screens.AppStarterKt.AppStarterPhoneLightPreview
+android preview list 'gradle://.?:app@debug' --format=json
+android preview render --component-tree 'gradle://.?:app@debug' --fqn com.example.app.ui.screens.AppScreenKt.AppScreenPhonePreview --output review
 ```
+
+Substitute the actual module, variant and returned `methodFqn`. Inspect the PNG and component tree together. For the app starter expect `ShortNavigationBar` on a compact phone and `WideNavigationRail` on a tall expanded tablet. Check unselected group boundaries, long labels, and large type. Use `--no-image` only for additional tree checks.
 
 In Antigravity with the `android-cli-plugin` installed, open the **Android Compose Preview** sidecar pane to render and visually inspect `@Preview` images alongside their component trees, or open **Android Device Hub** to mirror an emulator or USB device.
 
 ## Live device verification and Material You protocol
+
+Prefer a disposable emulator. Use an explicit serial. On shared devices, obtain permission before changing system settings or wallpaper and record the original values first. If the exact state cannot be restored, use an emulator instead.
 
 When verifying edge-to-edge rendering, IME behavior, animations, or Material You dynamic color on a real device or emulator, use the **`android` CLI** and `adb`:
 
@@ -214,7 +221,7 @@ When verifying edge-to-edge rendering, IME behavior, animations, or Material You
 
 ```sh
 android emulator start <avd-name>
-android run
+android run --device <serial>
 android layout --device <serial> --pretty                    # JSON accessibility/UI tree (add --full or --flat)
 android layout --device <serial> --diff                      # Incremental diff after an interaction
 android screen capture --device <serial> --output screen.png # Inspect the PNG visually
@@ -222,13 +229,11 @@ android screen capture --device <serial> --annotate --output marked.png
 adb -s <serial> shell $(android screen resolve --screenshot marked.png --string "input tap #7")
 ```
 
-Toggle dark mode and reduced motion cleanly from the shell:
+For shell-based tests, record night mode (`adb -s <serial> shell cmd uimode night`) and animation scale (`adb -s <serial> shell settings get global animator_duration_scale`). Save the original wallpaper/palette choice too. Use a cleanup handler or `finally` block to restore the original mode and scale, including on failure. If the original setting was absent (`null`), delete the override instead of writing a default.
 
 ```sh
-adb shell cmd uimode night yes                                # Dark mode ON
-adb shell cmd uimode night no                                 # Light mode ON
-adb shell settings put global animator_duration_scale 0       # Reduced motion ON
-adb shell settings put global animator_duration_scale 1       # Restore default motion
+adb -s <serial> shell cmd uimode night yes
+adb -s <serial> shell settings put global animator_duration_scale 0
 ```
 
 ### 2. Material You dynamic-color switching protocol
@@ -237,9 +242,9 @@ Run this end-to-end checklist whenever modifying theme code or primary control s
 
 1. **API 31+ dynamic color ON — Palette A:** Enable `dynamicColor = true`, choose a distinct system wallpaper palette (e.g., cool blue), launch the app, and record the rendered `primary` color on a primary filled control via screenshot.
 2. **API 31+ dynamic color ON — Palette B:** Switch the device to a contrasting wallpaper palette (e.g., warm coral/amber), return to the app, and inspect the **same control**. Confirm its background updates to the new `primary` and keeps legible `onPrimary` contrast.
-3. **Dark mode pass:** Run `adb shell cmd uimode night yes` with dynamic color still on. Confirm surface container steps (`surfaceContainerLowest`..`Highest`), labels, and selected `ButtonGroup` / `SegmentedListItem` states stay distinct.
+3. **Dark mode pass:** Run `adb -s <serial> shell cmd uimode night yes` with dynamic color still on. Confirm surface container steps (`surfaceContainerLowest`..`Highest`), labels, and selected `ButtonGroup` / `SegmentedListItem` states stay distinct.
 4. **Dynamic color OFF fallback:** Set `dynamicColor = false`, change the wallpaper palette a third time, and verify the control **retains** your seeded fallback `primary`.
 5. **Pre-API 31 fallback:** Launch on an API 24–30 emulator in both light and dark modes; confirm zero crashes and clean seeded theme rendering.
-6. **Reduced motion pass:** Set `animator_duration_scale` to `0`, toggle controls, open `ModalBottomSheet` and `FloatingActionButtonMenu`, and confirm every final state is clear without animation. Restore `animator_duration_scale` to `1` afterward.
+6. **Reduced motion pass:** Set `animator_duration_scale` to `0`, toggle controls, open `ModalBottomSheet` and `FloatingActionButtonMenu`, and confirm every final state is clear without animation. Restore and verify the original animation scale, night mode and palette afterward.
 
 Sources: [Accessibility in Compose](https://developer.android.com/develop/ui/compose/accessibility) · [Testing Compose layouts](https://developer.android.com/develop/ui/compose/testing) · [Screenshot testing with AGP test suites](https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites).

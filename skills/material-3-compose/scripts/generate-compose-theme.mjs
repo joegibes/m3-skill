@@ -5155,7 +5155,8 @@ Options:
   --spec <ver>       Color algorithm spec: 2025 (default) | 2021
   --package <pkg>    Kotlin package name (default: com.example.app.ui.theme)
   --format <type>    Output format: kotlin (default) | json
-  --out <path>       Write output atomically to <path>; omit to print to stdout
+  --out <path>       Create <path> or accept identical contents; omit for stdout
+  --force            Replace a differing file (only with --out)
   -h, --help         Show this help text
 `;
   process.stdout.write(help);
@@ -5172,13 +5173,18 @@ function parseArgs(argv) {
     spec: "2025",
     pkg: "com.example.app.ui.theme",
     format: "kotlin",
-    out: null
+    out: null,
+    force: false
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "-h" || arg === "--help") {
       printHelp();
       process.exit(0);
+    }
+    if (arg === "--force") {
+      opts.force = true;
+      continue;
     }
     const eqIndex = arg.indexOf("=");
     let flag = arg;
@@ -5187,7 +5193,7 @@ function parseArgs(argv) {
       flag = arg.slice(0, eqIndex);
       value = arg.slice(eqIndex + 1);
     } else if (arg.startsWith("--")) {
-      if (i + 1 >= argv.length) {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith("--")) {
         fail(`Missing value for ${arg}.`);
       }
       value = argv[++i];
@@ -5217,6 +5223,7 @@ function parseArgs(argv) {
         fail(`Unknown option "${flag}". Use --help for usage.`);
     }
   }
+  if (opts.force && !opts.out) fail("--force requires --out.");
   if (!opts.seed || !/^#[0-9a-fA-F]{6}$/.test(opts.seed)) {
     fail(
       `Invalid or missing --seed "${opts.seed ?? ""}". Expected a six-digit sRGB hex string such as "#3B5BA9".`
@@ -5231,7 +5238,10 @@ function parseArgs(argv) {
   if (opts.spec !== "2025" && opts.spec !== "2021") {
     fail(`Invalid --spec "${opts.spec}". Expected "2025" or "2021".`);
   }
-  if (!opts.pkg || opts.pkg.length > 200 || !/^[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)*$/.test(opts.pkg)) {
+  const keywords = new Set(
+    "as break class continue do else false for fun if in interface is null object package return super this throw true try typealias typeof val var when while".split(" ")
+  );
+  if (opts.pkg.split(".").some((part) => keywords.has(part) || /^_+$/.test(part)) || !opts.pkg || opts.pkg.length > 200 || !/^[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)*$/.test(opts.pkg)) {
     fail(
       `Invalid --package "${opts.pkg}". Provide a dot-separated Kotlin package name such as "com.example.app.ui.theme".`
     );
@@ -5441,17 +5451,26 @@ function generateOutput(opts) {
   }
   return formatKotlin(opts, resolvedSpec, schemeBlocks, extendedBlocks);
 }
-function writeAtomically(outPath, content) {
+function writeAtomically(outPath, content, force) {
   const resolved = path.resolve(outPath);
   const dir = path.dirname(resolved);
   fs.mkdirSync(dir, { recursive: true });
+  if (!force && fs.existsSync(resolved)) {
+    if (fs.readFileSync(resolved, "utf8") === content) return;
+    fail("Existing file differs: " + resolved + ". Review the diff before using --force.");
+  }
   const tmpPath = path.join(
     dir,
     `.generate-compose-theme-${process.pid}-${Date.now()}.tmp`
   );
   try {
-    fs.writeFileSync(tmpPath, content, "utf8");
-    fs.renameSync(tmpPath, resolved);
+    fs.writeFileSync(tmpPath, content, { flag: "wx" });
+    if (force) {
+      fs.renameSync(tmpPath, resolved);
+    } else {
+      fs.linkSync(tmpPath, resolved);
+      fs.unlinkSync(tmpPath);
+    }
   } catch (err) {
     try {
       if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
@@ -5464,7 +5483,7 @@ try {
   const opts = parseArgs(process.argv.slice(2));
   const output = generateOutput(opts);
   if (opts.out) {
-    writeAtomically(opts.out, output);
+    writeAtomically(opts.out, output, opts.force);
   } else {
     process.stdout.write(output);
   }

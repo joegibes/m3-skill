@@ -26,5 +26,11 @@ See [`sources.json`](sources.json) for the structured list of:
 ## Maintenance workflow
 
 1. Update the kit from Google's package: [`tools/material-web/README.md`](../tools/material-web/README.md).
-2. Update the affected guide in `skills/m3-skill/references/` and the entry in `sources/sources.json`.
+2. Update the affected guide in `skills/m3-skill/references/` or `skills/material-3-compose/references/` and the entry in `sources/sources.json`.
 3. Run `node tests/check.mjs` and look at `tests/gallery.html`. For a larger change, run the A/B visual eval in `evals/`.
+
+### Compose updates
+
+1. Check the [pinned BOM](https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2026.12.00/compose-bom-2026.12.00.pom), [Material 3 releases](https://developer.android.com/jetpack/androidx/releases/compose-material3) and [Adaptive releases](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive). Use the matching sources and AARs from [Google Maven](https://maven.google.com/). Check both `minCompileSdk` and `minCompileMinorSdk` across the resolved graph. Material 3 1.5.0 declares 37.0, while Compose UI 1.13.1 requires 37.1.
+2. Edit the generator source under `tools/theme-generator/src/`. Run `pnpm --dir tools/theme-generator run build`, review both bundle diffs and run `node tests/check.mjs`. This suite checks scripts and fixtures without compiling Kotlin.
+3. Generate each starter into a fresh Compose module following [the setup guide](../skills/material-3-compose/references/setup-and-interop.md). Run `./gradlew :app:checkDebugAarMetadata :app:assembleDebug :app:testDebugUnitTest` and follow the [visual verification guide](../skills/material-3-compose/references/verify-and-test.md). Confirm the expressive bar and rail in the component tree. Check 320dp at 1.5×, tablet alignment, and state after recreation and Undo.

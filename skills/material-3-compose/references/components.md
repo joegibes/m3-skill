@@ -2,7 +2,7 @@
 
 Native `androidx.compose.material3` controls for Material 3 Expressive. Every signature below is verified against `androidx.compose.material3:material3:1.5.0` (Compose BOM `2026.12.00`).
 
-> **Opt-in status:** Almost all expressive controls below graduated to **stable in `1.5.0`** (no `@OptIn` needed). Only `LoadingIndicator` / `ContainedLoadingIndicator` (plus `MaterialShapes` and a few overloads noted in [setup-and-interop](setup-and-interop.md)) still require `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` in `1.5.0`. If the project is still on `1.4.x`, add `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` to expressive composables.
+> **Opt-in status:** Almost all expressive controls below graduated to **stable in `1.5.0`** (no `@OptIn` needed). Only `LoadingIndicator` / `ContainedLoadingIndicator` (plus `MaterialShapes` and a few overloads noted in [setup-and-interop](setup-and-interop.md)) still require `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` in `1.5.0`.
 
 - [Which control](#which-control)
 - [Sized buttons](#sized-buttons) · [Toggle buttons](#toggle-buttons) · [Icon toggle buttons](#icon-toggle-buttons)
@@ -39,8 +39,6 @@ App bars, search, text fields, cards, sheets, dialogs, sliders, carousels, menus
 A setting has one control. Never offer the same choice as both buttons and cards.
 
 ## Sized buttons
-
-Stable in `1.5.0` (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x`).
 
 Scale height, morphing corner shapes, padding, icon size, and icon spacing together via `ButtonDefaults`. Heights: `ExtraSmallContainerHeight` (32dp — touch target still pads to 48dp), `MinHeight` (Small, 40dp default), `MediumContainerHeight` (56dp), `LargeContainerHeight` (96dp), `ExtraLargeContainerHeight` (136dp — reserve L/XL for a single hero action).
 
@@ -80,8 +78,6 @@ fun CreateActionButton(onClick: () -> Unit) {
 Use `Button` (filled) for the one primary action in a region; `FilledTonalButton`, `ElevatedButton`, `OutlinedButton`, and `TextButton` for secondary emphasis.
 
 ## Toggle buttons
-
-Stable in `1.5.0` (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x`).
 
 Variants are `ToggleButton`, `ElevatedToggleButton`, `FilledTonalToggleButton`, and `OutlinedToggleButton`. Size them with `ToggleButtonSize` (`ExtraSmall`, `Small`, `Medium`, `Large`, `ExtraLarge`) and configure colors/shapes via each variant's defaults object (`ToggleButtonDefaults`, `ElevatedToggleButtonDefaults`, `FilledTonalToggleButtonDefaults`, `OutlinedToggleButtonDefaults` — calling `.colors()` and `.shapesFor(buttonSize)`).
 
@@ -123,8 +119,6 @@ Note: an unselected filled `ToggleButton` uses `surfaceContainer`, so it disappe
 
 ## Icon toggle buttons
 
-Stable in `1.5.0` (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x` for morphing `shapes` and sized containers).
-
 Variants: `IconToggleButton`, `FilledIconToggleButton`, `FilledTonalIconToggleButton`, `OutlinedIconToggleButton`. Size containers with `IconButtonDefaults.extraSmallContainerSize(widthOption)` through `extraLargeContainerSize(widthOption)` (`IconButtonWidthOption.Narrow`, `Uniform`, `Wide`), and morph toggle shapes with `IconButtonDefaults.toggleableShapes()` (use `IconButtonDefaults.shapes()` for non-toggle `IconButton`). Always supply a clear `contentDescription` on icon-only buttons.
 
 ```kotlin
@@ -159,8 +153,6 @@ fun FavoriteIconToggle(
 
 ## Split button
 
-Stable in `1.5.0` (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x`).
-
 `SplitButtonLayout` pairs a leading primary command with a trailing menu trigger separated by `SplitButtonDefaults.Spacing`. The leading button executes immediately; the trailing button only opens the alternatives menu and exposes expanded state.
 
 ```kotlin
@@ -169,7 +161,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Send
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -199,7 +191,7 @@ fun SendSplitButton(
             leadingButton = {
                 SplitButtonDefaults.LeadingButton(onClick = onSendNow) {
                     Icon(
-                        imageVector = Icons.Rounded.Send,
+                        imageVector = Icons.AutoMirrored.Rounded.Send,
                         contentDescription = null,
                         modifier = Modifier.size(SplitButtonDefaults.LeadingIconSize),
                     )
@@ -243,8 +235,6 @@ fun SendSplitButton(
 
 ## Button group
 
-Stable in `1.5.0` (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x`).
-
 `ButtonGroup` **replaces legacy `SingleChoiceSegmentedButtonRow` and `MultiChoiceSegmentedButtonRow`** for new expressive screens. The pressed button expands (`expandedRatio`) while neighbors compress gracefully, and items that don't fit collapse into the mandatory `overflowIndicator`.
 
 Use `toggleableItem` for selectable choices, `clickableItem` for related commands, or `customItem(buttonGroupContent, menuContent)` when an item needs custom content.
@@ -279,13 +269,15 @@ fun PeriodButtonGroup(
 }
 ```
 
-Keep 2–5 concise labels. If the longest label wraps awkwardly on a 360dp phone, switch to a selectable `SegmentedListItem` group.
+Keep 2–5 concise labels. If the longest label clips or wraps on a 320dp phone with 1.5× text, switch to a selectable `SegmentedListItem` group.
 
 ## Segmented list item
 
 Stable in `1.5.0`.
 
 `SegmentedListItem` is the native M3E grouped list control: each row has its own filled container separated by `2.dp` gaps, rounded outer ends via `ListItemDefaults.segmentedShapes(index, count)`, and tuned surface colors via `ListItemDefaults.segmentedColors()`. It comes in **four overloads**: static, clickable (`onClick`), selectable (`selected`, `onClick`), and toggleable (`checked`, `onCheckedChange`).
+
+On a `surface` canvas, default row fills can disappear into the background. Give the entire group a contrasting tonal step, as below, and inspect the unselected rows in both themes.
 
 Note: the toggleable `SegmentedListItem(checked, onCheckedChange, ...)` overload hardcodes `Role.Checkbox` and applies `selectedContainerColor`—use it with `Checkbox`. For `Switch` rows, use the **static** overload with `Modifier.clip(shapes.shape).toggleable(value, role = Role.Switch, onValueChange = ...)` and `Switch(..., onCheckedChange = null)` so TalkBack announces `"Switch"` and the ripple clips cleanly.
 
@@ -298,6 +290,7 @@ import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -315,11 +308,14 @@ fun SettingsGroup(
     onAutoBackupChange: (Boolean) -> Unit,
     onOpenNetwork: () -> Unit,
 ) {
+    val rowColors = ListItemDefaults.segmentedColors(
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    )
     val wifiShapes = ListItemDefaults.segmentedShapes(index = 0, count = 3)
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         SegmentedListItem(
             shapes = wifiShapes,
-            colors = ListItemDefaults.segmentedColors(),
+            colors = rowColors,
             modifier = Modifier
                 .clip(wifiShapes.shape)
                 .toggleable(value = wifiEnabled, role = Role.Switch, onValueChange = onWifiToggle),
@@ -335,7 +331,7 @@ fun SettingsGroup(
             checked = autoBackup,
             onCheckedChange = onAutoBackupChange,
             shapes = ListItemDefaults.segmentedShapes(index = 1, count = 3),
-            colors = ListItemDefaults.segmentedColors(),
+            colors = rowColors,
             trailingContent = {
                 Checkbox(checked = autoBackup, onCheckedChange = null)
             },
@@ -345,7 +341,7 @@ fun SettingsGroup(
         SegmentedListItem(
             onClick = onOpenNetwork,
             shapes = ListItemDefaults.segmentedShapes(index = 2, count = 3),
-            colors = ListItemDefaults.segmentedColors(),
+            colors = rowColors,
             trailingContent = {
                 Icon(Icons.Rounded.ChevronRight, contentDescription = null)
             },
@@ -359,8 +355,6 @@ fun SettingsGroup(
 For rows with multiple independent controls, use the **static** `SegmentedListItem(shapes = ...)` overload and place real buttons in `trailingContent`.
 
 ## Floating toolbars
-
-Stable in `1.5.0` (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x`).
 
 `HorizontalFloatingToolbar` and `VerticalFloatingToolbar` hold contextual actions for the current view and replace the legacy bottom app bar. Never display a floating toolbar at the same time as a bottom navigation bar.
 
@@ -410,8 +404,6 @@ fun EditorFloatingToolbar(
 
 ## FAB menu
 
-Stable in `1.5.0` (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x`).
-
 Use `FloatingActionButtonMenu` + `ToggleFloatingActionButton` + `FloatingActionButtonMenuItem` for 2–6 related create actions. There is **no** `rememberFloatingActionButtonMenuState()`—hold `expanded: Boolean` in `rememberSaveable` and wire `BackHandler(enabled = expanded)` so system back closes the menu cleanly. Do not combine a FAB menu with a floating toolbar or navigation rail header.
 
 ```kotlin
@@ -419,7 +411,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.NoteAdd
+import androidx.compose.material.icons.automirrored.rounded.NoteAdd
 import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
@@ -460,7 +452,7 @@ fun CreateFabMenu(
                 expanded = false
                 onNewNote()
             },
-            icon = { Icon(Icons.Rounded.NoteAdd, contentDescription = null) },
+            icon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, contentDescription = null) },
             text = { Text("New note") },
         )
         FloatingActionButtonMenuItem(
@@ -478,7 +470,7 @@ fun CreateFabMenu(
 ## Loading and wavy progress
 
 - **`LoadingIndicator` / `ContainedLoadingIndicator`:** **Still requires `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` in `1.5.0`!** Use for brief waits of unknown duration (morphs across `LoadingIndicatorDefaults.IndeterminateIndicatorPolygons`, or determinate with `progress = { value }`).
-- **`LinearWavyProgressIndicator` / `CircularWavyProgressIndicator`:** **Stable in `1.5.0`** (`@ExperimentalMaterial3ExpressiveApi` on `1.4.x`). Great for media playback or one primary upload—avoid putting waves on many rows at once.
+- **`LinearWavyProgressIndicator` / `CircularWavyProgressIndicator`:** **Stable in `1.5.0`**. Great for media playback or one primary upload—avoid putting waves on many rows at once.
 
 ```kotlin
 import androidx.compose.material3.CircularWavyProgressIndicator

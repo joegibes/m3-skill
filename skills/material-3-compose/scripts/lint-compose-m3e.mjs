@@ -68,7 +68,7 @@ Rules:
   hardcoded-tween-motion        Warn on hardcoded tween() specs in UI code (use MotionScheme)
   hardcoded-font-dp             Disallow .dp on fontSize or lineHeight (must use .sp)
   missing-icon-description      Warn on icon-only buttons/FABs whose Icon uses contentDescription = null
-  double-ime-padding            Disallow WindowInsets.safeDrawing combined with .imePadding() in same scope
+  double-ime-padding            Disallow WindowInsets.safeDrawing padding reapplied to the same Scaffold content
   navsuite-safe-padding         Disallow safeDrawingPadding() on NavigationSuiteScaffold's own modifier
   missing-edge-to-edge          Warn when ComponentActivity calls setContent without enableEdgeToEdge()
   missing-adjust-resize         Warn when AndroidManifest.xml <activity> omits adjustResize
@@ -428,6 +428,30 @@ function checkThemeContrast(clean, relFile, findings) {
   }
 }
 
+// Heuristic only. Android Lint's NewApi check handles full control flow.
+function hasDynamicColorGuard(before) {
+  const api31 = String.raw`(?:(?:Build\.)?VERSION_CODES\.(?:S|S_V2|TIRAMISU|UPSIDE_DOWN_CAKE|VANILLA_ICE_CREAM|BAKLAVA|CINNAMON_BUN)|3[1-9]|[4-9]\d)\b`;
+  const sdk = String.raw`\bSDK_INT\b`;
+  if (new RegExp("@RequiresApi\\s*\\(\\s*(?:(?:api|value)\\s*=\\s*)?" + api31 + "\\s*\\)").test(before)) return true;
+  const check = sdk + "\\s*>=\\s*" + api31;
+  const earlyReturn = sdk + "\\s*<\\s*" + api31 + "\\s*\\)\\s*\\{?\\s*return\\b";
+  if (new RegExp(earlyReturn).test(before)) return true;
+  const helpers = [...before.matchAll(new RegExp("\\bval\\s+(\\w+)\\s*=\\s*" + check, "g"))];
+  const conditions = [check, ...helpers.map(m => "\\b" + m[1] + "\\b")];
+  for (const condition of conditions) {
+    const branches = new RegExp(condition + "\\s*(?:&&[^|(){}]+)?(?:\\)|->)\\s*", "g");
+    for (const branch of before.matchAll(branches)) {
+      const body = before.slice(branch.index + branch[0].length);
+      if (body.startsWith("{")) {
+        if (findMatchingDelim(body, 0, "{", "}") === -1) return true;
+      } else if (!/[;\n}]|\belse\b/.test(body.replace(/if\s*\([^)]*\).*?\belse\b/g, ""))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function lintKotlinFile(raw, relFile, findings) {
   const clean = stripKotlinCommentsAndStrings(raw);
   const base = path.basename(relFile);
@@ -457,24 +481,12 @@ function lintKotlinFile(raw, relFile, findings) {
 
   // 2. dynamic-color-unguarded
   const scopes = extractFunctionScopes(clean);
-  const sdkGuardRe =
-    /\bSDK_INT\b|\b(?:Build\.)?VERSION_CODES\.(?:S|S_V2|TIRAMISU|UPSIDE_DOWN_CAKE|VANILLA_ICE_CREAM|BAKLAVA)\b|>=\s*(?:3[1-9]|[4-9]\d)\b|@RequiresApi\s*\(\s*(?:(?:api|value)\s*=\s*)?(?:(?:Build\.)?VERSION_CODES\.(?:S|S_V2|TIRAMISU|UPSIDE_DOWN_CAKE|VANILLA_ICE_CREAM|BAKLAVA)|3[1-9]|[4-9]\d)\s*\)/;
   const dynamicCallRe = /\bdynamic(?:Light|Dark)ColorScheme\s*\(/g;
   let dm;
   while ((dm = dynamicCallRe.exec(clean)) !== null) {
-    const enclosing = scopes.find((s) => dm.index >= s.start && dm.index < s.end);
-    const scopeText = enclosing ? enclosing.text : clean;
-    let guarded = sdkGuardRe.test(scopeText);
-    if (!guarded && enclosing) {
-      // Also allow a file-level helper val/fun that performs the SDK_INT check and is referenced here
-      const helperMatch = clean.match(
-        /\b(?:val|fun)\s+([A-Za-z_]\w*)[^=\n]*=[\s\S]{0,160}?(?:\bSDK_INT\b|\bBuild\.VERSION_CODES\.S\b|>=\s*31\b)/
-      );
-      if (helperMatch && new RegExp(`\\b${helperMatch[1]}\\b`).test(scopeText)) {
-        guarded = true;
-      }
-    }
-    if (!guarded) {
+    const enclosing = scopes.findLast((s) => dm.index >= s.start && dm.index < s.end);
+    const before = clean.slice(enclosing?.start ?? 0, dm.index);
+    if (!hasDynamicColorGuard(before)) {
       findings.push({
         file: relFile,
         line: lineNumberAt(clean, dm.index),
@@ -634,34 +646,37 @@ function lintKotlinFile(raw, relFile, findings) {
   }
 
   // 10. double-ime-padding
-  const reportedImeLines = new Set();
-  const checkScopeForDoubleIme = (scopeText, offset) => {
-    if (
-      !/\bcontentWindowInsets\s*=\s*WindowInsets\.safeDrawing(?!\s*\.\s*(?:exclude|only)\b)\b/.test(
-        scopeText
-      )
-    ) {
-      return;
+  // Inspect only the nearest Scaffold content lambda, not sibling layouts.
+  const scaffolds = [];
+  for (const call of clean.matchAll(/\bScaffold\s*(?=[({])/g)) {
+    let start = call.index + call[0].length;
+    let args = "";
+    if (clean[start] === "(") {
+      const close = findMatchingDelim(clean, start, "(", ")");
+      if (close < 0) continue;
+      args = removeBraceBlocks(clean.slice(start + 1, close));
+      start = close + 1;
+      while (/\s/.test(clean[start])) start++;
     }
-    const imeRe = /\.imePadding\s*\(/g;
-    let im;
-    while ((im = imeRe.exec(scopeText)) !== null) {
-      const line = lineNumberAt(clean, offset + im.index);
-      if (reportedImeLines.has(line)) continue;
-      reportedImeLines.add(line);
-      findings.push({
-        file: relFile,
-        line,
-        severity: "error",
-        rule: "double-ime-padding",
-        message: "WindowInsets.safeDrawing already includes IME insets; remove .imePadding() or exclude IME from contentWindowInsets",
-      });
-    }
-  };
-  if (scopes.length > 0) {
-    for (const s of scopes) checkScopeForDoubleIme(s.text, s.start);
-  } else {
-    checkScopeForDoubleIme(clean, 0);
+    if (clean[start] !== "{") continue;
+    const end = findMatchingDelim(clean, start, "{", "}");
+    const safe = /\bcontentWindowInsets\s*=\s*WindowInsets\.safeDrawing\b(?!\s*\.)/.test(args);
+    scaffolds.push({ start, end, safe });
+  }
+  for (const ime of clean.matchAll(/\.imePadding\s*\(/g)) {
+    const owner = scaffolds.findLast(s => s.start < ime.index && ime.index < s.end);
+    if (!owner?.safe) continue;
+    const prefix = clean.slice(owner.start, ime.index);
+    const padding = prefix.match(/^\{\s*(\w+)\s*->/)?.[1];
+    if (!padding || !new RegExp("\\.padding\\(\\s*" + padding + "\\s*\\)").test(prefix)) continue;
+    if (new RegExp("\\.consumeWindowInsets\\(\\s*" + padding + "\\s*\\)").test(prefix)) continue;
+    findings.push({
+      file: relFile,
+      line: lineNumberAt(clean, ime.index),
+      severity: "error",
+      rule: "double-ime-padding",
+      message: "safeDrawing includes IME. Consume applied Scaffold padding before adding IME padding, or exclude IME.",
+    });
   }
 
   // 11. navsuite-safe-padding
@@ -671,7 +686,7 @@ function lintKotlinFile(raw, relFile, findings) {
     const openIdx = nsm.index + nsm[0].length - 1;
     const closeIdx = findMatchingDelim(clean, openIdx, "(", ")");
     if (closeIdx === -1) continue;
-    // Strip nested lambda bodies inside parens (e.g. navigationSuiteItems = { ... })
+    // Strip nested lambda bodies inside parens (e.g. navigationItems = { ... })
     const topLevelArgs = removeBraceBlocks(clean.slice(openIdx + 1, closeIdx));
     const safeMatch = topLevelArgs.match(/\.safeDrawingPadding\s*\(/);
     if (safeMatch) {
