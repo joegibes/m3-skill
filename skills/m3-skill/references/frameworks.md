@@ -1,10 +1,10 @@
 # Frameworks, libraries and embedded widgets
 
-Run `init-web.mjs --detect` in the app package. It checks top-level filenames and dependencies. Confirm what the target screen actually imports, especially in a monorepo.
+`init-web.mjs --detect` checks the app package and `public/m3e`. Confirm what the target screen actually imports, especially in a monorepo. Reuse the kit if it's already installed elsewhere.
 
 ## Existing components
 
-If the app already has controls, keep their behavior and map [generated color roles](color.md#generate-a-theme) into its theme. Avoid a second global component stylesheet.
+For hand-written controls, [add the kit](#adding-the-kit) and adapt the markup while preserving state and handlers. For a component library, use its own variants, shape and type settings alongside [generated color roles](color.md#generate-a-theme). Avoid a second global component stylesheet.
 
 | Project | Integration |
 | --- | --- |

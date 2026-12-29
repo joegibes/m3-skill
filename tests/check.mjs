@@ -23,6 +23,11 @@ if (!detect(project).next?.includes("--starter")) problems.push("No starter sugg
 fs.writeFileSync(path.join(project, "index.html"), "<main></main>");
 const existing = detect(project);
 if (!existing.next?.includes("init-web.mjs") || existing.next.includes("--starter")) problems.push("Existing HTML needs kit-only setup");
+fs.writeFileSync(path.join(project, "package.json"), JSON.stringify({ dependencies: { react: "*" } }));
+const react = detect(project);
+if (react.use !== "bundled-kit" || !react.read || !react.next?.includes("init-web.mjs")) {
+  problems.push("React without a component library should use the kit with framework guidance");
+}
 fs.writeFileSync(path.join(project, "components.json"), "{}");
 const library = detect(project);
 if (library.use !== "existing-library" || !library.read || !library.next?.includes("generate-theme.mjs")) {
@@ -55,6 +60,8 @@ for (const file of starters) {
   node("init-web.mjs", "--starter", name, "--cdn", "--out-dir", name + "-cdn");
 }
 if (detect("app").next !== null) problems.push("Already installed kit should require no setup");
+node("init-web.mjs", "--out-dir", "web/public/m3e");
+if (detect("web").next !== null) problems.push("Kit in public/m3e should require no setup");
 node("lint-m3e.mjs", ".", "--strict");
 
 fs.rmSync(temp, { recursive: true, force: true });

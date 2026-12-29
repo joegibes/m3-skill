@@ -23,7 +23,7 @@ Give the screen a recognizable purpose even with the title covered. Match the em
 
 - For nested surfaces, subtract the padding from the outer radius. A 28px `xl` pane with 12px padding fits 16px `lg` items. Use small corners where adjoining items meet.
 - Use a shape change to show selection. The kit already does this for toggle buttons and tiles.
-- For distinctive artwork, pick a clip path from `shapes.css`. Clip the image alone so text, shadows and focus rings stay intact.
+- Clip the image alone so text, shadows and focus rings stay intact. Try `--m3e-shape-` with `arch`, `slanted`, `gem`, `sunny`, `clover-4-leaf`, `soft-burst`, `flower`, `puffy` or `cookie-9-sided`. List all names with `rg -o -- '--m3e-shape-[\w-]+:' shapes.css`.
 
 ```css
 .avatar { clip-path: var(--m3e-shape-cookie-9-sided); }
@@ -39,6 +39,8 @@ Name each thing once. On an Alarms page, skip “Your alarms”. Supporting text
 
 | Symptom | Try |
 | --- | --- |
+| Looks like earlier Material 3 | Use connected choices, emphasized type, a larger main button or a 28px pane around segmented rows |
+| Everything is one pale tint | Give the lead area `primary-container` and reserve `tertiary` for a small contrasting accent |
 | Every item is a separate card | Use `list-segmented` for peers and group them on one pane |
 | Every region has a border | Separate groups with spacing and surface tones |
 | Selection disappears after a press | Keep an explicit selected state with a distinct fill, shape or check |

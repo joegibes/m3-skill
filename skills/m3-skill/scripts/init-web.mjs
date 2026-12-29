@@ -50,7 +50,8 @@ function detectProject(target) {
   const libraries = ["@material/web", "@m3e/web", "m3-svelte", "@angular/material", "vuetify", "beercss", "@mui/material"].filter(has);
   const shadcn = file(/^components\.json$/);
   const libraryInUse = libraries.length > 0 || shadcn;
-  const kitInstalled = entries.includes("m3e.css") && entries.includes("m3e.js");
+  const kitInstalled = [dir, path.join(dir, "public", "m3e")].some(folder =>
+    ["m3e.css", "m3e.js"].every(name => fs.existsSync(path.join(folder, name))));
   const empty = entries.every((name) => name.startsWith("."));
   return {
     dir, framework, libraries,
